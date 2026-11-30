@@ -302,3 +302,22 @@ export function resetStyleRegistryForTests(): void {
   injectedSheets.clear();
   ruleSheet = null;
 }
+
+/** Attribute that marks a MAATAA form control or button (see `controlCss`). */
+export const CONTROL_ATTRIBUTE = "data-maataa-control";
+
+/** One control height scale for inputs, selects and buttons, in px. */
+export const CONTROL_HEIGHTS = { sm: 36, md: 44, lg: 48 } as const;
+
+/**
+ * Shared state styles for every MAATAA control: one keyboard focus ring.
+ * Pseudo-classes cannot be expressed in style objects, so controls render
+ * this text in a bare `<style>`, which MAATAA's runtime registers once.
+ * `!important` lets the ring win over the control's own `outline: none`.
+ */
+export function controlCss(focusColor: string): string {
+  return (
+    `[${CONTROL_ATTRIBUTE}]:focus{outline:none}` +
+    `[${CONTROL_ATTRIBUTE}]:focus-visible{outline:2px solid ${focusColor} !important;outline-offset:2px !important}`
+  );
+}

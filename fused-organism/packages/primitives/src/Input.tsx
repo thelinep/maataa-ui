@@ -5,6 +5,7 @@
 
 import React, { useContext, useId, useState } from "react";
 import { colorTokens, radiusTokens } from "@maataa/tokens";
+import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "./style-engine";
 
 /**
  * Shared by a field wrapper (e.g. @maataa/ui FieldShell) and the control
@@ -84,11 +85,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const ariaRequired = !required && field?.required ? true : undefined;
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "4px", width: "100%" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%" }}>
+        <style>{controlCss(colorTokens.interactive.primary)}</style>
         {label && (
           <label
             htmlFor={inputId}
             style={{
+              display: "block",
               fontSize: "14px",
               fontWeight: "500",
               color: error ? colorTokens.interactive.error : colorTokens.text.primary,
@@ -103,8 +106,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={className}
             style={{
               width: "100%",
-              padding: icon ? "10px 10px 10px 36px" : "10px",
+              height: `${CONTROL_HEIGHTS.md}px`,
+              padding: icon ? "0 12px 0 36px" : "0 12px",
               fontSize: "14px",
+              fontFamily: "inherit",
               border: `2px solid ${
                 invalid
                   ? colorTokens.interactive.error
@@ -120,6 +125,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               boxSizing: "border-box",
               ...style,
             }}
+            {...{ [CONTROL_ATTRIBUTE]: "" }}
             {...props}
             id={inputId}
             required={required}
