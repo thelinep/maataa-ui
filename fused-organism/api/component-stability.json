@@ -1525,6 +1525,10 @@
           "stability": "beta"
         },
         {
+          "name": "Disclosure",
+          "stability": "beta"
+        },
+        {
           "name": "DistributionEventLog",
           "stability": "experimental"
         },
@@ -2046,6 +2050,10 @@
         },
         {
           "name": "MoonPositionWidget",
+          "stability": "beta"
+        },
+        {
+          "name": "NativeSelect",
           "stability": "beta"
         },
         {
@@ -3847,11 +3855,23 @@
       "target": "./dist/style-engine.js",
       "exports": [
         {
+          "name": "CONTROL_ATTRIBUTE",
+          "stability": "beta"
+        },
+        {
+          "name": "CONTROL_HEIGHTS",
+          "stability": "beta"
+        },
+        {
           "name": "STYLE_CLASS_PREFIX",
           "stability": "beta"
         },
         {
           "name": "STYLE_ELEMENT_ATTRIBUTE",
+          "stability": "beta"
+        },
+        {
+          "name": "controlCss",
           "stability": "beta"
         },
         {
@@ -4243,6 +4263,10 @@
         },
         {
           "name": "MonthPicker",
+          "stability": "beta"
+        },
+        {
+          "name": "NativeSelect",
           "stability": "beta"
         },
         {
@@ -4815,6 +4839,10 @@
         },
         {
           "name": "CookieConsentBanner",
+          "stability": "beta"
+        },
+        {
+          "name": "Disclosure",
           "stability": "beta"
         },
         {

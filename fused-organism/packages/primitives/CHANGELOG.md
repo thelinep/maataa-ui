@@ -9,6 +9,10 @@
   deterministic `m-<hash>` classes and bare `<style>` tags are registered, so
   server-rendered HTML carries no `style="…"` attributes for a strict
   `style-src` CSP to drop. @maataa/ui re-exports the same engine (one registry).
+- Input and Button use the shared control height (44px; Button sm 36 / lg 48),
+  the shared focus ring and, for Button, distinct disabled and bordered
+  secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
+  `CONTROL_HEIGHTS`, `controlCss`.
 
 ## 0.4.2-alpha.0
 

@@ -21,6 +21,25 @@
   PasswordInput, MFAChallenge, InviteForm, ApplicationForm, ImageCropUpload,
   ReviewerSelector, VersionSelector and the shared fieldKit label now use
   `typographyTokens.fontSize.md`, the same size as Input and FieldShell.
+- New `NativeSelect` (`@maataa/ui/forms`): the browser's own `<select>`
+  styled like `Input`. Accepts `<option>` children or `options`, an optional
+  `placeholder`, `defaultValue`, `label` / `error` / `helperText`, and works
+  inside `FieldShell`. Use it for plain form fields (submits with the form,
+  works before JavaScript loads, platform picker on phones); use `Select` for
+  search, multi-select or rich options.
+- One control family. Input, NativeSelect, PasswordInput (field and reveal
+  button), Select and Button share a 44px control height (36 sm, 48 lg),
+  12px side padding, the theme radius and a single 2px `:focus-visible` ring
+  with a 2px offset (`controlCss`, `CONTROL_HEIGHTS`, `CONTROL_ATTRIBUTE` in
+  the style engine). Select gets a 2px border and the chevron icon; label to
+  field gap is 6px everywhere.
+- Buttons: disabled buttons use a pale fill, muted text and a quiet border
+  instead of 60% opacity; secondary buttons get a 1px border.
+- NativeSelect with `multiple` renders as a list box (no chevron, auto height).
+- Checkbox works uncontrolled: omit `checked`, use `defaultChecked`; it
+  follows the user and resets with its form; `required` and `name` are native.
+- New `Disclosure` (`@maataa/ui/surfaces`): native `<details>` with a 44px
+  header, rotating chevron and the shared focus ring.
 
 ## 1.0.0-alpha.2
 
