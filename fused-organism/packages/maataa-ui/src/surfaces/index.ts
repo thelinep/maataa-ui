@@ -211,3 +211,6 @@ export const surfaceComponents = [
     sizes: ["sm", "md", "lg", "full"],
   },
 ];
+
+// Disclosure — native <details> with a 44px header
+export { Disclosure, type DisclosureProps } from "./Disclosure";
