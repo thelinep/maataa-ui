@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generated": true,
   "package": "@maataa/ui",
-  "version": "1.0.0-alpha.2",
+  "version": "1.0.0-alpha.3",
   "entries": [
     {
       "entry": ".",
@@ -2846,6 +2846,100 @@
         },
         {
           "name": "zoneAbbr",
+          "stability": "beta"
+        }
+      ]
+    },
+    {
+      "entry": "./jsx-runtime",
+      "target": "./dist/jsx-runtime.js",
+      "exports": [
+        {
+          "name": "Fragment",
+          "stability": "beta"
+        },
+        {
+          "name": "jsx",
+          "stability": "beta"
+        },
+        {
+          "name": "jsxs",
+          "stability": "beta"
+        },
+        {
+          "name": "transformHostProps",
+          "stability": "beta"
+        }
+      ]
+    },
+    {
+      "entry": "./jsx-dev-runtime",
+      "target": "./dist/jsx-dev-runtime.js",
+      "exports": [
+        {
+          "name": "Fragment",
+          "stability": "beta"
+        },
+        {
+          "name": "jsxDEV",
+          "stability": "beta"
+        }
+      ]
+    },
+    {
+      "entry": "./style-engine",
+      "target": "./dist/style-engine.js",
+      "exports": [
+        {
+          "name": "STYLE_CLASS_PREFIX",
+          "stability": "beta"
+        },
+        {
+          "name": "STYLE_ELEMENT_ATTRIBUTE",
+          "stability": "beta"
+        },
+        {
+          "name": "createStyleFlusher",
+          "stability": "beta"
+        },
+        {
+          "name": "declarationsForClass",
+          "stability": "beta"
+        },
+        {
+          "name": "getRegisteredCss",
+          "stability": "beta"
+        },
+        {
+          "name": "hashString",
+          "stability": "beta"
+        },
+        {
+          "name": "onStyleRegistered",
+          "stability": "beta"
+        },
+        {
+          "name": "registerStylesheet",
+          "stability": "beta"
+        },
+        {
+          "name": "registeredStyleCount",
+          "stability": "beta"
+        },
+        {
+          "name": "resetStyleRegistryForTests",
+          "stability": "beta"
+        },
+        {
+          "name": "splitRules",
+          "stability": "beta"
+        },
+        {
+          "name": "styleClass",
+          "stability": "beta"
+        },
+        {
+          "name": "styleToDeclarations",
           "stability": "beta"
         }
       ]
