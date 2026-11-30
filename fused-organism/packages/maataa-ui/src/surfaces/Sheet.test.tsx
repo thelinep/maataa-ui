@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Sheet } from "./Sheet";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Sheet", () => {
   it("renders nothing when isOpen is false", () => {
@@ -96,7 +97,7 @@ describe("Sheet", () => {
         Content
       </Sheet>
     );
-    expect(screen.getByRole("dialog").style.maxHeight).toBe("50vh");
+    expect(declaredStyle(screen.getByRole("dialog")).maxHeight).toBe("50vh");
   });
 
   it("does not render a title block when no title is given", () => {

@@ -17,6 +17,18 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./jsx-runtime": {
+      "types": "./dist/jsx-runtime.d.ts",
+      "default": "./dist/jsx-runtime.js"
+    },
+    "./jsx-dev-runtime": {
+      "types": "./dist/jsx-dev-runtime.d.ts",
+      "default": "./dist/jsx-dev-runtime.js"
+    },
+    "./style-engine": {
+      "types": "./dist/style-engine.d.ts",
+      "default": "./dist/style-engine.js"
+    },
     "./master-registry": {
       "types": "./dist/masterPrimitiveRegistry.d.ts",
       "default": "./dist/masterPrimitiveRegistry.js"

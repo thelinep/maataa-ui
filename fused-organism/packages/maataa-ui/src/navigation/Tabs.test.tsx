@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { Tabs } from "./Tabs";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Tabs", () => {
   const tabs = [
@@ -179,7 +180,7 @@ describe("Tabs control and keyboard behaviour", () => {
 
   it("applies the container style to the container only", () => {
     const { container } = render(<Tabs tabs={items} style={{ marginTop: "7px" }} />);
-    expect((container.firstChild as HTMLElement).style.marginTop).toBe("7px");
-    expect(screen.getByRole("tab", { name: "Alpha" }).style.marginTop).toBe("");
+    expect(declaredStyle(container.firstChild as HTMLElement).marginTop).toBe("7px");
+    expect(declaredStyle(screen.getByRole("tab", { name: "Alpha" })).marginTop).toBe("");
   });
 });

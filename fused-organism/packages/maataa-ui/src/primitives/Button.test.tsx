@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { Button } from "./Button";
 import { colorTokens, paperTheme, themeToCssVariables, tlpsV2Theme } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Button", () => {
   it("renders its children", () => {
@@ -149,7 +150,7 @@ describe.each([paperTheme, tlpsV2Theme])(
       "%s label meets 4.5:1",
       (variant) => {
         render(<Button variant={variant}>Label</Button>);
-        const style = screen.getByRole("button", { name: "Label" }).style;
+        const style = declaredStyle(screen.getByRole("button", { name: "Label" }));
         const fg = toHex(style.color);
         const fill = style.backgroundColor;
         const backgrounds = fill === "transparent" || fill === "" ? surfaces : [toHex(fill)];

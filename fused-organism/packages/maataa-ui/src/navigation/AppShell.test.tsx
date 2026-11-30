@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { AppShell } from "./AppShell";
 import { Sidebar } from "./Sidebar";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("AppShell", () => {
   it("renders its main content", () => {
@@ -46,7 +47,7 @@ describe("AppShell", () => {
         <p>Page content</p>
       </AppShell>
     );
-    expect((container.firstChild as HTMLElement).style.height).toBe("100vh");
+    expect(declaredStyle(container.firstChild as HTMLElement).height).toBe("100vh");
   });
 
   it("fills only 100% height when fullHeight is false", () => {

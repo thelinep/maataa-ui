@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { FAB } from "./FAB";
 import { radiusTokens } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("FAB", () => {
   it("renders the icon", () => {
@@ -27,7 +28,7 @@ describe("FAB", () => {
 
   it("renders statically positioned when position is static", () => {
     render(<FAB icon="+" aria-label="Create new item" position="static" />);
-    expect(screen.getByRole("button").style.position).toBe("");
+    expect(declaredStyle(screen.getByRole("button")).position).toBe("");
   });
 
   it("shows a label when provided, extending into a pill", () => {

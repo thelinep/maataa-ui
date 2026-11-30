@@ -4,6 +4,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { ThemeProvider, useTheme } from "./ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import { darkColorTokens, colorTokens } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 function CurrentTheme() {
   const { theme } = useTheme();
@@ -72,9 +73,9 @@ describe("ThemeToggle", () => {
     );
     const toggle = screen.getByRole("switch");
     // Light reads the default tokens, which are CSS variables with a fallback.
-    expect(toggle.style.backgroundColor).toBe(colorTokens.background.secondary);
+    expect(declaredStyle(toggle).backgroundColor).toBe(colorTokens.background.secondary);
     fireEvent.click(toggle);
-    expect(toggle.style.backgroundColor).toBe(hexToRgb(darkColorTokens.background.secondary));
+    expect(declaredStyle(toggle).backgroundColor).toBe(hexToRgb(darkColorTokens.background.secondary));
   });
 
   it("forwards the ref to the button element", () => {

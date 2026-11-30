@@ -3,9 +3,10 @@ import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { FormSection } from "./FormSection";
 import { colorTokens } from "../tokens";
+import { declaredStyle, declaredStyleText } from "../test-utils/declaredStyle";
 
 /** jsdom can't compute var() in shorthands and lower-cases hex, so read the inline style. */
-const inlineStyle = (el: Element | null) => (el?.getAttribute("style") ?? "").toLowerCase();
+const inlineStyle = (el: Element | null) => declaredStyleText(el);
 
 describe("FormSection", () => {
   it("renders children", () => {
@@ -47,7 +48,7 @@ describe("FormSection", () => {
       </FormSection>
     );
     const headingWrapper = container.querySelector(":scope > div > div");
-    expect(headingWrapper?.style.borderBottom).toBe("");
+    expect(declaredStyle(headingWrapper).borderBottom).toBe("");
   });
 
   it("forwards ref to the underlying div", () => {

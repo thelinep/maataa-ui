@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LocaleProvider } from "../i18n/LocaleProvider";
 import { ThumbMenu } from "./ThumbMenu";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 const items = (fn = vi.fn()) => [
   { id: "new", label: "New call sheet", icon: "📄", onSelect: () => fn("new") },
@@ -78,7 +79,7 @@ describe("ThumbMenu", () => {
     );
     await user.click(screen.getByRole("button", { name: "All actions" }));
     expect(screen.getAllByRole("menuitem")).toHaveLength(9);
-    expect(screen.getByRole("menu").style.position).toBe("fixed");
+    expect(declaredStyle(screen.getByRole("menu")).position).toBe("fixed");
     await user.click(screen.getByText("Outside"));
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });

@@ -26,6 +26,7 @@
       "@maataa/ui": ["src/index.ts"]
     },
     "jsx": "react-jsx",
+    "jsxImportSource": "@maataa/ui",
     "plugins": [
       {
         "name": "ts-node",
@@ -44,6 +45,7 @@
     "**/*.test.tsx",
     "**/*.stories.ts",
     "**/*.stories.tsx",
-    "**/*.fixture.ts"
+    "**/*.fixture.ts",
+    "src/test-utils/**"
   ]
 }

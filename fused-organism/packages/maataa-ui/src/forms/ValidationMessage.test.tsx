@@ -3,9 +3,10 @@ import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { ValidationMessage } from "./ValidationMessage";
 import { colorTokens } from "../tokens";
+import { declaredStyleText } from "../test-utils/declaredStyle";
 
 /** jsdom can't compute var() in shorthands and lower-cases hex, so read the inline style. */
-const inlineStyle = (el: Element | null) => (el?.getAttribute("style") ?? "").toLowerCase();
+const inlineStyle = (el: Element | null) => declaredStyleText(el);
 
 describe("ValidationMessage", () => {
   it("renders its message", () => {

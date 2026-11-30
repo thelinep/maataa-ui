@@ -84,6 +84,17 @@ for (const packageDirectory of packages) {
     // The root re-exports the full visual surface, so it is itself a client entry.
     addClientBoundary(path.join(dist, "index.js"));
   }
+  if (manifest.name === "@maataa/primitives") {
+    // Styled primitives register their CSP-safe rules (see style-engine.ts)
+    // while rendering; they must render in the client/SSR module graph that the
+    // host app's style registry flushes, so mark them as client entries. The
+    // style engine, JSX runtime and registry data stay directive-free.
+    const serverSafe = new Set(["style-engine.js", "jsx-runtime.js", "jsx-dev-runtime.js", "masterPrimitiveRegistry.js"]);
+    const dist = path.join(packageRoot, "dist");
+    for (const name of fs.readdirSync(dist)) {
+      if (name.endsWith(".js") && !serverSafe.has(name)) addClientBoundary(path.join(dist, name));
+    }
+  }
   const entry = path.join(packageRoot, "dist", "index.js");
   if (!fs.existsSync(entry) || !fs.existsSync(path.join(packageRoot, "dist", "index.d.ts"))) {
     console.error(`build: ${manifest.name} did not emit its declared entry points`);

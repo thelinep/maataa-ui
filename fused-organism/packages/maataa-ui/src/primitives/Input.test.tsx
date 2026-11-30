@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { Input } from "./Input";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Input", () => {
   it("renders a text input", () => {
@@ -98,11 +99,11 @@ describe("Input accessibility and form-library wiring", () => {
     render(<Input label="Email" onBlur={onBlur} onFocus={onFocus} />);
     const input = screen.getByRole("textbox", { name: "Email" });
     fireEvent.focus(input);
-    const focusedBorder = input.style.border;
+    const focusedBorder = declaredStyle(input).border;
     fireEvent.blur(input);
     expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
     // Own focus styling still toggles back after blur.
-    expect(input.style.border).not.toBe(focusedBorder);
+    expect(declaredStyle(input).border).not.toBe(focusedBorder);
   });
 });

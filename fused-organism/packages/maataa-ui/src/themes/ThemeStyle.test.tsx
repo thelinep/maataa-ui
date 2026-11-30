@@ -11,6 +11,7 @@ import {
   tlpsV2Theme,
   typographyTokens,
 } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("themeable tokens", () => {
   it("are CSS variables that fall back to the default palette", () => {
@@ -60,7 +61,7 @@ describe("ThemeStyle", () => {
         <p style={{ color: colorTokens.text.primary }}>Ink</p>
       </>
     );
-    expect(screen.getByText("Ink").style.color).toBe(colorTokens.text.primary);
+    expect(declaredStyle(screen.getByText("Ink")).color).toBe(colorTokens.text.primary);
   });
 
   it("scopes to a selector and passes a nonce", () => {

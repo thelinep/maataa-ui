@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { Container } from "./Container";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Container", () => {
   it("renders children", () => {
@@ -38,8 +39,8 @@ describe("Container", () => {
       </Container>
     );
     const el = screen.getByTestId("container");
-    expect(el.style.marginLeft).toBe("");
-    expect(el.style.marginRight).toBe("");
+    expect(declaredStyle(el).marginLeft).toBe("");
+    expect(declaredStyle(el).marginRight).toBe("");
   });
 
   it("applies horizontal padding from the spacing token scale", () => {

@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, renderHook } from "@testing-library/react";
 import { ThemeProvider, useTheme } from "./ThemeProvider";
 import { colorTokens, darkColorTokens, chartTokens, darkChartTokens } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 function Consumer() {
   const { theme, colors, chart } = useTheme();
@@ -111,13 +112,13 @@ describe("ThemeProvider / useTheme", () => {
       </ThemeProvider>
     );
     const wrapper = container.querySelector("[data-maataa-theme]") as HTMLElement;
-    expect(wrapper.style.getPropertyValue("--maataa-background-primary")).toBe(
+    expect(declaredStyle(wrapper).getPropertyValue("--maataa-background-primary")).toBe(
       darkColorTokens.background.primary
     );
-    expect(wrapper.style.getPropertyValue("--maataa-text-primary")).toBe(
+    expect(declaredStyle(wrapper).getPropertyValue("--maataa-text-primary")).toBe(
       darkColorTokens.text.primary
     );
-    expect(wrapper.style.getPropertyValue("--maataa-semantic-success-bg")).toBe(
+    expect(declaredStyle(wrapper).getPropertyValue("--maataa-semantic-success-bg")).toBe(
       darkColorTokens.semantic.success.bg
     );
   });

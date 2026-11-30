@@ -3,6 +3,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { Modal } from "./Modal";
+import { declaredStyle } from "../test-utils/declaredStyle";
+import { getRegisteredCss } from "../style-engine";
 
 describe("Modal", () => {
   it("renders nothing when isOpen is false", () => {
@@ -210,8 +212,8 @@ describe("Modal accessibility", () => {
       </Modal>
     );
     const close = screen.getByRole("button", { name: "Close" });
-    expect(close.style.width).toBe("44px");
-    expect(close.style.height).toBe("44px");
+    expect(declaredStyle(close).width).toBe("44px");
+    expect(declaredStyle(close).height).toBe("44px");
   });
 
   it("turns its animations off for reduced motion", () => {
@@ -220,7 +222,7 @@ describe("Modal accessibility", () => {
         <p>Body</p>
       </Modal>
     );
-    expect(container.ownerDocument.querySelector("style")?.textContent).toMatch(
+    expect(getRegisteredCss()).toMatch(
       /prefers-reduced-motion: reduce[\s\S]*animation: none !important/
     );
   });

@@ -3,9 +3,10 @@ import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { Box } from "./Box";
 import { colorTokens, radiusTokens } from "../tokens";
+import { declaredStyle, declaredStyleText } from "../test-utils/declaredStyle";
 
 /** jsdom can't compute var() in shorthands and lower-cases hex, so read the inline style. */
-const inlineStyle = (el: Element | null) => (el?.getAttribute("style") ?? "").toLowerCase();
+const inlineStyle = (el: Element | null) => declaredStyleText(el);
 
 describe("Box", () => {
   it("renders children", () => {
@@ -44,7 +45,7 @@ describe("Box", () => {
 
   it("does not render a border by default", () => {
     render(<Box>Content</Box>);
-    expect(screen.getByText("Content").style.border).toBe("");
+    expect(declaredStyle(screen.getByText("Content")).border).toBe("");
   });
 
   it("applies className", () => {

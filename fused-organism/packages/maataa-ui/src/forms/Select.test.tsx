@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { Select, type SelectProps } from "./Select";
 import { FieldShell } from "./FieldShell";
 import { Modal } from "../surfaces/Modal";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 const options = [
   { value: "apple", label: "Apple" },
@@ -341,6 +342,6 @@ describe("Select popup styling", () => {
     );
     await userEvent.click(combobox());
     const listbox = screen.getByRole("listbox");
-    expect(listbox.style.fontFamily).toContain("Inter");
+    expect(declaredStyle(listbox).fontFamily).toContain("Inter");
   });
 });

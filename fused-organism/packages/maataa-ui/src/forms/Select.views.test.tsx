@@ -4,6 +4,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Select, type SelectOption, type SelectProps } from "./Select";
 import { FieldShell } from "./FieldShell";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 const swatch = (color: string) =>
   `data:image/svg+xml,${encodeURIComponent(
@@ -56,7 +57,7 @@ describe("Select option content", () => {
     const warm = screen.getByRole("option", { name: "Warm" });
     const img = warm.querySelector("img") as HTMLImageElement;
     expect(img).toHaveAttribute("alt", "");
-    expect(img.style.width).toBe("40px");
+    expect(declaredStyle(img).width).toBe("40px");
     const teal = screen.getByRole("option", { name: "Teal & Orange" });
     const decorative = Array.from(teal.querySelectorAll('[aria-hidden="true"]'));
     expect(decorative.some((el) => el.textContent === "🎞")).toBe(true);
@@ -97,8 +98,8 @@ describe("Select grid view", () => {
     render(<Controlled view="grid" gridColumns={3} />);
     await userEvent.click(combobox());
     const listbox = screen.getByRole("listbox");
-    expect(listbox.style.display).toBe("grid");
-    expect(listbox.style.gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
+    expect(declaredStyle(listbox).display).toBe("grid");
+    expect(declaredStyle(listbox).gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
   });
 
   it("moves by column with Left/Right and by row with Up/Down, skipping disabled", async () => {

@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { Portal } from "./Portal";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Portal", () => {
   it("renders children into the DOM", () => {
@@ -54,9 +55,9 @@ describe("Portal", () => {
         <div className="styled-content">Content</div>
       </Portal>
     );
-    const portalContainer = document.querySelector('[style*="position"]');
-    expect(portalContainer).toHaveStyle("position: fixed");
-    expect(portalContainer).toHaveStyle("zIndex: 1000");
+    const portalContainer = document.querySelector(".styled-content")?.parentElement ?? null;
+    expect(declaredStyle(portalContainer).position).toBe("fixed");
+    expect(declaredStyle(portalContainer).zIndex).toBe("1000");
   });
 
   it("renders multiple portals independently", () => {

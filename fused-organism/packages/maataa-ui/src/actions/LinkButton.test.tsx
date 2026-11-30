@@ -4,9 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { LinkButton } from "./LinkButton";
 import { colorTokens } from "../tokens";
+import { declaredStyleText } from "../test-utils/declaredStyle";
 
 /** jsdom can't compute var() in shorthands and lower-cases hex, so read the inline style. */
-const inlineStyle = (el: Element | null) => (el?.getAttribute("style") ?? "").toLowerCase();
+const inlineStyle = (el: Element | null) => declaredStyleText(el);
 
 describe("LinkButton", () => {
   it("renders an anchor element", () => {

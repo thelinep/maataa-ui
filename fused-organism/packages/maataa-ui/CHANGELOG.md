@@ -1,5 +1,20 @@
 # @maataa/ui
 
+## 1.0.0-alpha.3
+
+### Minor Changes
+
+- CSP-safe styling. MAATAA components no longer emit `style="…"` attributes or bare
+  `<style>` tags, which a strict Content-Security-Policy (`style-src` without
+  `'unsafe-inline'`) drops from server-rendered HTML.
+  - New `@maataa/ui/jsx-runtime` (MAATAA's own build only) turns host-element
+    `style={{…}}` into deterministic `m-<hash>` classes and registers component
+    `<style>` tags. A `<style>` that passes a `nonce` prop is left as is.
+  - New `@maataa/ui/style-engine`: rules go into a constructable stylesheet in the
+    browser (CSSOM, no nonce needed) and into a registry on the server.
+    `createStyleFlusher()` emits them for one `<style nonce>` element per request.
+  - Tests assert on `declaredStyle(el)` instead of `el.style`.
+
 ## 1.0.0-alpha.2
 
 ### Patch Changes
