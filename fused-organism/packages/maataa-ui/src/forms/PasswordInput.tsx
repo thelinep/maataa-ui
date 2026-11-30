@@ -64,6 +64,7 @@ export function PasswordInput({
       <label
         htmlFor={id}
         style={{
+          fontSize: typographyTokens.fontSize.md,
           fontWeight: 500,
           color: error ? colorTokens.interactive.error : colorTokens.text.primary,
         }}

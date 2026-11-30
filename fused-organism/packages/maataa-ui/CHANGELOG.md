@@ -15,6 +15,13 @@
     `createStyleFlusher()` emits them for one `<style nonce>` element per request.
   - Tests assert on `declaredStyle(el)` instead of `el.style`.
 
+### Patch Changes
+
+- Form labels no longer inherit their font size from the host page.
+  PasswordInput, MFAChallenge, InviteForm, ApplicationForm, ImageCropUpload,
+  ReviewerSelector, VersionSelector and the shared fieldKit label now use
+  `typographyTokens.fontSize.md`, the same size as Input and FieldShell.
+
 ## 1.0.0-alpha.2
 
 ### Patch Changes

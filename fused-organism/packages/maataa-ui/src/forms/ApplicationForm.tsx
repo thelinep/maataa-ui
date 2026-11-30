@@ -9,7 +9,7 @@ import { Input } from "../primitives/Input";
 import { Button } from "../primitives/Button";
 import { Textarea } from "./Textarea";
 import { ErrorSummary, type FormError } from "./ErrorSummary";
-import { colorTokens, spacingTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 
 export interface ApplicationValues {
   role: string;
@@ -78,7 +78,7 @@ export function ApplicationForm({
     >
       <ErrorSummary errors={errors} />
       <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
-        <label htmlFor={`${id}-role`} style={{ fontWeight: 500 }}>
+        <label htmlFor={`${id}-role`} style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}>
           {t("Role")}
         </label>
         <select

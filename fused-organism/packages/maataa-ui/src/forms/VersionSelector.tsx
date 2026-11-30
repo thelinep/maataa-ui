@@ -78,7 +78,7 @@ export function VersionSelector({
       >
         <label
           htmlFor={`${id}-v`}
-          style={{ display: "flex", flexDirection: "column", gap: 2, fontWeight: 500 }}
+          style={{ fontSize: typographyTokens.fontSize.md, display: "flex", flexDirection: "column", gap: 2, fontWeight: 500 }}
         >
           {subject} version
           <select

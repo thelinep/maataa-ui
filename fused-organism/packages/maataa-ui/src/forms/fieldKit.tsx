@@ -67,6 +67,7 @@ export function FieldFrame({
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
   const labelStyle: React.CSSProperties = {
+    fontSize: typographyTokens.fontSize.md,
     fontWeight: 500,
     color: error ? colorTokens.interactive.error : colorTokens.text.primary,
     padding: 0,
