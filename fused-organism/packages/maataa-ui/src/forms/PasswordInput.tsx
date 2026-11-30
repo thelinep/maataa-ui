@@ -4,8 +4,9 @@
  */
 
 import { useT, msg } from "../i18n/LocaleProvider";
+import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "@maataa/primitives/style-engine";
 import React, { useId, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, radiusTokens } from "../tokens";
 
 export interface PasswordRule {
   label: string;
@@ -60,10 +61,12 @@ export function PasswordInput({
     [error ? `${id}-error` : null, rules ? `${id}-rules` : null].filter(Boolean).join(" ") ||
     undefined;
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+      <style>{controlCss(colorTokens.interactive.primary)}</style>
       <label
         htmlFor={id}
         style={{
+          display: "block",
           fontSize: typographyTokens.fontSize.md,
           fontWeight: 500,
           color: error ? colorTokens.interactive.error : colorTokens.text.primary,
@@ -84,23 +87,32 @@ export function PasswordInput({
           aria-describedby={describedBy}
           style={{
             flex: 1,
-            padding: "10px",
+            minWidth: 0,
+            height: `${CONTROL_HEIGHTS.md}px`,
+            boxSizing: "border-box",
+            padding: "0 12px",
             border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
-            borderRadius: 6,
+            borderRadius: radiusTokens.md,
             font: "inherit",
+            fontSize: "14px",
             background: colorTokens.background.primary,
             color: colorTokens.text.primary,
           }}
+          {...{ [CONTROL_ATTRIBUTE]: "" }}
           {...props}
         />
         <button
           type="button"
           aria-controls={id}
           onClick={() => setShown((s) => !s)}
+          {...{ [CONTROL_ATTRIBUTE]: "" }}
           style={{
             minWidth: 64,
+            height: `${CONTROL_HEIGHTS.md}px`,
+            boxSizing: "border-box",
+            padding: "0 12px",
             border: `1px solid ${colorTokens.border.control}`,
-            borderRadius: 6,
+            borderRadius: radiusTokens.md,
             background: colorTokens.background.primary,
             color: colorTokens.text.primary,
             cursor: "pointer",

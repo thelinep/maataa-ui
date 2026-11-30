@@ -11,7 +11,8 @@ export interface CheckboxProps extends Omit<
   "type" | "size" | "onChange"
 > {
   /**
-   * Whether checkbox is checked
+   * Whether checkbox is checked. Leave it out (and use `defaultChecked`) for an
+   * uncontrolled checkbox that works inside a plain HTML form.
    */
   checked?: boolean;
 
@@ -54,7 +55,8 @@ export interface CheckboxProps extends Omit<
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   (
     {
-      checked = false,
+      checked: checkedProp,
+      defaultChecked,
       onChange,
       label,
       description,
@@ -76,6 +78,19 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       [ref]
     );
     const [focusVisible, setFocusVisible] = React.useState(false);
+    // Uncontrolled when `checked` is not passed: start from `defaultChecked`,
+    // follow the user, and return to the default when the form is reset.
+    const controlled = checkedProp !== undefined;
+    const [innerChecked, setInnerChecked] = React.useState(Boolean(defaultChecked));
+    const checked = controlled ? Boolean(checkedProp) : innerChecked;
+    React.useEffect(() => {
+      if (controlled) return;
+      const form = inputRef.current?.form;
+      if (!form) return;
+      const onReset = () => setInnerChecked(Boolean(defaultChecked));
+      form.addEventListener("reset", onReset);
+      return () => form.removeEventListener("reset", onReset);
+    }, [controlled, defaultChecked]);
 
     // Every checkbox gets an id, so its label, description and error are
     // programmatically tied to it (WCAG 1.3.1, 4.1.2).
@@ -99,6 +114,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     }, [indeterminate]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!controlled) setInnerChecked(e.target.checked);
       onChange?.(e.target.checked);
     };
 

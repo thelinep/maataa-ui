@@ -87,7 +87,7 @@ export const FieldShell: React.FC<FieldShellProps> = ({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: spacingTokens.xs,
+        gap: "6px",
         width: "100%",
         ...style,
       }}
@@ -97,6 +97,7 @@ export const FieldShell: React.FC<FieldShellProps> = ({
           id={labelId}
           htmlFor={controlId}
           style={{
+            display: "block",
             fontSize: typographyTokens.fontSize.md,
             fontWeight: typographyTokens.fontWeight.medium,
             color: error ? colorTokens.interactive.error : colorTokens.text.primary,

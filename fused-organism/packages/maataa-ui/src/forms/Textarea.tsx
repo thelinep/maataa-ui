@@ -6,6 +6,7 @@
 import React, { useId, useState } from "react";
 import { colorTokens, radiusTokens } from "../tokens";
 import { FieldShell } from "./FieldShell";
+import { CONTROL_ATTRIBUTE, controlCss } from "@maataa/primitives/style-engine";
 
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -48,13 +49,17 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         error={error}
         helperText={helperText}
       >
+        <style>{controlCss(colorTokens.interactive.primary)}</style>
         <textarea
           ref={ref}
+          {...{ [CONTROL_ATTRIBUTE]: "" }}
           id={textareaId}
           className={className}
           style={{
             width: "100%",
-            padding: "10px",
+            padding: "10px 12px",
+            lineHeight: 1.5,
+            minHeight: "88px",
             fontSize: "14px",
             fontFamily: "inherit",
             border: `2px solid ${

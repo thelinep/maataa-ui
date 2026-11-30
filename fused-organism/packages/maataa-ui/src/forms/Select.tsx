@@ -88,9 +88,9 @@ const joinIds = (...ids: Array<string | undefined | false>) =>
   ids.filter(Boolean).join(" ") || undefined;
 
 const sizeMap = {
-  sm: { minHeight: "32px", fontSize: "14px", padding: "6px 12px" },
-  md: { minHeight: "40px", fontSize: "14px", padding: "8px 14px" },
-  lg: { minHeight: "48px", fontSize: "15px", padding: "10px 16px" },
+  sm: { minHeight: "36px", fontSize: "14px", padding: "2px 10px" },
+  md: { minHeight: "44px", fontSize: "14px", padding: "2px 12px" },
+  lg: { minHeight: "48px", fontSize: "15px", padding: "4px 16px" },
 } as const;
 
 const TYPEAHEAD_RESET_MS = 500;
@@ -564,8 +564,9 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
           width: "100%",
           boxSizing: "border-box",
           ...sizeStyle,
-          border: `1px solid ${borderColor}`,
-          outline: focused ? `1px solid ${colorTokens.interactive.primary}` : "none",
+          border: `2px solid ${borderColor}`,
+          outline: focused ? `2px solid ${colorTokens.interactive.primary}` : "none",
+          outlineOffset: focused ? "2px" : undefined,
           borderRadius: radiusTokens.md,
           backgroundColor: disabled
             ? colorTokens.background.tertiary
@@ -628,9 +629,16 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
             </span>
           </div>
         )}
-        <span aria-hidden="true" style={{ color: colorTokens.text.secondary, fontSize: "11px" }}>
-          ▼
-        </span>
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          style={{ flex: "none", color: disabled ? colorTokens.text.secondary : colorTokens.text.primary }}
+        >
+          <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </div>
 
       {showChips && selectedOptions.length > 0 && chipsLabelTarget && (

@@ -13,6 +13,9 @@ export {
   type SelectView,
 } from "./Select";
 
+// NativeSelect — the browser's own <select>, styled like Input
+export { NativeSelect, type NativeSelectProps, type NativeSelectOption } from "./NativeSelect";
+
 // Checkbox
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 
