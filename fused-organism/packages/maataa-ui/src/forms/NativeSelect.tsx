@@ -93,6 +93,11 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
             }}
           >
             {label}
+            {required && (
+              <span style={{ color: colorTokens.interactive.error, marginLeft: "2px" }} aria-hidden="true">
+                *
+              </span>
+            )}
           </label>
         )}
         <div style={{ position: "relative", display: "flex", alignItems: "center" }}>

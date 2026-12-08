@@ -107,3 +107,22 @@ describe("Disclosure", () => {
     expect(html).not.toMatch(/style="/);
   });
 });
+
+describe("required marker", () => {
+  it("marks required Input, NativeSelect, PasswordInput and Textarea the same way, hidden from assistive tech", () => {
+    const { container } = render(
+      <>
+        <Input label="Name" required />
+        <NativeSelect label="Status" required><option>A</option></NativeSelect>
+        <PasswordInput label="Password" value="" onChange={() => {}} required />
+        <Textarea label="Message" required />
+        <Input label="Optional" />
+      </>,
+    );
+    const labels = Array.from(container.querySelectorAll("label"));
+    const marked = labels.filter((label) => label.querySelector('span[aria-hidden="true"]')?.textContent === "*");
+    expect(marked.map((label) => label.firstChild?.textContent)).toEqual(["Name", "Status", "Password", "Message"]);
+    expect(screen.getByRole("textbox", { name: "Name" })).toBeRequired();
+    expect(screen.getByRole("textbox", { name: "Optional" })).not.toBeRequired();
+  });
+});

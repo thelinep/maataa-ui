@@ -4,6 +4,8 @@
 
 ### Minor Changes
 
+- NativeSelect and PasswordInput show the same required marker as FieldShell and
+  Textarea, so every required field is marked the same way.
 - CSP-safe styling. MAATAA components no longer emit `style="…"` attributes or bare
   `<style>` tags, which a strict Content-Security-Policy (`style-src` without
   `'unsafe-inline'`) drops from server-rendered HTML.

@@ -98,6 +98,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             }}
           >
             {label}
+            {required && (
+              <span style={{ color: colorTokens.interactive.error, marginLeft: "2px" }} aria-hidden="true">
+                *
+              </span>
+            )}
           </label>
         )}
         <div style={{ position: "relative", display: "flex", alignItems: "center" }}>

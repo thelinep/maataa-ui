@@ -4,6 +4,8 @@
 
 ### Patch Changes
 
+- Input shows the same required marker as FieldShell (an `aria-hidden` red `*` after
+  the label) when `required` is set.
 - CSP-safe styling. Adds `@maataa/primitives/style-engine` and MAATAA's own
   `jsx-runtime` / `jsx-dev-runtime`: host-element `style={{…}}` becomes
   deterministic `m-<hash>` classes and bare `<style>` tags are registered, so

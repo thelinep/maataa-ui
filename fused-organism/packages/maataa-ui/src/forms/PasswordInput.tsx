@@ -73,6 +73,11 @@ export function PasswordInput({
         }}
       >
         {label}
+        {props.required && (
+              <span style={{ color: colorTokens.interactive.error, marginLeft: "2px" }} aria-hidden="true">
+                *
+              </span>
+            )}
       </label>
       <div style={{ display: "flex", gap: spacingTokens.xs }}>
         <input
