@@ -1,6 +1,6 @@
 # MAATAA Kernel Public API
 
-Generated from all 20 public kernel and TLPS package entry points. The separate TypeScript React product package maintains its own export map. Do not edit manually.
+Generated from all public kernel, product and TLPS package entry points. The separate TypeScript React product package maintains its own export map. Do not edit manually.
 
 ## `@maataa/adapter-sdk`
 
@@ -111,6 +111,12 @@ Entry: `./src/index.mjs`
 - `searchRegistry`
 - `validateRegistry`
 
+## `@maataa/events`
+
+Entry: `./dist/index.js`
+
+_No named exports._
+
 ## `@tlps/evidence-primitives`
 
 Entry: `./dist/index.js`
@@ -118,6 +124,38 @@ Entry: `./dist/index.js`
 - `EvidencePrimitivesCatalog`
 - `EvidencePrimitivesCategories`
 - `implementedEvidencePrimitives`
+
+## `@maataa/film`
+
+Entry: `./dist/index.js`
+
+- `CallSheetEditor`
+- `CallSheetPrintView`
+- `CallSheetPublishBar`
+- `CastingProfileCard`
+- `CrewIdCard`
+- `CrewPositionRow`
+- `CrewProfile`
+- `LiveTranscript`
+- `PRODUCTION_DEPARTMENTS`
+- `PitchDeliveryReceipt`
+- `PitchRecipientSelector`
+- `PitchSlideThumbnail`
+- `ProductionListingCard`
+- `ProductionListingGrid`
+- `RehearsalSceneList`
+- `ScriptAnalysisChart`
+- `ScriptEditor`
+- `ShotList`
+- `VfxShotTable`
+- `WardrobeScheduleCard`
+- `fromNovaCallSheet`
+- `fromNovaShotList`
+- `productionRoleOptions`
+- `repairShotList`
+- `sceneRowsFromShotList`
+- `storyboardSwatches`
+- `themeInitScript`
 
 ## `@tlps/generative-primitives`
 
@@ -135,6 +173,99 @@ Entry: `./src/index.mjs`
 - `createHeadlessComponent`
 - `evidenceReceipt`
 - `policyOutcomes`
+
+## `@maataa/labs`
+
+Entry: `./dist/index.js`
+
+- `AncestralChainFlow`
+- `AreaLabel`
+- `AreaPolygon`
+- `AudienceRecommendationMeter`
+- `CHAKRAS`
+- `CadPlanViewer`
+- `CameraAngleAnnotation`
+- `ChakraCategoryRow`
+- `CloudLayer`
+- `ClusteredMarkers`
+- `CompassRose`
+- `ContractExpiryPill`
+- `ContractStatusBadge`
+- `CostDriverRow`
+- `CraftServiceMealCard`
+- `CrowdfundingProgressBar`
+- `DEPARTMENT_COLORS`
+- `DepartmentCoverageGrid`
+- `DietaryBadge`
+- `GasEstimate`
+- `GeoMap`
+- `GeoSearchBox`
+- `GovernanceVoteCard`
+- `Graticule`
+- `InvestorRow`
+- `LanguageCulturalTimeline`
+- `LocationComparisonCard`
+- `LocationSite`
+- `LocationThumbnailCard`
+- `MapCanvas`
+- `MapFeatureList`
+- `MapLayerToggle`
+- `MapLegend`
+- `MapPopup`
+- `MoonPositionWidget`
+- `OrbPin`
+- `PackageSummaryBar`
+- `PermitTimelineStrip`
+- `ProfitDistributionRing`
+- `QuadtreeGrid`
+- `RadiusCircle`
+- `RewardTierCard`
+- `RocketLaunch`
+- `RoutePolyline`
+- `SatelliteOrbitPath`
+- `ScaleBar`
+- `ScenarioSwitcher`
+- `SkillMeter`
+- `SmartContractStatusCard`
+- `SunPositionWidget`
+- `TLPClassificationCard`
+- `TerrainProfile`
+- `TokenBalanceCard`
+- `TrackerLayer`
+- `TransactionConfirmDialog`
+- `TransactionList`
+- `VehicleCapacityCard`
+- `VehicleRateRow`
+- `WalletAddress`
+- `WalletConnectButton`
+- `WeatherOverlayToggle`
+- `WeatherWidget`
+- `WindLayer`
+- `ZoomSlider`
+- `bearingDeg`
+- `boundsAround`
+- `clusterPoints`
+- `compassWord`
+- `daysUntil`
+- `distanceMetres`
+- `georeference`
+- `haversineKm`
+- `inrShort`
+- `mapsComponents`
+- `metresPerUnit`
+- `moonIllumination`
+- `moonPhaseName`
+- `moonPosition`
+- `niceScale`
+- `orbitGroundTrack`
+- `parseDxf`
+- `pathLengthKm`
+- `shortAddress`
+- `sunPosition`
+- `sunTimes`
+- `useMap`
+- `usePercent`
+- `weatherLayers`
 
 ## `@maataa/primitives`
 
@@ -189,6 +320,24 @@ Entry: `./src/index.mjs`
 - `createRenderPlan`
 - `renderText`
 
+## `@maataa/shell`
+
+Entry: `./dist/index.js`
+
+- `ShellBottomBar`
+- `ShellCommandPalette`
+- `ShellFrame`
+- `ShellHelperPanel`
+- `ShellPageBar`
+- `ShellPageIntro`
+- `ShellProvider`
+- `ShellRail`
+- `ShellSkipLink`
+- `ShellTopBar`
+- `ShellTopStrip`
+- `ShellViewMenu`
+- `useShell`
+
 ## `@tlps/templates`
 
 Entry: `./dist/index.js`
@@ -224,6 +373,8 @@ Entry: `./dist/index.js`
 - `paperTheme`
 - `radiusPalette`
 - `radiusTokens`
+- `responsiveBreakpoints`
+- `shellSizes`
 - `spacingTokens`
 - `themeToCss`
 - `themeToCssVariables`

@@ -1,5 +1,16 @@
 # @maataa/ui
 
+## 1.0.0-alpha.4
+
+### Minor Changes
+
+- Add the first product package map and a CSP-safe shared shell. Add film and labs compatibility facades while preserving historical `@maataa/ui` exports.
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.1
+
 ## 1.0.0-alpha.3
 
 ### Minor Changes
@@ -59,3 +70,8 @@
 - Updated dependencies [866993c]
   - @maataa/governance@0.4.2-alpha.0
   - @maataa/react@0.4.2-alpha.0
+
+### Deprecations
+
+- Film/production exports are now catalogued in `@maataa/film`; import them from that package for new work. Existing `@maataa/ui` imports remain supported during the compatibility window. Source modules are still shared with `@maataa/ui` in this first facade release.
+- Experimental/esoteric exports belong in `@maataa/labs`; existing `@maataa/ui` imports remain supported during the compatibility window.

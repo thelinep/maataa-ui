@@ -17,7 +17,17 @@ function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const filePath = path.join(directory, entry.name);
     const relativePath = path.relative(root, filePath).split(path.sep).join("/");
-    if (entry.isDirectory() && !["node_modules", "dist", "release", "legacy-artifacts", "storybook-static", "target"].includes(entry.name)) {
+    const generatedNextCache =
+      entry.name === ".next" ||
+      entry.name === ".next-playwright" ||
+      entry.name.startsWith(".next-playwright-");
+    if (
+      entry.isDirectory() &&
+      !generatedNextCache &&
+      !["node_modules", "dist", "release", "legacy-artifacts", "storybook-static", "target"].includes(
+        entry.name,
+      )
+    ) {
       walk(filePath);
     } else if (
       entry.isFile() &&

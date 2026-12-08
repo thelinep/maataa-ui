@@ -684,3 +684,16 @@ export function themesToCss(themes: readonly MaataaTheme[], options: ThemesToCss
   for (const theme of themes) rules.push(themeToCss(theme, `:root[${attribute}="${theme.name}"]`));
   return rules.join("\n");
 }
+
+/** Responsive breakpoints shared by application shells. */
+export const responsiveBreakpoints = { xs: 480, sm: 768, md: 1024, lg: 1280 } as const;
+
+/** Canonical shell region dimensions in CSS pixels. */
+export const shellSizes = {
+  topBar: 48,
+  pageBar: 44,
+  rail: 232,
+  railCollapsed: 64,
+  helperPanel: 340,
+  bottomBar: 56,
+} as const;

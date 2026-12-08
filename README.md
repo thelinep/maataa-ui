@@ -1,17 +1,34 @@
+# MAATAA UI — a reusable product foundation
+
+MAATAA UI is a reusable React component system for products with distinct domains and workflows. Shared tokens and primitives form the foundation; `@maataa/ui` supplies domain-neutral controls; `@maataa/shell` supplies the application frame; optional packs add film, events and experimental components. TLPS and NEVO are its first two product customers.
+
+## Product packages
+
+- `@maataa/tokens` — themes, semantic tokens and layout scales.
+- `@maataa/primitives` — stable building blocks.
+- `@maataa/ui` — shared forms, data, navigation, surfaces and feedback.
+- `@maataa/shell` — product-neutral application shell.
+- `@maataa/film` and `@maataa/events` — domain packs.
+- `@maataa/labs` — experimental work isolated from stable product APIs.
+
+The component packages declare React peers in the range `>=18.2.0 <20`. The shell has no Next.js runtime dependency; the App Router reference app is verified with Next.js 16.5.1 and React 19.3.1. That reference version is evidence for the example app, not a framework peer constraint. Stable APIs are semver-protected, beta APIs can change in a minor release with a changelog entry, and experimental work belongs in labs. See [`docs/product`](docs/product/) for the audit, package map, roadmap, stability policy and owner-operated private GitHub Packages procedure.
+
+---
+
 # Maataa UI - Advanced Relationship Intelligence Platform
 
 A comprehensive platform for relationship intelligence with real-time collaboration, advanced analytics, and enterprise-grade features.
 
 ## 📋 Project Status
 
-| Phase | Feature | Status | LOC | Tests |
-|-------|---------|--------|-----|-------|
-| 1 | M02 Design Token System | ✅ Complete | 800+ | 40+ |
-| 2 | Knowledge Base & Relationship Core | ✅ Complete | 1,200+ | 60+ |
-| 3 | Visualization & MediaPipe | ✅ Complete | 1,500+ | 50+ |
-| 4 | Advanced Analytics | ✅ Complete | 4,200+ | 140+ |
-| 5 | Real-time Collaboration | ✅ Complete | 4,500+ | 310+ |
-| 6 | Mobile & PWA | 🎯 Next | TBD | TBD |
+| Phase | Feature                            | Status      | LOC    | Tests |
+| ----- | ---------------------------------- | ----------- | ------ | ----- |
+| 1     | M02 Design Token System            | ✅ Complete | 800+   | 40+   |
+| 2     | Knowledge Base & Relationship Core | ✅ Complete | 1,200+ | 60+   |
+| 3     | Visualization & MediaPipe          | ✅ Complete | 1,500+ | 50+   |
+| 4     | Advanced Analytics                 | ✅ Complete | 4,200+ | 140+  |
+| 5     | Real-time Collaboration            | ✅ Complete | 4,500+ | 310+  |
+| 6     | Mobile & PWA                       | 🎯 Next     | TBD    | TBD   |
 
 **Total Delivered:** 12,200+ lines of production code with 600+ test cases
 
@@ -159,6 +176,7 @@ From the repository root, run `npm run fused:test` for domain-registry tests or 
 ## 🎯 Key Features
 
 ### Phase 5: Real-time Collaboration
+
 - ✅ WebSocket-based real-time updates
 - ✅ Automatic conflict resolution (OT)
 - ✅ Real-time presence indicators
@@ -167,6 +185,7 @@ From the repository root, run `npm run fused:test` for domain-registry tests or 
 - ✅ Comprehensive permission management
 
 ### Phase 4: Advanced Analytics
+
 - ✅ Network analysis algorithms
 - ✅ Entity and relationship metrics
 - ✅ Community detection
@@ -175,6 +194,7 @@ From the repository root, run `npm run fused:test` for domain-registry tests or 
 - ✅ Time series analysis
 
 ### Phase 3: Visualization & Accessibility
+
 - ✅ Interactive graph visualization
 - ✅ MediaPipe integration
 - ✅ WCAG 2.1 AA accessibility
@@ -182,12 +202,14 @@ From the repository root, run `npm run fused:test` for domain-registry tests or 
 - ✅ Screen reader support
 
 ### Phase 2: Core Backend
+
 - ✅ Entity and relationship management
 - ✅ Knowledge base system
 - ✅ Data persistence
 - ✅ API integration
 
 ### Phase 1: Design System
+
 - ✅ M02 Design Token System
 - ✅ Consistent styling
 - ✅ Component library
@@ -211,13 +233,13 @@ From the repository root, run `npm run fused:test` for domain-registry tests or 
 
 ## 📈 Performance
 
-| Metric | Target | Actual |
-|--------|--------|--------|
-| Message Latency | <100ms | <50ms ✅ |
-| Conflict Resolution | <10ms | <5ms ✅ |
-| Permission Check | <10ms | <5ms ✅ |
-| Concurrent Users | 500+ | 1000+ ✅ |
-| Code Coverage | 95%+ | 99% ✅ |
+| Metric              | Target | Actual   |
+| ------------------- | ------ | -------- |
+| Message Latency     | <100ms | <50ms ✅ |
+| Conflict Resolution | <10ms  | <5ms ✅  |
+| Permission Check    | <10ms  | <5ms ✅  |
+| Concurrent Users    | 500+   | 1000+ ✅ |
+| Code Coverage       | 95%+   | 99% ✅   |
 
 ## 🛠️ Development
 
@@ -265,18 +287,20 @@ git push origin feature/your-feature
 ## 🐛 Troubleshooting
 
 ### WebSocket Connection Issues
+
 ```typescript
 const stats = wsServer.getConnectionStats();
 if (stats.totalConnected === 0) {
-  console.error('No clients connected');
+  console.error("No clients connected");
 }
 ```
 
 ### Conflict Resolution Issues
+
 ```typescript
 const result = ot.transform(operation, [conflictingOp]);
 if (result.conflicts.length > 0) {
-  console.log('Conflicts detected:', result.conflicts);
+  console.log("Conflicts detected:", result.conflicts);
 }
 ```
 
@@ -299,6 +323,7 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTI
 ## 👥 Team
 
 **Maataa Development Team**
+
 - Lead Architect: Claude AI
 - Current Phase: 5 - Real-time Collaboration
 - Next Phase: 6 - Mobile & PWA (4-6 weeks)
@@ -313,18 +338,21 @@ Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTI
 ## 🎯 Roadmap
 
 ### Phase 6: Mobile & PWA (4-6 weeks)
+
 - Progressive Web App with offline support
 - iOS native app
 - Android native app
 - Location-based features
 
 ### Phase 7: AI-Powered Features (8-10 weeks)
+
 - NLP relationship extraction
 - Conversational interface
 - Smart suggestions
 - Content generation
 
 ### Phase 8: Enterprise Features (8-12 weeks)
+
 - Advanced security (SSO, MFA)
 - Multi-tenancy
 - Global distribution

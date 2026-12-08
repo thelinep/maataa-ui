@@ -35,6 +35,7 @@
     "release:version": "changeset version",
     "release:tag": "changeset git-tag",
     "release:tarballs": "node scripts/build-release-tarballs.mjs",
+    "release:pack": "node scripts/release-pack.mjs",
     "release:push-tags": "node scripts/push-internal-package-tags.mjs",
     "release:check:tarballs": "node scripts/check-tarball-release-ready.mjs",
     "test:package-consumers": "node scripts/test-package-consumers.mjs",
@@ -93,7 +94,9 @@
     "visuals:update:ui": "node scripts/update-ui-visual-baselines.mjs",
     "certify:m2": "npm run gate:m2-closeout && npm run gate:visual-policy && npm run gate:browser-runtime && npm run check:react-policy && npm run test:react && npm run certify:browser",
     "gate:m2-closeout": "node scripts/check-m2-closeout.mjs",
-    "gate:visual-policy": "node scripts/check-visual-policy.mjs"
+    "gate:visual-policy": "node scripts/check-visual-policy.mjs",
+    "test:shell:contracts": "npm run build --workspace=@maataa/shell && node --test packages/shell/test/*.test.mjs",
+    "test:shell:reference": "npm run build:ui && npm run build --workspace=@maataa-app/shell-reference && node --test tests/shell-reference/*.test.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",

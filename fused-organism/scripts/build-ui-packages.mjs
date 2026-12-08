@@ -8,6 +8,10 @@ const packages = [
   "tokens",
   "primitives",
   "maataa-ui",
+  "shell",
+  "film",
+  "events",
+  "labs",
   "domain-primitives",
   "workflow-primitives",
   "evidence-primitives",
@@ -73,8 +77,18 @@ for (const packageDirectory of packages) {
     // These categories contain hooks, browser APIs, or event-driven controls.
     // Keep static categories, registry data, tokens, and ThemeStyle server-safe.
     const clientCategories = new Set([
-      "./actions", "./ai", "./data", "./forms", "./i18n", "./maps", "./navigation",
-      "./status", "./surfaces", "./themes", "./trust", "./whiteboard",
+      "./actions",
+      "./ai",
+      "./data",
+      "./forms",
+      "./i18n",
+      "./maps",
+      "./navigation",
+      "./status",
+      "./surfaces",
+      "./themes",
+      "./trust",
+      "./whiteboard",
     ]);
     for (const [name, entry] of Object.entries(manifest.exports)) {
       if (!clientCategories.has(name)) continue;
@@ -89,7 +103,12 @@ for (const packageDirectory of packages) {
     // while rendering; they must render in the client/SSR module graph that the
     // host app's style registry flushes, so mark them as client entries. The
     // style engine, JSX runtime and registry data stay directive-free.
-    const serverSafe = new Set(["style-engine.js", "jsx-runtime.js", "jsx-dev-runtime.js", "masterPrimitiveRegistry.js"]);
+    const serverSafe = new Set([
+      "style-engine.js",
+      "jsx-runtime.js",
+      "jsx-dev-runtime.js",
+      "masterPrimitiveRegistry.js",
+    ]);
     const dist = path.join(packageRoot, "dist");
     for (const name of fs.readdirSync(dist)) {
       if (name.endsWith(".js") && !serverSafe.has(name)) addClientBoundary(path.join(dist, name));

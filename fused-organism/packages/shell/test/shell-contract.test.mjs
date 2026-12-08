@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import * as shell from "../dist/index.js";
+
+const preferences = { mode: "rail", railCollapsed: false, helperOpen: false, pageIntrosEnabled: true };
+const model = {
+  areas: [
+    {
+      id: "film",
+      label: "Film",
+      groups: [{ id: "work", items: [{ id: "home", label: "Today", href: "/today" }] }],
+    },
+  ],
+};
+
+test("public shell surface exports all required contracts and components", () => {
+  for (const name of [
+    "ShellProvider",
+    "ShellFrame",
+    "ShellTopBar",
+    "ShellRail",
+    "ShellTopStrip",
+    "ShellPageBar",
+    "ShellPageIntro",
+    "ShellHelperPanel",
+    "ShellBottomBar",
+    "ShellCommandPalette",
+    "ShellViewMenu",
+    "ShellSkipLink",
+    "useShell",
+  ])
+    assert.equal(typeof shell[name], "function", `${name} export`);
+});
+
+test("server preference selects the shell mode without inline styles or style tags", () => {
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences: { ...preferences, mode: "top" } },
+    React.createElement(
+      shell.ShellFrame,
+      { navModel: model, pageTitle: "Today" },
+      React.createElement("article", { "data-testid": "work" }, "Sample work"),
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /maataa-shell--top/);
+  assert.equal((html.match(/<header\b/g) ?? []).length, 1);
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert.equal((html.match(/<main\b/g) ?? []).length, 1);
+  assert.equal((html.match(/aria-label="Primary navigation"/g) ?? []).length, 1);
+  assert.equal((html.match(/aria-label="Helper panel"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /\sstyle=/);
+  assert.doesNotMatch(html, /<style\b/);
+});

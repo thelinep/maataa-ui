@@ -8,6 +8,9 @@ node_modules/
 dist/
 build/
 out/
+.next/
+.next-playwright/
+.next-playwright-*/
 release/
 coverage/
 .nyc_output/

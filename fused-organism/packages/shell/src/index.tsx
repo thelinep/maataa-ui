@@ -1,0 +1,673 @@
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+export type ShellMode = "rail" | "top" | "compact";
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  icon?: React.ReactNode;
+  badge?: string | number;
+  requiredRole?: string;
+  children?: NavItem[];
+}
+export interface NavGroup {
+  id: string;
+  label?: string;
+  items: NavItem[];
+}
+export interface NavArea {
+  id: string;
+  label: string;
+  groups: NavGroup[];
+}
+export interface NavModel {
+  areas: NavArea[];
+  context?: { title: string; subtitle?: string };
+}
+export interface ShellUser {
+  id: string;
+  name: string;
+  email?: string;
+  avatarUrl?: string;
+  roles?: string[];
+}
+export interface ShellWorkspace {
+  id: string;
+  name: string;
+}
+export interface ShellContextSwitch {
+  workspaces: ShellWorkspace[];
+  currentWorkspaceId?: string;
+  contexts?: Array<{ id: string; name: string }>;
+  currentContextId?: string;
+  onWorkspaceChange?: (id: string) => void;
+  onContextChange?: (id: string) => void;
+}
+export interface LayoutPreferences {
+  mode: ShellMode;
+  railCollapsed: boolean;
+  helperOpen: boolean;
+  pageIntrosEnabled: boolean;
+}
+export interface PreferenceStore {
+  get(): LayoutPreferences;
+  set(patch: Partial<LayoutPreferences>): void;
+}
+export interface PageIntro {
+  id: string;
+  kicker?: string;
+  title: string;
+  lead?: string;
+  points?: string[];
+  autoShow?: boolean;
+}
+export interface ShellAction {
+  id: string;
+  label: string;
+  onSelect: () => void;
+  primary?: boolean;
+  disabled?: boolean;
+}
+export interface ShellProviderProps {
+  children: React.ReactNode;
+  user: ShellUser;
+  preferences: LayoutPreferences;
+  preferenceStore?: PreferenceStore;
+  onSignOut?: () => void;
+}
+interface ShellState {
+  user: ShellUser;
+  preferences: LayoutPreferences;
+  setPreferences: (patch: Partial<LayoutPreferences>) => void;
+  onSignOut?: () => void;
+}
+const ShellContext = createContext<ShellState | null>(null);
+export function useShell(): ShellState {
+  const value = useContext(ShellContext);
+  if (!value) throw new Error("useShell must be used inside ShellProvider");
+  return value;
+}
+export function ShellProvider({
+  children,
+  user,
+  preferences,
+  preferenceStore,
+  onSignOut,
+}: ShellProviderProps) {
+  const [current, setCurrent] = useState(preferences);
+  const setPreferences = useCallback(
+    (patch: Partial<LayoutPreferences>) => {
+      setCurrent((prior) => {
+        const next = { ...prior, ...patch };
+        preferenceStore?.set(patch);
+        return next;
+      });
+    },
+    [preferenceStore],
+  );
+  const value = useMemo(
+    () => ({ user, preferences: current, setPreferences, onSignOut }),
+    [user, current, setPreferences, onSignOut],
+  );
+  return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;
+}
+
+export interface ShellFrameProps {
+  children: React.ReactNode;
+  navModel: NavModel;
+  pageTitle: string;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+  actions?: ShellAction[];
+  contextSwitch?: ShellContextSwitch;
+  productName?: string;
+  topBarContent?: React.ReactNode;
+  pageIntro?: PageIntro;
+  helper?: React.ReactNode;
+  mobileItems?: NavItem[];
+}
+export function ShellFrame({
+  children,
+  navModel,
+  pageTitle,
+  breadcrumbs = [],
+  actions = [],
+  contextSwitch,
+  productName = "MAATAA",
+  topBarContent,
+  pageIntro,
+  helper,
+  mobileItems,
+}: ShellFrameProps) {
+  const { user, preferences, setPreferences, onSignOut } = useShell();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [helperOpen, setHelperOpen] = useState(preferences.helperOpen);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
+  const paletteTrigger = useRef<HTMLButtonElement>(null);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  useEffect(() => {
+    const update = () =>
+      setKeyboardOpen(
+        Boolean(window.visualViewport && window.innerHeight - window.visualViewport.height > 160),
+      );
+    window.visualViewport?.addEventListener("resize", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+      if (event.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
+        mobileToggle.current?.focus();
+      }
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [menuOpen, mobileOpen]);
+  const visibleActions = actions;
+  const allItems = navModel.areas.flatMap((area) => area.groups.flatMap((group) => group.items));
+  const activeItems = mobileItems ?? allItems.slice(0, 5);
+  const mode = preferences.mode;
+  const nav = (
+    <nav className={`maataa-shell__nav maataa-shell__nav--${mode}`} aria-label="Primary navigation">
+      {navModel.areas.map((area) => (
+        <section className="maataa-shell__nav-area" key={area.id} aria-label={area.label}>
+          <h2>{area.label}</h2>
+          {area.groups.map((group) => (
+            <div className="maataa-shell__nav-group" key={group.id}>
+              {group.label && <h3>{group.label}</h3>}
+              {group.items.map((item) => (
+                <a
+                  className="maataa-shell__nav-link"
+                  href={item.href}
+                  key={item.id}
+                  aria-label={item.label}
+                  title={mode === "compact" ? item.label : undefined}
+                >
+                  <span className="maataa-shell__nav-icon" aria-hidden="true">
+                    {item.icon ?? "•"}
+                  </span>
+                  <span className="maataa-shell__nav-label">{item.label}</span>
+                  {item.badge != null && <span className="maataa-shell__badge">{item.badge}</span>}
+                </a>
+              ))}
+            </div>
+          ))}
+        </section>
+      ))}
+    </nav>
+  );
+  return (
+    <div className={`maataa-shell maataa-shell--${mode}`} data-testid="shell-frame">
+      <ShellSkipLink />
+      <ShellTopBar brand={productName}>
+        <button
+          ref={mobileToggle}
+          className="maataa-shell__mobile-toggle"
+          aria-expanded={mobileOpen}
+          aria-controls="shell-mobile-nav"
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        >
+          ☰
+        </button>
+        {topBarContent}
+        {contextSwitch && (
+          <div className="maataa-shell__switchers">
+            <label>
+              Workspace
+              <select
+                aria-label="Workspace"
+                value={contextSwitch.currentWorkspaceId ?? ""}
+                onChange={(e) => contextSwitch.onWorkspaceChange?.(e.target.value)}
+              >
+                {contextSwitch.workspaces.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {contextSwitch.contexts && (
+              <label>
+                Context
+                <select
+                  aria-label="Context"
+                  value={contextSwitch.currentContextId ?? ""}
+                  onChange={(e) => contextSwitch.onContextChange?.(e.target.value)}
+                >
+                  {contextSwitch.contexts.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+        <div className="maataa-shell__top-actions">
+          <button
+            ref={paletteTrigger}
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="⌘K (Open command palette)"
+          >
+            ⌘K
+          </button>
+          <ShellViewMenu mode={mode} onChange={(choice) => setPreferences({ mode: choice })} />
+          <button
+            type="button"
+            aria-label="Toggle helper panel"
+            aria-pressed={helperOpen}
+            onClick={() => {
+              const open = !helperOpen;
+              setHelperOpen(open);
+              setPreferences({ helperOpen: open });
+            }}
+          >
+            ⓘ
+          </button>
+          <button
+            type="button"
+            className="maataa-shell__user"
+            aria-expanded={menuOpen}
+            ref={menuButton}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {user.name}
+          </button>
+          {menuOpen && (
+            <div role="menu" className="maataa-shell__user-menu">
+              <div role="presentation">{user.email ?? user.name}</div>
+              <button type="button" role="menuitem" onClick={() => onSignOut?.()}>
+                Sign out
+              </button>
+            </div>
+          )}
+        </div>
+      </ShellTopBar>
+      {mode === "top" && <ShellTopStrip>{nav}</ShellTopStrip>}
+      <div className="maataa-shell__body">
+        {mode !== "top" && (
+          <ShellRail collapsed={mode === "compact" || preferences.railCollapsed}>
+            {nav}
+            <button
+              type="button"
+              onClick={() => setPreferences({ railCollapsed: !preferences.railCollapsed })}
+              aria-label={preferences.railCollapsed ? "Expand navigation" : "Collapse navigation"}
+            >
+              ⇤
+            </button>
+          </ShellRail>
+        )}
+        {mobileOpen && (
+          <div className="maataa-shell__mobile-panel" id="shell-mobile-nav">
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
+              Close
+            </button>
+            {nav}
+          </div>
+        )}
+        <div className={`maataa-shell__workspace ${helperOpen ? "has-helper" : ""}`}>
+          <ShellPageBar title={pageTitle} breadcrumbs={breadcrumbs} actions={visibleActions} />
+          <main id="shell-main" className="maataa-shell__main" tabIndex={-1}>
+            {pageIntro && <ShellPageIntro intro={pageIntro} />}
+            {children}
+          </main>
+        </div>
+        <ShellHelperPanel open={helperOpen}>{helper ?? <p>Help for this page</p>}</ShellHelperPanel>
+      </div>
+      <ShellBottomBar items={activeItems} hidden={keyboardOpen} />
+      <ShellCommandPalette
+        open={paletteOpen}
+        onClose={() => {
+          setPaletteOpen(false);
+          paletteTrigger.current?.focus();
+        }}
+        items={allItems}
+      />
+    </div>
+  );
+}
+
+export function ShellPageIntro({ intro }: { intro: PageIntro }) {
+  const { preferences, setPreferences } = useShell();
+  const [open, setOpen] = useState(Boolean(intro.autoShow && preferences.pageIntrosEnabled));
+  if (!open)
+    return (
+      <button className="maataa-shell__intro-open" type="button" onClick={() => setOpen(true)}>
+        About this page
+      </button>
+    );
+  return (
+    <div className="maataa-shell__scrim" role="presentation">
+      <section
+        className="maataa-shell__intro"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`intro-${intro.id}`}
+      >
+        <p>{intro.kicker}</p>
+        <h2 id={`intro-${intro.id}`}>{intro.title}</h2>
+        <p>{intro.lead}</p>
+        {intro.points && (
+          <ul>
+            {intro.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
+        <label>
+          <input
+            type="checkbox"
+            checked={!preferences.pageIntrosEnabled}
+            onChange={(e) => setPreferences({ pageIntrosEnabled: !e.target.checked })}
+          />{" "}
+          Don’t show page introductions automatically
+        </label>
+        <button type="button" onClick={() => setOpen(false)}>
+          Continue
+        </button>
+      </section>
+    </div>
+  );
+}
+
+export function ShellSkipLink({
+  href = "#shell-main",
+  children = "Skip to content",
+}: {
+  href?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <a className="maataa-shell__skip" href={href}>
+      {children}
+    </a>
+  );
+}
+export function ShellTopBar({
+  brand = "MAATAA",
+  children,
+}: {
+  brand?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <header className="maataa-shell__topbar">
+      <a className="maataa-shell__brand" href="/">
+        {brand}
+      </a>
+      {children}
+    </header>
+  );
+}
+export function ShellRail({
+  children,
+  collapsed = false,
+}: {
+  children?: React.ReactNode;
+  collapsed?: boolean;
+}) {
+  return <div className={`maataa-shell__rail ${collapsed ? "is-collapsed" : ""}`}>{children}</div>;
+}
+export function ShellTopStrip({ children }: { children?: React.ReactNode }) {
+  return <div className="maataa-shell__topstrip">{children}</div>;
+}
+export function ShellPageBar({
+  title,
+  breadcrumbs = [],
+  actions = [],
+}: {
+  title: string;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+  actions?: ShellAction[];
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const heading = useRef<HTMLDivElement>(null);
+  const actionRegion = useRef<HTMLDivElement>(null);
+  const measure = useRef<HTMLDivElement>(null);
+  const [visibleCount, setVisibleCount] = useState(actions.length);
+  const overflowButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const recompute = () => {
+      const widths = Array.from(measure.current?.children ?? []).map(
+        (el) => (el as HTMLElement).getBoundingClientRect().width,
+      );
+      const totalRegion =
+        actionRegion.current?.parentElement?.getBoundingClientRect().width ?? window.innerWidth;
+      const headingWidth = heading.current?.getBoundingClientRect().width ?? Math.min(420, title.length * 10);
+      const available = Math.max(44, totalRegion - headingWidth - 32);
+      const primaryIndex = Math.max(
+        0,
+        actions.findIndex((action) => action.primary),
+      );
+      let width = 0;
+      let count = 0;
+      for (const itemWidth of widths) {
+        const reserveMenu = count < actions.length - 1 ? 44 : 0;
+        if (width + itemWidth + reserveMenu > available) break;
+        width += itemWidth + 8;
+        count += 1;
+      }
+      setVisibleCount(Math.max(count, Math.min(actions.length, primaryIndex + 1)));
+    };
+    recompute();
+    const observer = new ResizeObserver(recompute);
+    if (actionRegion.current?.parentElement) observer.observe(actionRegion.current.parentElement);
+    return () => observer.disconnect();
+  }, [actions, title]);
+  const visible = actions.slice(0, visibleCount);
+  const overflow = actions.slice(visibleCount);
+  return (
+    <section className="maataa-shell__pagebar">
+      <div className="maataa-shell__page-heading" ref={heading}>
+        {breadcrumbs.length > 0 && (
+          <nav aria-label="Breadcrumb">
+            <ol>
+              {breadcrumbs.map((crumb) => (
+                <li key={crumb.label}>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <h1>{title}</h1>
+      </div>
+      <div className="maataa-shell__page-actions" ref={actionRegion}>
+        {visible.map((action) => (
+          <button
+            key={action.id}
+            type="button"
+            data-primary={action.primary ? "true" : "false"}
+            onClick={action.onSelect}
+            disabled={action.disabled}
+          >
+            {action.label}
+          </button>
+        ))}
+        {overflow.length > 0 && (
+          <div className="maataa-shell__overflow">
+            <button
+              ref={overflowButton}
+              type="button"
+              aria-label="More page actions"
+              aria-expanded={expanded}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && expanded) {
+                  setExpanded(false);
+                  overflowButton.current?.focus();
+                }
+              }}
+              onClick={() => setExpanded((value) => !value)}
+            >
+              ⋯
+            </button>
+            {expanded && (
+              <div
+                role="menu"
+                className="maataa-shell__overflow-menu"
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setExpanded(false);
+                    overflowButton.current?.focus();
+                  }
+                }}
+              >
+                {overflow.map((action) => (
+                  <button
+                    role="menuitem"
+                    key={action.id}
+                    type="button"
+                    onClick={() => {
+                      action.onSelect();
+                      setExpanded(false);
+                    }}
+                  >
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="maataa-shell__measure" aria-hidden="true" ref={measure}>
+        {actions.map((action) => (
+          <button key={action.id} type="button">
+            {action.label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function ShellHelperPanel({ open, children }: { open: boolean; children?: React.ReactNode }) {
+  return (
+    <aside className={`maataa-shell__helper ${open ? "is-open" : ""}`} aria-label="Helper panel">
+      {open && children}
+    </aside>
+  );
+}
+export function ShellBottomBar({ items, hidden = false }: { items: NavItem[]; hidden?: boolean }) {
+  return (
+    <nav className="maataa-shell__bottom" aria-label="Mobile navigation" hidden={hidden}>
+      {items.slice(0, 5).map((item) => (
+        <a href={item.href} key={item.id}>
+          <span aria-hidden="true">{item.icon ?? "•"}</span>
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+export function ShellCommandPalette({
+  open,
+  onClose,
+  items,
+}: {
+  open: boolean;
+  onClose: () => void;
+  items: NavItem[];
+}) {
+  const search = useRef<HTMLInputElement>(null);
+  if (!open) return null;
+  return (
+    <div className="maataa-shell__scrim" onMouseDown={onClose}>
+      <section
+        className="maataa-shell__palette"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shell-palette-title"
+        onMouseDown={(event) => event.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") onClose();
+        }}
+      >
+        <h2 id="shell-palette-title">Go to or do…</h2>
+        <input
+          ref={search}
+          autoFocus
+          aria-label="Search commands"
+          onChange={(event) => {
+            const query = event.target.value.toLowerCase();
+            document.querySelectorAll<HTMLElement>("[data-command]").forEach((element) => {
+              element.hidden = !element.dataset.command?.includes(query);
+            });
+          }}
+        />
+        <div role="listbox" aria-label="Commands">
+          {items.map((item) => (
+            <a role="option" data-command={item.label.toLowerCase()} href={item.href} key={item.id}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (mode: ShellMode) => void }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="maataa-shell__view">
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            setOpen(false);
+            button.current?.focus();
+          }
+        }}
+        onClick={() => setOpen((value) => !value)}
+      >
+        View
+      </button>
+      {open && (
+        <div
+          className="maataa-shell__view-menu"
+          role="menu"
+          aria-label="Layout mode"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              button.current?.focus();
+            }
+          }}
+        >
+          {(["rail", "top", "compact"] as const).map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              role="menuitemradio"
+              aria-checked={mode === choice}
+              onClick={() => {
+                onChange(choice);
+                setOpen(false);
+                button.current?.focus();
+              }}
+            >
+              {choice}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,12 @@
+# @maataa/film
+
+## 0.1.0-alpha.1
+
+### Minor Changes
+
+- Add the first product package map and a CSP-safe shared shell. Add film and labs compatibility facades while preserving historical `@maataa/ui` exports.
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/ui@1.0.0-alpha.4

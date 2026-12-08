@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.1
+
+### Patch Changes
+
+- Add the first product package map and a CSP-safe shared shell. Add film and labs compatibility facades while preserving historical `@maataa/ui` exports.
+
 ## 0.4.2-alpha.0
 
 ### Patch Changes
