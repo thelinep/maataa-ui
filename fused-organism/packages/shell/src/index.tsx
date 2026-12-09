@@ -8,6 +8,7 @@ export interface NavItem {
   icon?: React.ReactNode;
   badge?: string | number;
   requiredRole?: string;
+  current?: boolean;
   children?: NavItem[];
 }
 export interface NavGroup {
@@ -124,6 +125,7 @@ export interface ShellFrameProps {
   pageIntro?: PageIntro;
   helper?: React.ReactNode;
   mobileItems?: NavItem[];
+  mainLandmark?: boolean;
 }
 export function ShellFrame({
   children,
@@ -137,6 +139,7 @@ export function ShellFrame({
   pageIntro,
   helper,
   mobileItems,
+  mainLandmark = true,
 }: ShellFrameProps) {
   const { user, preferences, setPreferences, onSignOut } = useShell();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -148,15 +151,28 @@ export function ShellFrame({
   const paletteTrigger = useRef<HTMLButtonElement>(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   useEffect(() => {
-    const update = () =>
+    const update = () => {
+      const active = document.activeElement;
+      const textEntry =
+        (active instanceof HTMLInputElement &&
+          !["button", "submit", "reset", "checkbox", "radio", "file", "hidden", "range", "color"].includes(
+            active.type,
+          )) ||
+        active instanceof HTMLTextAreaElement ||
+        (active instanceof HTMLElement && active.isContentEditable);
       setKeyboardOpen(
-        Boolean(window.visualViewport && window.innerHeight - window.visualViewport.height > 160),
+        Boolean(textEntry && window.visualViewport && window.innerHeight - window.visualViewport.height > 160),
       );
+    };
     window.visualViewport?.addEventListener("resize", update);
     window.addEventListener("resize", update);
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", update);
     return () => {
       window.visualViewport?.removeEventListener("resize", update);
       window.removeEventListener("resize", update);
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
     };
   }, []);
   useEffect(() => {
@@ -195,6 +211,7 @@ export function ShellFrame({
                   href={item.href}
                   key={item.id}
                   aria-label={item.label}
+                  aria-current={item.current ? "page" : undefined}
                   title={mode === "compact" ? item.label : undefined}
                 >
                   <span className="maataa-shell__nav-icon" aria-hidden="true">
@@ -324,10 +341,17 @@ export function ShellFrame({
         )}
         <div className={`maataa-shell__workspace ${helperOpen ? "has-helper" : ""}`}>
           <ShellPageBar title={pageTitle} breadcrumbs={breadcrumbs} actions={visibleActions} />
-          <main id="shell-main" className="maataa-shell__main" tabIndex={-1}>
-            {pageIntro && <ShellPageIntro intro={pageIntro} />}
-            {children}
-          </main>
+          {mainLandmark ? (
+            <main id="shell-main" className="maataa-shell__main" tabIndex={-1}>
+              {pageIntro && <ShellPageIntro intro={pageIntro} />}
+              {children}
+            </main>
+          ) : (
+            <div id="shell-main" className="maataa-shell__main" tabIndex={-1}>
+              {pageIntro && <ShellPageIntro intro={pageIntro} />}
+              {children}
+            </div>
+          )}
         </div>
         <ShellHelperPanel open={helperOpen}>{helper ?? <p>Help for this page</p>}</ShellHelperPanel>
       </div>

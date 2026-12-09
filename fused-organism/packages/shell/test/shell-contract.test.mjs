@@ -10,7 +10,7 @@ const model = {
     {
       id: "film",
       label: "Film",
-      groups: [{ id: "work", items: [{ id: "home", label: "Today", href: "/today" }] }],
+      groups: [{ id: "work", items: [{ id: "home", label: "Today", href: "/today", current: true }] }],
     },
   ],
 };
@@ -50,7 +50,24 @@ test("server preference selects the shell mode without inline styles or style ta
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert.equal((html.match(/<main\b/g) ?? []).length, 1);
   assert.equal((html.match(/aria-label="Primary navigation"/g) ?? []).length, 1);
+  assert.match(html, /aria-current="page"/);
   assert.equal((html.match(/aria-label="Helper panel"/g) ?? []).length, 1);
   assert.doesNotMatch(html, /\sstyle=/);
   assert.doesNotMatch(html, /<style\b/);
+});
+
+
+test("shell can leave the main landmark to a page that already provides one", () => {
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences },
+    React.createElement(
+      shell.ShellFrame,
+      { navModel: model, pageTitle: "Today", mainLandmark: false },
+      React.createElement("main", { "data-testid": "page-main" }, "Page content"),
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /<div id="shell-main" class="maataa-shell__main"/);
+  assert.equal((html.match(/<main\b/g) ?? []).length, 1);
 });
