@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 
 export type ShellMode = "rail" | "top" | "compact";
 export interface NavItem {
@@ -608,7 +608,13 @@ export function ShellCommandPalette({
   items: NavItem[];
 }) {
   const search = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   if (!open) return null;
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const filteredItems = items.filter((item) => item.label.toLocaleLowerCase().includes(normalizedQuery));
+  const activeItem = filteredItems[activeIndex];
   return (
     <div className="maataa-shell__scrim" onMouseDown={onClose}>
       <section
@@ -625,17 +631,39 @@ export function ShellCommandPalette({
         <input
           ref={search}
           autoFocus
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={filteredItems.length > 0}
+          aria-controls={listId}
+          aria-activedescendant={activeItem ? `${listId}-${activeItem.id}` : undefined}
           aria-label="Search commands"
+          value={query}
           onChange={(event) => {
-            const query = event.target.value.toLowerCase();
-            document.querySelectorAll<HTMLElement>("[data-command]").forEach((element) => {
-              element.hidden = !element.dataset.command?.includes(query);
-            });
+            setQuery(event.target.value);
+            setActiveIndex(0);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" && filteredItems.length > 0) {
+              event.preventDefault();
+              setActiveIndex((index) => Math.min(index + 1, filteredItems.length - 1));
+            } else if (event.key === "ArrowUp" && filteredItems.length > 0) {
+              event.preventDefault();
+              setActiveIndex((index) => Math.max(index - 1, 0));
+            } else if (event.key === "Enter" && activeItem) {
+              event.preventDefault();
+              window.location.assign(activeItem.href);
+            }
           }}
         />
-        <div role="listbox" aria-label="Commands">
-          {items.map((item) => (
-            <a role="option" data-command={item.label.toLowerCase()} href={item.href} key={item.id}>
+        <div id={listId} role="listbox" aria-label="Commands">
+          {filteredItems.map((item, index) => (
+            <a
+              id={`${listId}-${item.id}`}
+              role="option"
+              aria-selected={index === activeIndex}
+              href={item.href}
+              key={item.id}
+            >
               {item.label}
             </a>
           ))}

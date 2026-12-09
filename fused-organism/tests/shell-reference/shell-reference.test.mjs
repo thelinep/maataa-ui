@@ -258,3 +258,21 @@ test("helper consumes 340px and keyboard menus return focus", async () => {
     await page.close();
   }
 });
+
+test("command palette filters and activates the selected result with Enter", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    await page.goto(baseURL, { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    const palette = page.getByRole("dialog", { name: "Go to or do…" });
+    const search = palette.getByRole("combobox", { name: "Search commands" });
+    await search.fill("Screenplay");
+    const option = palette.getByRole("option", { name: "Screenplay" });
+    await assert.doesNotReject(() => option.waitFor({ state: "visible" }));
+    await search.press("Enter");
+    await page.waitForURL(/#script$/);
+    assert.equal(new URL(page.url()).hash, "#script");
+  } finally {
+    await page.close();
+  }
+});
