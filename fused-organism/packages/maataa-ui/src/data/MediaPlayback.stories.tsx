@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import {
-  TimecodeReadout,
-  MediaScrubber,
-  TimelinePlayhead,
-  AudioPlayer,
-  Slate,
-} from "./MediaPlayback";
+import { TimecodeReadout, MediaScrubber, TimelinePlayhead, AudioPlayer } from "./MediaPlayback";
 
 const meta = { title: "Data/MediaPlayback", tags: ["autodocs"] } satisfies Meta;
 export default meta;
@@ -62,19 +56,3 @@ function Demo() {
   );
 }
 export const Default: Story = { render: () => <Demo /> };
-
-export const SlateStory: Story = {
-  name: "Slate",
-  render: () => (
-    <Slate
-      production="Monsoon Wedding"
-      roll="A012"
-      scene="14C"
-      take={3}
-      director="Asha Verma"
-      camera="A"
-      date="21 Nov 2026"
-      flags={["Night", "Sync"]}
-    />
-  ),
-};

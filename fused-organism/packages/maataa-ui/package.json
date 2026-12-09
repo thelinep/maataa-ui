@@ -1,6 +1,6 @@
 {
   "name": "@maataa/ui",
-  "version": "1.0.0-alpha.4",
+  "version": "1.0.0-alpha.5",
   "maataaPolicy": {
     "versioning": "independent",
     "apiManifest": "separate-typescript-package",
@@ -74,6 +74,10 @@
     "./maps": {
       "types": "./dist/maps/index.d.ts",
       "default": "./dist/maps/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
     },
     "./data": {
       "types": "./dist/data/index.d.ts",

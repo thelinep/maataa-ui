@@ -60,7 +60,10 @@ export function MFAChallenge({ onSubmit, error, busy, length = 6, onCancel }: MF
               "Enter one of the recovery codes you saved when you set up two-step verification. Each code works once."
             )}
       </p>
-      <label htmlFor={`${id}-code`} style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}>
+      <label
+        htmlFor={`${id}-code`}
+        style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}
+      >
         {kind === "totp" ? t("Verification code") : t("Recovery code")}
       </label>
       <input

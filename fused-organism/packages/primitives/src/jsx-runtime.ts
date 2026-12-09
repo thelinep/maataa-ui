@@ -54,7 +54,8 @@ export function transformHostProps(type: unknown, props: Props): Props | null {
   const style = props.style;
   if (!style || typeof style !== "object") return props;
   const className = styleClass(style as Record<string, unknown>);
-  const { style: _removed, ...rest } = props;
+  const rest = { ...props };
+  delete rest.style;
   if (!className) return rest;
   const existing = rest.className;
   rest.className = typeof existing === "string" && existing ? `${existing} ${className}` : className;

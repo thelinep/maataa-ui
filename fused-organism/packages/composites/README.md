@@ -1,3 +1,3 @@
 # @tlps/composites
 
-This extracted workspace package owns the registry categories assigned to `@tlps/composites`. It builds and exports a package-scoped catalog. Entries marked `planned` are not shipped components; implementations remain to be added under this package.
+> Deprecated compatibility alias. Import the canonical implementation and registry exports from `@maataa/film`. This alias is retained during the Phase 0 migration window.

@@ -23,14 +23,51 @@ import type { CSSProperties } from "react";
 
 /** CSS properties that React leaves unitless when given a number. */
 const UNITLESS = new Set([
-  "animationIterationCount", "aspectRatio", "borderImageOutset", "borderImageSlice",
-  "borderImageWidth", "boxFlex", "boxFlexGroup", "boxOrdinalGroup", "columnCount", "columns",
-  "flex", "flexGrow", "flexPositive", "flexShrink", "flexNegative", "flexOrder", "gridArea",
-  "gridRow", "gridRowEnd", "gridRowSpan", "gridRowStart", "gridColumn", "gridColumnEnd",
-  "gridColumnSpan", "gridColumnStart", "fontWeight", "lineClamp", "lineHeight", "opacity",
-  "order", "orphans", "scale", "tabSize", "widows", "zIndex", "zoom", "fillOpacity",
-  "floodOpacity", "stopOpacity", "strokeDasharray", "strokeDashoffset", "strokeMiterlimit",
-  "strokeOpacity", "strokeWidth", "WebkitLineClamp",
+  "animationIterationCount",
+  "aspectRatio",
+  "borderImageOutset",
+  "borderImageSlice",
+  "borderImageWidth",
+  "boxFlex",
+  "boxFlexGroup",
+  "boxOrdinalGroup",
+  "columnCount",
+  "columns",
+  "flex",
+  "flexGrow",
+  "flexPositive",
+  "flexShrink",
+  "flexNegative",
+  "flexOrder",
+  "gridArea",
+  "gridRow",
+  "gridRowEnd",
+  "gridRowSpan",
+  "gridRowStart",
+  "gridColumn",
+  "gridColumnEnd",
+  "gridColumnSpan",
+  "gridColumnStart",
+  "fontWeight",
+  "lineClamp",
+  "lineHeight",
+  "opacity",
+  "order",
+  "orphans",
+  "scale",
+  "tabSize",
+  "widows",
+  "zIndex",
+  "zoom",
+  "fillOpacity",
+  "floodOpacity",
+  "stopOpacity",
+  "strokeDasharray",
+  "strokeDashoffset",
+  "strokeMiterlimit",
+  "strokeOpacity",
+  "strokeWidth",
+  "WebkitLineClamp",
 ]);
 
 /** Prefix of every generated class. */
@@ -44,9 +81,7 @@ const CACHE_LIMIT = 50_000;
 
 function hyphenate(property: string): string {
   if (property.startsWith("--")) return property;
-  return property
-    .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
-    .replace(/^ms-/, "-ms-");
+  return property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`).replace(/^ms-/, "-ms-");
 }
 
 function toValue(property: string, value: unknown): string {
@@ -221,7 +256,9 @@ const listeners = new Set<() => void>();
  * The selector repeats the class three times so the rule outranks ordinary
  * app CSS the way an inline style would, while still yielding to animations.
  */
-export function styleClass(style: CSSProperties | Record<string, unknown> | null | undefined): string | undefined {
+export function styleClass(
+  style: CSSProperties | Record<string, unknown> | null | undefined,
+): string | undefined {
   if (!style || typeof style !== "object") return undefined;
   const declarations = styleToDeclarations(style);
   if (!declarations) return undefined;
@@ -281,7 +318,10 @@ export function createStyleFlusher(): { flush(): string } {
   return {
     flush() {
       if (cursor >= entries.length) return "";
-      const css = entries.slice(cursor).map((entry) => entry.css).join("\n");
+      const css = entries
+        .slice(cursor)
+        .map((entry) => entry.css)
+        .join("\n");
       cursor = entries.length;
       return css;
     },

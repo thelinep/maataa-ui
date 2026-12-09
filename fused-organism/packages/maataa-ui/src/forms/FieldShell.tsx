@@ -5,7 +5,7 @@
 
 import React, { useId } from "react";
 import { FieldContext } from "../primitives/Input";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, typographyTokens } from "../tokens";
 
 export interface FieldShellProps {
   /**

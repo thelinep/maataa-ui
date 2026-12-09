@@ -71,7 +71,10 @@ export function InviteForm({ roles, onInvite, existing = [], busy, max = 20 }: I
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
-        <label htmlFor={`${id}-emails`} style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}>
+        <label
+          htmlFor={`${id}-emails`}
+          style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}
+        >
           {t("Email addresses")}
         </label>
         <span

@@ -75,7 +75,9 @@ describe("ThemeToggle", () => {
     // Light reads the default tokens, which are CSS variables with a fallback.
     expect(declaredStyle(toggle).backgroundColor).toBe(colorTokens.background.secondary);
     fireEvent.click(toggle);
-    expect(declaredStyle(toggle).backgroundColor).toBe(hexToRgb(darkColorTokens.background.secondary));
+    expect(declaredStyle(toggle).backgroundColor).toBe(
+      hexToRgb(darkColorTokens.background.secondary)
+    );
   });
 
   it("forwards the ref to the button element", () => {

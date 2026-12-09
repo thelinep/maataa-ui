@@ -78,7 +78,10 @@ export function ApplicationForm({
     >
       <ErrorSummary errors={errors} />
       <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
-        <label htmlFor={`${id}-role`} style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}>
+        <label
+          htmlFor={`${id}-role`}
+          style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500 }}
+        >
           {t("Role")}
         </label>
         <select

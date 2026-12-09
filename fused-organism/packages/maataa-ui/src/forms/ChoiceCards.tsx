@@ -190,7 +190,7 @@ export const accountTypeOptions: ChoiceCardOption[] = [
 ];
 
 /** Common production roles for the role grid */
-export const productionRoleOptions: ChoiceCardOption[] = [
+const defaultProductionRoleOptions: ChoiceCardOption[] = [
   { value: "producer", label: msg("Producer"), icon: "🎬" },
   { value: "director", label: msg("Director"), icon: "🎥" },
   { value: "writer", label: msg("Writer"), icon: "✍️" },
@@ -219,7 +219,7 @@ export type RoleSelectionGridProps = Omit<
 /** RoleSelectionGrid: pick every role that applies */
 export const RoleSelectionGrid = ({
   legend = "What do you do? Pick all that apply.",
-  options = productionRoleOptions,
+  options = defaultProductionRoleOptions,
   ...p
 }: RoleSelectionGridProps) => (
   <ChoiceCards multiple legend={legend} options={options} minWidth={150} {...p} />

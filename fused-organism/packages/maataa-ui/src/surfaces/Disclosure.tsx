@@ -7,7 +7,10 @@ import React from "react";
 import { CONTROL_HEIGHTS, controlCss } from "@maataa/primitives/style-engine";
 import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
 
-export interface DisclosureProps extends Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, "title"> {
+export interface DisclosureProps extends Omit<
+  React.DetailsHTMLAttributes<HTMLDetailsElement>,
+  "title"
+> {
   /** The always-visible header text or content. */
   summary: React.ReactNode;
   /** Starts expanded. */
@@ -61,7 +64,8 @@ export const Disclosure = React.forwardRef<HTMLDetailsElement, DisclosureProps>(
             cursor: "pointer",
             userSelect: "none",
             borderRadius: radiusTokens.md,
-            fontSize: tone === "subtle" ? typographyTokens.fontSize.sm : typographyTokens.fontSize.md,
+            fontSize:
+              tone === "subtle" ? typographyTokens.fontSize.sm : typographyTokens.fontSize.md,
             fontWeight: tone === "subtle" ? 500 : 600,
             color: tone === "subtle" ? colorTokens.text.secondary : colorTokens.text.primary,
           }}
@@ -75,14 +79,21 @@ export const Disclosure = React.forwardRef<HTMLDetailsElement, DisclosureProps>(
             height="16"
             style={{ flex: "none" }}
           >
-            <path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M6 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           <span style={{ minWidth: 0 }}>{summary}</span>
         </summary>
         <div style={{ paddingTop: spacingTokens.sm }}>{children}</div>
       </details>
     );
-  },
+  }
 );
 
 Disclosure.displayName = "Disclosure";

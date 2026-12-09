@@ -15,50 +15,7 @@ export { DonutChart, type DonutChartProps, type DonutSlice } from "./DonutChart"
 export { DataTable, type DataTableProps, type DataTableColumn } from "./DataTable";
 export { encodeQr, type QrMatrix, type QrErrorLevel } from "./qr";
 export { QrCode, type QrCodeProps } from "./QrCode";
-export { ShotList, type ShotListProps, type ShotListScene, type ShotListShot } from "./ShotList";
-export {
-  readNovaOutput,
-  fromNovaCallSheet,
-  fromNovaShotList,
-  sceneRowsFromShotList,
-  parseSceneHeading,
-  fetchNovaOutputs,
-  type NovaOutput,
-  type NovaCallSheet,
-  type NovaShotList,
-} from "./nova";
-export { WorkstationOutputs, type WorkstationOutputsProps } from "./WorkstationOutputs";
 export { StarRating, type StarRatingProps } from "./StarRating";
-export { PRODUCTION_DEPARTMENTS, type ProductionDepartment } from "./departments";
-export {
-  BeingAvatar,
-  SPECIES,
-  type BeingAvatarProps,
-  type BeingAvatarVariant,
-  type Species,
-  type SpeciesKind,
-  type HealthMark,
-  type HealthState,
-} from "./BeingAvatar";
-export {
-  CrewIdCard,
-  departmentColor,
-  type CrewIdCardProps,
-  type CrewPerson,
-  type EmergencyContact,
-} from "./CrewIdCard";
-export {
-  CrewProfile,
-  type CrewProfileProps,
-  type CrewCredit,
-  type CrewTool,
-  type CrewUtil,
-  type CrewReview,
-  type CrewRate,
-  type CrewCallSheet,
-  type CrewDocument,
-} from "./CrewProfile";
-
 // Core people, record and history components
 export {
   Avatar,
@@ -87,13 +44,6 @@ export {
 export { SummaryReview, type SummaryReviewProps, type SummarySection } from "./SummaryReview";
 
 // Catalogue B: dispatch, dashboard, people, assets, budget, schedule, documents
-export {
-  ProductionListingCard,
-  ProductionListingGrid,
-  type ProductionListingItem,
-  type ProductionListingCardProps,
-  type ProductionListingGridProps,
-} from "./ProductionListing";
 export {
   RecordHeader,
   DetailList,
@@ -186,46 +136,6 @@ export {
   type DeliveryStatusListProps,
   type DeliveryRecord,
 } from "./DeliveryStatusList";
-export {
-  CallSheetPrintView,
-  type CallSheetPrintViewProps,
-  type CallContact,
-} from "./CallSheetPrintView";
-export {
-  TimesheetList,
-  TimesheetWeekSummary,
-  type TimesheetListProps,
-  type TimesheetSummary,
-  type TimesheetWeekSummaryProps,
-} from "./TimesheetViews";
-export {
-  SceneProgressTracker,
-  type SceneProgressTrackerProps,
-  type TrackedScene,
-} from "./SceneProgressTracker";
-export {
-  DroneFlightLog,
-  AltitudeDisplay,
-  OperatorSelector,
-  type DroneFlight,
-  type DroneFlightLogProps,
-  type AltitudeDisplayProps,
-  type DroneOperator,
-  type OperatorSelectorProps,
-} from "./DroneViews";
-export {
-  RehearsalSceneList,
-  AttendanceGrid,
-  DirectorNotesPanel,
-  RescheduleRequest,
-  type RehearsalScene,
-  type Attendance,
-  type AttendanceGridProps,
-  type DirectorNote,
-  type DirectorNotesPanelProps,
-  type RescheduleRequestProps,
-} from "./RehearsalViews";
-
 // Catalogue D: post-production
 export {
   VersionHistoryList,
@@ -233,7 +143,6 @@ export {
   type VersionEntry,
 } from "./VersionHistoryList";
 export { ReviewThread, type ReviewThreadProps, type ReviewNote } from "./ReviewThread";
-export { VfxShotTable, type VfxShotTableProps, type VfxShot } from "./VfxShotTable";
 export { CueList, cueLength, type CueListProps, type Cue } from "./CueList";
 
 // Catalogue E: business workflows
@@ -257,13 +166,6 @@ export {
   type Signatory,
   type SubsidyProgramme,
 } from "./BusinessLists";
-export {
-  PitchRecipientSelector,
-  PitchDeliveryReceipt,
-  type PitchContact,
-  type PitchRecipientSelectorProps,
-  type PitchDeliveryReceiptProps,
-} from "./PitchViews";
 export {
   NetworkingContactList,
   PrivateNotes,
@@ -335,7 +237,6 @@ export {
   MediaScrubber,
   TimelinePlayhead,
   AudioPlayer,
-  Slate,
   formatTimecode,
   parseTimecode,
   clock,
@@ -344,7 +245,6 @@ export {
   type ScrubMarker,
   type TimelinePlayheadProps,
   type AudioPlayerProps,
-  type SlateProps,
 } from "./MediaPlayback";
 export {
   Waveform,
@@ -376,108 +276,8 @@ export {
 } from "./MediaCapture";
 
 // UI element catalog batch J: domain composites
-export {
-  ScriptAnalysisChart,
-  pagesFromEighths,
-  CastingProfileCard,
-  CallTimeBadge,
-  SidesViewer,
-  WardrobeScheduleCard,
-  PerDiemTable,
-  WaiverSignatureBlock,
-  DeliverySpecCard,
-  ApprovalFrameMarker,
-  type SceneStat,
-  type CastingProfileCardProps,
-  type CallTimeBadgeProps,
-  type SideLine,
-  type SidesViewerProps,
-  type WardrobeChange,
-  type PerDiemRow,
-  type WaiverSignatureBlockProps,
-  type DeliverySpec,
-  type ApprovalFrameMarkerProps,
-} from "./ProductionComposites";
-export {
-  WeatherWidget,
-  LocationComparisonCard,
-  PermitTimelineStrip,
-  VehicleCapacityCard,
-  VehicleRateRow,
-  CraftServiceMealCard,
-  DietaryBadge,
-  CrewPositionRow,
-  DepartmentCoverageGrid,
-  SkillMeter,
-  PackageSummaryBar,
-  DEPARTMENT_COLORS,
-  type WeatherHour,
-  type WeatherWidgetProps,
-  type LocationOption,
-  type PermitStep,
-  type VehicleCapacityCardProps,
-  type VehicleRate,
-  type Diet,
-  type CraftServiceMealCardProps,
-  type CrewPosition,
-  type PackageLine,
-} from "./LogisticsComposites";
-export {
-  CostDriverRow,
-  ScenarioSwitcher,
-  ContractExpiryPill,
-  daysUntil,
-  inrShort,
-  TokenBalanceCard,
-  SmartContractStatusCard,
-  ProfitDistributionRing,
-  GovernanceVoteCard,
-  PitchSlideThumbnail,
-  InvestorRow,
-  CrowdfundingProgressBar,
-  RewardTierCard,
-  AudienceRecommendationMeter,
-  type CostDriver,
-  type Scenario,
-  type ContractState,
-  type Share,
-  type VoteOption,
-  type Investor,
-} from "./FinanceComposites";
-export {
-  ChakraCategoryRow,
-  CHAKRAS,
-  LanguageCulturalTimeline,
-  AncestralChainFlow,
-  TLPClassificationCard,
-  type ChakraId,
-  type ChakraCategoryRowProps,
-  type CulturalEra,
-  type Ancestor,
-  type TLPLevel,
-} from "./CultureComposites";
-
 // UI element catalog batch K
 export { JsonExplorer, type JsonExplorerProps } from "./JsonExplorer";
-export {
-  WalletConnectButton,
-  WalletAddress,
-  shortAddress,
-  TransactionList,
-  TransactionConfirmDialog,
-  GasEstimate,
-  DistributionEventLog,
-  ContractStatusBadge,
-  type WalletOption,
-  type WalletConnectButtonProps,
-  type Transaction,
-  type TxState,
-  type GasEstimateProps,
-  type TransactionConfirmDialogProps,
-  type DistributionEvent,
-  type ContractBadgeState,
-} from "./Web3";
-
 // Component metadata for Storybook and docs
 export const dataComponents = [
   {

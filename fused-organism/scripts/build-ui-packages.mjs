@@ -53,6 +53,78 @@ function addClientBoundary(filename) {
   }
 }
 
+function addLegacyUiCompatibilityExports() {
+  const uiRoot = path.join(root, "packages", "maataa-ui");
+  const uiDist = path.join(uiRoot, "dist");
+  for (const name of ["film", "labs"]) {
+    const source = path.join(root, "packages", name, "dist");
+    const target = path.join(uiDist, "legacy", name);
+    fs.rmSync(target, { recursive: true, force: true });
+    fs.cpSync(source, target, { recursive: true });
+  }
+
+  const modules = {
+    actions: ["film/actions/CallSheetPublishBar"],
+    ai: ["film/ai/ChatBlocks", "film/ai/LocalChat"],
+    data: [
+      ...[
+        "CallSheetPrintView",
+        "CrewIdCard",
+        "CrewProfile",
+        "DroneViews",
+        "LogisticsComposites",
+        "ProductionComposites",
+        "ProductionListing",
+        "RehearsalViews",
+        "SceneProgressTracker",
+        "ShotList",
+        "TimesheetViews",
+        "VfxShotTable",
+        "WorkstationOutputs",
+        "departments",
+        "nova",
+        "PitchViews",
+        "CrewMemberAvatar",
+        "Slate",
+        "PitchSlideThumbnail",
+      ].map((module) => `film/data/${module}`),
+      "labs/data/FinanceComposites",
+      "labs/data/CultureComposites",
+      "labs/data/Web3",
+      "labs/data/BeingAvatar",
+    ],
+    forms: [
+      "film/forms/CallSheetEditor",
+      "film/forms/ScriptEditor",
+      "film/forms/TimesheetEntryForm",
+      "film/forms/productionRoleOptions",
+    ],
+    maps: ["film/maps/LocationSite"],
+    whiteboard: ["film/whiteboard/ShotPickers", "film/whiteboard/storyboardSwatches"],
+  };
+
+  for (const [category, entries] of Object.entries(modules)) {
+    const js = path.join(uiDist, category, "index.js");
+    const dts = path.join(uiDist, category, "index.d.ts");
+    if (!fs.existsSync(js) || !fs.existsSync(dts))
+      throw new Error(`legacy alias target missing: ${category}`);
+    const blockJs = [
+      "",
+      "// Deprecated domain re-exports; remove in @maataa/ui 1.1.0.",
+      ...entries.map((entry) => `export * from "../legacy/${entry}.js";`),
+      "",
+    ].join("\n");
+    const blockDts = [
+      "",
+      "/** @deprecated Import these exports from @maataa/film or @maataa/labs. Compatibility removal is scheduled for @maataa/ui 1.1.0. */",
+      ...entries.map((entry) => `export * from "../legacy/${entry}.js";`),
+      "",
+    ].join("\n");
+    fs.appendFileSync(js, blockJs);
+    fs.appendFileSync(dts, blockDts);
+  }
+}
+
 if (!fs.existsSync(tsc)) {
   console.error("build: TypeScript is unavailable; install the fused workspace dependencies first");
   process.exit(1);
@@ -121,4 +193,5 @@ for (const packageDirectory of packages) {
   }
 }
 
+addLegacyUiCompatibilityExports();
 console.log(`build PASS: ${packages.length} canonical UI and TLPS packages`);

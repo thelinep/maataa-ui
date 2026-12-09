@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { LocaleProvider } from "../i18n/LocaleProvider";
-import { BeingAvatar } from "./BeingAvatar";
-import { CrewIdCard, type CrewPerson } from "./CrewIdCard";
-import { CrewProfile, type CrewProfileProps } from "./CrewProfile";
+import { BeingAvatar } from "@maataa/labs";
+import { CrewIdCard, CrewProfile, type CrewPerson, type CrewProfileProps } from "@maataa/film";
 
 const asha: CrewPerson = {
   id: "VFS-0142",

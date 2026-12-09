@@ -30,7 +30,8 @@ export interface NativeSelectProps extends React.SelectHTMLAttributes<HTMLSelect
   placeholder?: string;
 }
 
-const joinIds = (...ids: Array<string | undefined | false>) => ids.filter(Boolean).join(" ") || undefined;
+const joinIds = (...ids: Array<string | undefined | false>) =>
+  ids.filter(Boolean).join(" ") || undefined;
 
 /**
  * NativeSelect
@@ -68,7 +69,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
       "aria-invalid": ariaInvalid,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [focused, setFocused] = useState(false);
     const field = useField();
@@ -94,7 +95,10 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
           >
             {label}
             {required && (
-              <span style={{ color: colorTokens.interactive.error, marginLeft: "2px" }} aria-hidden="true">
+              <span
+                style={{ color: colorTokens.interactive.error, marginLeft: "2px" }}
+                aria-hidden="true"
+              >
                 *
               </span>
             )}
@@ -127,7 +131,9 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
               backgroundColor: colorTokens.background.primary,
               color: colorTokens.text.primary,
               boxSizing: "border-box",
-              ...(multiple ? null : { appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }),
+              ...(multiple
+                ? null
+                : { appearance: "none", WebkitAppearance: "none", MozAppearance: "none" }),
               cursor: disabled ? "not-allowed" : "pointer",
               opacity: disabled ? 0.6 : 1,
               ...style,
@@ -158,21 +164,30 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
             ))}
             {children}
           </select>
-          {!multiple && <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 16 16"
-            width="16"
-            height="16"
-            style={{
-              position: "absolute",
-              right: "12px",
-              pointerEvents: "none",
-              color: disabled ? colorTokens.text.secondary : colorTokens.text.primary,
-            }}
-          >
-            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>}
+          {!multiple && (
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              style={{
+                position: "absolute",
+                right: "12px",
+                pointerEvents: "none",
+                color: disabled ? colorTokens.text.secondary : colorTokens.text.primary,
+              }}
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
         </div>
         {error && (
           <span
@@ -184,13 +199,16 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
           </span>
         )}
         {helperText && !error && (
-          <span id={`${selectId}-help`} style={{ fontSize: "12px", color: colorTokens.text.secondary }}>
+          <span
+            id={`${selectId}-help`}
+            style={{ fontSize: "12px", color: colorTokens.text.secondary }}
+          >
             {helperText}
           </span>
         )}
       </div>
     );
-  },
+  }
 );
 
 NativeSelect.displayName = "NativeSelect";

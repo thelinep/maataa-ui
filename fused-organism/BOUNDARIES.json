@@ -20,33 +20,18 @@
     "@tlps/evidence-primitives": 8,
     "@tlps/generative-primitives": 8,
     "@tlps/composites": 8,
-    "@tlps/templates": 8
+    "@tlps/templates": 8,
+    "@maataa/film": 8,
+    "@maataa/labs": 8
   },
   "allowed": {
-    "@maataa/adapter-sdk": [
-      "@maataa/contracts"
-    ],
-    "@maataa/ai": [
-      "@maataa/contracts",
-      "@maataa/core"
-    ],
+    "@maataa/adapter-sdk": ["@maataa/contracts"],
+    "@maataa/ai": ["@maataa/contracts", "@maataa/core"],
     "@maataa/contracts": [],
-    "@maataa/control": [
-      "@maataa/contracts",
-      "@maataa/core",
-      "@maataa/governance",
-      "@maataa/adapter-sdk"
-    ],
-    "@maataa/core": [
-      "@maataa/contracts"
-    ],
-    "@maataa/governance": [
-      "@maataa/contracts",
-      "@maataa/core"
-    ],
-    "@maataa/primitives": [
-      "@maataa/tokens"
-    ],
+    "@maataa/control": ["@maataa/contracts", "@maataa/core", "@maataa/governance", "@maataa/adapter-sdk"],
+    "@maataa/core": ["@maataa/contracts"],
+    "@maataa/governance": ["@maataa/contracts", "@maataa/core"],
+    "@maataa/primitives": ["@maataa/tokens"],
     "@maataa/react": [
       "@maataa/core",
       "@maataa/ai",
@@ -63,14 +48,8 @@
       "@maataa/control",
       "@maataa/renderer"
     ],
-    "@maataa/registry": [
-      "@maataa/contracts"
-    ],
-    "@maataa/renderer": [
-      "@maataa/contracts",
-      "@maataa/core",
-      "@maataa/registry"
-    ],
+    "@maataa/registry": ["@maataa/contracts"],
+    "@maataa/renderer": ["@maataa/contracts", "@maataa/core", "@maataa/registry"],
     "@maataa/testing": [
       "@maataa/contracts",
       "@maataa/registry",
@@ -79,44 +58,23 @@
       "@maataa/adapter-sdk"
     ],
     "@maataa/tokens": [],
-    "@maataa/ui": [
-      "@maataa/governance",
-      "@maataa/react",
-      "@maataa/tokens",
-      "@maataa/primitives"
-    ],
-    "@tlps/composites": [
-      "@maataa/primitives"
-    ],
-    "@tlps/domain-primitives": [
-      "@maataa/primitives",
-      "@maataa/tokens"
-    ],
-    "@tlps/evidence-primitives": [
-      "@maataa/primitives"
-    ],
-    "@tlps/generative-primitives": [
-      "@maataa/primitives"
-    ],
-    "@tlps/templates": [
-      "@maataa/primitives"
-    ],
-    "@tlps/workflow-primitives": [
-      "@maataa/primitives"
-    ]
+    "@maataa/ui": ["@maataa/governance", "@maataa/react", "@maataa/tokens", "@maataa/primitives"],
+    "@maataa/events": ["@maataa/ui"],
+    "@tlps/composites": ["@maataa/film"],
+    "@tlps/domain-primitives": ["@maataa/film"],
+    "@tlps/evidence-primitives": ["@maataa/film"],
+    "@tlps/generative-primitives": ["@maataa/film"],
+    "@tlps/templates": ["@maataa/film"],
+    "@tlps/workflow-primitives": ["@maataa/film"],
+    "@maataa/film": ["@maataa/ui"],
+    "@maataa/labs": ["@maataa/ui"]
   },
   "experimentalDomain": {
     "package": "@maataa-ui/fixture-domain",
     "path": "experimental/domain-fixture",
-    "allowedDependencies": [
-      "@maataa/contracts",
-      "@maataa/core",
-      "@maataa/renderer"
-    ]
+    "allowedDependencies": ["@maataa/contracts", "@maataa/core", "@maataa/renderer"]
   },
-  "forbiddenDomainPrefixes": [
-    "@maataa-ui/"
-  ],
+  "forbiddenDomainPrefixes": ["@maataa-ui/"],
   "forbiddenTokens": [
     "@maataa-ui/events",
     "@maataa-ui/robotics",

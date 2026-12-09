@@ -22,11 +22,12 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@maataa/primitives": "^0.4.2-alpha.0"
+    "@maataa/film": "0.1.0-alpha.2"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/thelinep/maataa-ui.git",
     "directory": "fused-organism/packages/evidence-primitives"
-  }
+  },
+  "description": "DEPRECATED compatibility alias for @maataa/film; retained for the Phase 0 migration window."
 }

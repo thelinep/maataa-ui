@@ -120,7 +120,14 @@ export function ImageCropUpload({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.sm }}>
-      <label htmlFor={`${id}-file`} style={{ fontSize: typographyTokens.fontSize.md, fontWeight: 500, color: colorTokens.text.primary }}>
+      <label
+        htmlFor={`${id}-file`}
+        style={{
+          fontSize: typographyTokens.fontSize.md,
+          fontWeight: 500,
+          color: colorTokens.text.primary,
+        }}
+      >
         {label}
       </label>
       {hint && (

@@ -16,7 +16,9 @@ describe("control consistency", () => {
     const { container } = render(
       <>
         <Input label="Name" />
-        <NativeSelect label="Status"><option>A</option></NativeSelect>
+        <NativeSelect label="Status">
+          <option>A</option>
+        </NativeSelect>
         <PasswordInput label="Password" value="" onChange={() => {}} />
         <Button>Save</Button>
       </>
@@ -35,7 +37,9 @@ describe("control consistency", () => {
     const { container } = render(
       <>
         <Input label="Name" />
-        <NativeSelect label="Status"><option>A</option></NativeSelect>
+        <NativeSelect label="Status">
+          <option>A</option>
+        </NativeSelect>
         <Textarea label="Notes" />
         <Button>Save</Button>
       </>
@@ -54,11 +58,18 @@ describe("control consistency", () => {
 
   it("gives secondary buttons a visible edge", () => {
     render(<Button variant="secondary">Edit</Button>);
-    expect(declaredStyle(screen.getByRole("button", { name: "Edit" })).getPropertyValue("border")).toMatch(/^1px solid/);
+    expect(
+      declaredStyle(screen.getByRole("button", { name: "Edit" })).getPropertyValue("border")
+    ).toMatch(/^1px solid/);
   });
 
   it("drops the chevron and fixed height for a multiple NativeSelect", () => {
-    const { container } = render(<NativeSelect label="Cast" multiple><option>A</option><option>B</option></NativeSelect>);
+    const { container } = render(
+      <NativeSelect label="Cast" multiple>
+        <option>A</option>
+        <option>B</option>
+      </NativeSelect>
+    );
     expect(container.querySelector("svg")).toBeNull();
     expect(declaredStyle(container.querySelector("select")).height).toBe("");
   });
@@ -82,7 +93,11 @@ describe("uncontrolled Checkbox", () => {
   });
 
   it("keeps native required validation", () => {
-    render(<form><Checkbox id="r" name="terms" label="Accept" required /></form>);
+    render(
+      <form>
+        <Checkbox id="r" name="terms" label="Accept" required />
+      </form>
+    );
     const box = screen.getByLabelText("Accept") as HTMLInputElement;
     expect(box.required).toBe(true);
     expect(box.checkValidity()).toBe(false);
@@ -93,7 +108,11 @@ describe("uncontrolled Checkbox", () => {
 
 describe("Disclosure", () => {
   it("is a native details element with a 44px summary", () => {
-    const { container } = render(<Disclosure summary="Edit location"><p>Form</p></Disclosure>);
+    const { container } = render(
+      <Disclosure summary="Edit location">
+        <p>Form</p>
+      </Disclosure>
+    );
     const details = container.querySelector("details") as HTMLDetailsElement;
     const summary = container.querySelector("summary") as HTMLElement;
     expect(details.open).toBe(false);
@@ -102,7 +121,11 @@ describe("Disclosure", () => {
   });
 
   it("honours defaultOpen and renders on the server without inline styles", () => {
-    const html = renderToString(<Disclosure summary="Add" defaultOpen><p>Form</p></Disclosure>);
+    const html = renderToString(
+      <Disclosure summary="Add" defaultOpen>
+        <p>Form</p>
+      </Disclosure>
+    );
     expect(html).toMatch(/<details[^>]*open/);
     expect(html).not.toMatch(/style="/);
   });
@@ -113,15 +136,24 @@ describe("required marker", () => {
     const { container } = render(
       <>
         <Input label="Name" required />
-        <NativeSelect label="Status" required><option>A</option></NativeSelect>
+        <NativeSelect label="Status" required>
+          <option>A</option>
+        </NativeSelect>
         <PasswordInput label="Password" value="" onChange={() => {}} required />
         <Textarea label="Message" required />
         <Input label="Optional" />
-      </>,
+      </>
     );
     const labels = Array.from(container.querySelectorAll("label"));
-    const marked = labels.filter((label) => label.querySelector('span[aria-hidden="true"]')?.textContent === "*");
-    expect(marked.map((label) => label.firstChild?.textContent)).toEqual(["Name", "Status", "Password", "Message"]);
+    const marked = labels.filter(
+      (label) => label.querySelector('span[aria-hidden="true"]')?.textContent === "*"
+    );
+    expect(marked.map((label) => label.firstChild?.textContent)).toEqual([
+      "Name",
+      "Status",
+      "Password",
+      "Message",
+    ]);
     expect(screen.getByRole("textbox", { name: "Name" })).toBeRequired();
     expect(screen.getByRole("textbox", { name: "Optional" })).not.toBeRequired();
   });

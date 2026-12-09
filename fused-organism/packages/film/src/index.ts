@@ -1,30 +1,34 @@
-/** @deprecated Compatibility facade: implementations currently remain in @maataa/ui; import from this domain package for new work. */
-export {
-  CallSheetEditor,
-  CallSheetPrintView,
-  CallSheetPublishBar,
-  CastingProfileCard,
-  CrewIdCard,
-  CrewPositionRow,
-  CrewProfile,
-  LiveTranscript,
-  PRODUCTION_DEPARTMENTS,
-  PitchDeliveryReceipt,
-  PitchRecipientSelector,
-  PitchSlideThumbnail,
-  ProductionListingCard,
-  ProductionListingGrid,
-  RehearsalSceneList,
-  ScriptAnalysisChart,
-  ScriptEditor,
-  ShotList,
-  VfxShotTable,
-  WardrobeScheduleCard,
-  fromNovaCallSheet,
-  fromNovaShotList,
-  productionRoleOptions,
-  repairShotList,
-  sceneRowsFromShotList,
-  storyboardSwatches,
-  themeInitScript,
-} from "@maataa/ui";
+"use client";
+
+/** @maataa/film: canonical implementations for production and filmmaking UI. */
+export * from "./actions/CallSheetPublishBar";
+export * from "./ai/ChatBlocks";
+export * from "./ai/LocalChat";
+export * from "./data/CallSheetPrintView";
+export * from "./data/CrewIdCard";
+export * from "./data/CrewProfile";
+export * from "./data/DroneViews";
+export * from "./data/LogisticsComposites";
+export * from "./data/ProductionComposites";
+export * from "./data/ProductionListing";
+export * from "./data/RehearsalViews";
+export * from "./data/SceneProgressTracker";
+export * from "./data/ShotList";
+export * from "./data/TimesheetViews";
+export * from "./data/VfxShotTable";
+export * from "./data/WorkstationOutputs";
+export * from "./data/departments";
+export * from "./data/nova";
+export * from "./data/PitchViews";
+export * from "./data/CrewMemberAvatar";
+export * from "./forms/CallSheetEditor";
+export * from "./forms/ScriptEditor";
+export * from "./forms/TimesheetEntryForm";
+export * from "./forms/productionRoleOptions";
+export * from "./maps/LocationSite";
+export * from "./whiteboard/ShotPickers";
+export * from "./whiteboard/storyboardSwatches";
+export * from "./data/Slate";
+export * from "./data/PitchSlideThumbnail";
+export * from "./spatial";
+export * from "./legacy-registry";

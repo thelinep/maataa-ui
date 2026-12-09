@@ -23,17 +23,11 @@ export default defineConfig({
     },
     globals: true,
     environment: "jsdom",
-    setupFiles: ["./vitest.setup.ts"],
+    setupFiles: [fileURLToPath(new URL("./vitest.setup.ts", import.meta.url))],
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html", "lcov"],
-      exclude: [
-        "node_modules/",
-        "dist/",
-        ".storybook/",
-        "**/*.stories.tsx",
-        "**/*.test.tsx",
-      ],
+      exclude: ["node_modules/", "dist/", ".storybook/", "**/*.stories.tsx", "**/*.test.tsx"],
     },
   },
 });

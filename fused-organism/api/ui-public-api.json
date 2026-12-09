@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generated": true,
   "package": "@maataa/ui",
-  "version": "1.0.0-alpha.3",
+  "version": "1.0.0-alpha.5",
   "entries": [
     {
       "entry": ".",
@@ -82,7 +82,7 @@
         },
         {
           "name": "ApprovalFrameMarker",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "ArchiveButton",
@@ -266,7 +266,7 @@
         },
         {
           "name": "CallTimeBadge",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "CallbackList",
@@ -298,7 +298,7 @@
         },
         {
           "name": "CastingProfileCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "ChakraCategoryRow",
@@ -461,6 +461,10 @@
           "stability": "beta"
         },
         {
+          "name": "CrewMemberAvatar",
+          "stability": "beta"
+        },
+        {
           "name": "CrewPositionRow",
           "stability": "experimental"
         },
@@ -534,7 +538,7 @@
         },
         {
           "name": "DeliverySpecCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "DeliveryStatusList",
@@ -1210,7 +1214,7 @@
         },
         {
           "name": "PerDiemTable",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "PercentageInput",
@@ -1266,7 +1270,7 @@
         },
         {
           "name": "PitchSlideThumbnail",
-          "stability": "experimental"
+          "stability": "beta"
         },
         {
           "name": "Popover",
@@ -1554,7 +1558,7 @@
         },
         {
           "name": "ScriptAnalysisChart",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "ScriptEditor",
@@ -1646,7 +1650,7 @@
         },
         {
           "name": "SidesViewer",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "SignInForm",
@@ -2054,7 +2058,7 @@
         },
         {
           "name": "WaiverSignatureBlock",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "WalletAddress",
@@ -2066,7 +2070,7 @@
         },
         {
           "name": "WardrobeScheduleCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "WaterfallChart",
@@ -2542,7 +2546,7 @@
         },
         {
           "name": "pagesFromEighths",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "paperTheme",
@@ -4456,6 +4460,108 @@
       ]
     },
     {
+      "entry": "./tokens",
+      "target": "./dist/tokens.js",
+      "exports": [
+        {
+          "name": "builtInThemes",
+          "stability": "beta"
+        },
+        {
+          "name": "chartTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "colorTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "darkChartTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "darkColorTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "darkTheme",
+          "stability": "beta"
+        },
+        {
+          "name": "fontFamilyPalette",
+          "stability": "beta"
+        },
+        {
+          "name": "hemantTheme",
+          "stability": "beta"
+        },
+        {
+          "name": "highContrastTheme",
+          "stability": "beta"
+        },
+        {
+          "name": "limeTheme",
+          "stability": "beta"
+        },
+        {
+          "name": "paperColorPalette",
+          "stability": "beta"
+        },
+        {
+          "name": "paperTheme",
+          "stability": "beta"
+        },
+        {
+          "name": "radiusPalette",
+          "stability": "beta"
+        },
+        {
+          "name": "radiusTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "responsiveBreakpoints",
+          "stability": "beta"
+        },
+        {
+          "name": "shellSizes",
+          "stability": "beta"
+        },
+        {
+          "name": "spacingTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "themeToCss",
+          "stability": "beta"
+        },
+        {
+          "name": "themeToCssVariables",
+          "stability": "beta"
+        },
+        {
+          "name": "themesToCss",
+          "stability": "beta"
+        },
+        {
+          "name": "tlpsV2Theme",
+          "stability": "beta"
+        },
+        {
+          "name": "tokenVarName",
+          "stability": "beta"
+        },
+        {
+          "name": "transitionTokens",
+          "stability": "beta"
+        },
+        {
+          "name": "typographyTokens",
+          "stability": "beta"
+        }
+      ]
+    },
+    {
       "entry": "./data",
       "target": "./dist/data/index.js",
       "exports": [
@@ -4481,7 +4587,7 @@
         },
         {
           "name": "ApprovalFrameMarker",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "AreaChart",
@@ -4537,7 +4643,7 @@
         },
         {
           "name": "CallTimeBadge",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "CallbackList",
@@ -4549,7 +4655,7 @@
         },
         {
           "name": "CastingProfileCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "ChakraCategoryRow",
@@ -4592,6 +4698,10 @@
           "stability": "beta"
         },
         {
+          "name": "CrewMemberAvatar",
+          "stability": "beta"
+        },
+        {
           "name": "CrewPositionRow",
           "stability": "experimental"
         },
@@ -4621,7 +4731,7 @@
         },
         {
           "name": "DeliverySpecCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "DeliveryStatusList",
@@ -4813,7 +4923,7 @@
         },
         {
           "name": "PerDiemTable",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "PermitStatusCard",
@@ -4845,7 +4955,7 @@
         },
         {
           "name": "PitchSlideThumbnail",
-          "stability": "experimental"
+          "stability": "beta"
         },
         {
           "name": "PrivateNotes",
@@ -4945,7 +5055,7 @@
         },
         {
           "name": "ScriptAnalysisChart",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "ScrollTable",
@@ -4961,7 +5071,7 @@
         },
         {
           "name": "SidesViewer",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "SignatureStatusList",
@@ -5085,7 +5195,7 @@
         },
         {
           "name": "WaiverSignatureBlock",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "WalletAddress",
@@ -5097,7 +5207,7 @@
         },
         {
           "name": "WardrobeScheduleCard",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "WaterfallChart",
@@ -5185,7 +5295,7 @@
         },
         {
           "name": "pagesFromEighths",
-          "stability": "beta"
+          "stability": "experimental"
         },
         {
           "name": "parseSceneHeading",

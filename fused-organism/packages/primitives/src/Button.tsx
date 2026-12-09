@@ -99,49 +99,51 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const inactive = Boolean(disabled || isLoading);
     return (
       <>
-      <style>{controlCss(colorTokens.interactive.primary)}</style>
-      <button
-        ref={ref}
-        // Default to "button" so a button inside a <form> only submits when
-        // it explicitly asks to (type="submit").
-        type={type}
-        aria-busy={isLoading || undefined}
-        className={className}
-        style={{
-          ...variantStyles[variant],
-          ...sizeStyles[size],
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: spacingTokens.xs,
-          boxSizing: "border-box",
-          lineHeight: 1.2,
-          fontFamily: "inherit",
-          borderRadius: radiusTokens.md,
-          cursor: inactive ? "not-allowed" : "pointer",
-          transition: `background-color ${transitionTokens.base}, box-shadow ${transitionTokens.base}, transform ${transitionTokens.base}`,
-          fontWeight: "500",
-          ...(disabled && !isLoading ? disabledStyle : null),
-          ...(isLoading ? { opacity: 0.75 } : null),
-          ...style,
-          ...(disabled && !isLoading ? { backgroundColor: disabledStyle.backgroundColor, color: disabledStyle.color } : null),
-        }}
-        onMouseEnter={(e) => {
-          if (!inactive) {
-            e.currentTarget.style.transform = "translateY(-2px)";
-            e.currentTarget.style.boxShadow = colorTokens.shadow.md;
-          }
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = "translateY(0)";
-          e.currentTarget.style.boxShadow = "none";
-        }}
-        disabled={inactive}
-        {...{ [CONTROL_ATTRIBUTE]: "" }}
-        {...props}
-      >
-        {isLoading ? loadingText : children}
-      </button>
+        <style>{controlCss(colorTokens.interactive.primary)}</style>
+        <button
+          ref={ref}
+          // Default to "button" so a button inside a <form> only submits when
+          // it explicitly asks to (type="submit").
+          type={type}
+          aria-busy={isLoading || undefined}
+          className={className}
+          style={{
+            ...variantStyles[variant],
+            ...sizeStyles[size],
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: spacingTokens.xs,
+            boxSizing: "border-box",
+            lineHeight: 1.2,
+            fontFamily: "inherit",
+            borderRadius: radiusTokens.md,
+            cursor: inactive ? "not-allowed" : "pointer",
+            transition: `background-color ${transitionTokens.base}, box-shadow ${transitionTokens.base}, transform ${transitionTokens.base}`,
+            fontWeight: "500",
+            ...(disabled && !isLoading ? disabledStyle : null),
+            ...(isLoading ? { opacity: 0.75 } : null),
+            ...style,
+            ...(disabled && !isLoading
+              ? { backgroundColor: disabledStyle.backgroundColor, color: disabledStyle.color }
+              : null),
+          }}
+          onMouseEnter={(e) => {
+            if (!inactive) {
+              e.currentTarget.style.transform = "translateY(-2px)";
+              e.currentTarget.style.boxShadow = colorTokens.shadow.md;
+            }
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow = "none";
+          }}
+          disabled={inactive}
+          {...{ [CONTROL_ATTRIBUTE]: "" }}
+          {...props}
+        >
+          {isLoading ? loadingText : children}
+        </button>
       </>
     );
   },

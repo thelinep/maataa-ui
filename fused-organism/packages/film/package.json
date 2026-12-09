@@ -1,6 +1,6 @@
 {
   "name": "@maataa/film",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Film and production components for MAATAA UI",
   "license": "Apache-2.0",
   "type": "module",
@@ -18,10 +18,11 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "test": "node ../maataa-ui/node_modules/vitest/vitest.mjs run --config ../maataa-ui/vitest.config.ts"
   },
   "dependencies": {
-    "@maataa/ui": "1.0.0-alpha.4"
+    "@maataa/ui": "1.0.0-alpha.5"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20",

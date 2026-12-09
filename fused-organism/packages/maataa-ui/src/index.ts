@@ -41,5 +41,5 @@ export type {
 } from "./kernelIntegration";
 
 // Version
-export const VERSION = "1.0.0-alpha.0";
+export const VERSION = "1.0.0-alpha.5";
 export const PACKAGE_NAME = "@maataa/ui";

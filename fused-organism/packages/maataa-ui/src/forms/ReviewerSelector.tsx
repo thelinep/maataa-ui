@@ -128,7 +128,10 @@ export function ReviewerSelector({
             key={role.id}
             style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}
           >
-            <label htmlFor={selectId} style={{ fontSize: typographyTokens.fontSize.md, color: colorTokens.text.primary }}>
+            <label
+              htmlFor={selectId}
+              style={{ fontSize: typographyTokens.fontSize.md, color: colorTokens.text.primary }}
+            >
               {role.label}
               {!required && " "}
               {!required && (

@@ -102,3 +102,52 @@ test("core component implementations do not import domain packages or domain exp
   }
   assert.deepEqual(errors, [], errors.join("\n"));
 });
+
+test("Film and Labs depend on UI one-way and legacy TLPS packages alias Film", () => {
+  const packageDirs = ["film", "labs"];
+  const errors = [];
+  for (const dir of packageDirs) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages", dir, "package.json"), "utf8"));
+    const domainDependencies = Object.keys(manifest.dependencies ?? {}).filter((name) =>
+      name.startsWith("@maataa/"),
+    );
+    if (domainDependencies.join(",") !== "@maataa/ui")
+      errors.push(`${manifest.name} dependencies must point only to @maataa/ui`);
+    const sourceRoot = path.join(root, "packages", dir, "src");
+    for (const file of fs.readdirSync(sourceRoot, { recursive: true, withFileTypes: true })) {
+      if (!file.isFile() || !/\.(?:ts|tsx)$/.test(file.name) || /\.(?:stories|test)\.tsx?$/.test(file.name))
+        continue;
+      const fullPath = path.join(file.parentPath, file.name);
+      const source = ts.createSourceFile(
+        fullPath,
+        fs.readFileSync(fullPath, "utf8"),
+        ts.ScriptTarget.Latest,
+        true,
+      );
+      function visit(node) {
+        if (
+          ts.isImportDeclaration(node) &&
+          /^@maataa\/(?:film|labs|events)(?:\/|$)/.test(node.moduleSpecifier.text)
+        ) {
+          errors.push(`${manifest.name} imports a sibling domain package: ${node.moduleSpecifier.text}`);
+        }
+        ts.forEachChild(node, visit);
+      }
+      visit(source);
+    }
+  }
+  const aliases = [
+    "domain-primitives",
+    "workflow-primitives",
+    "evidence-primitives",
+    "generative-primitives",
+    "composites",
+    "templates",
+  ];
+  for (const dir of aliases) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages", dir, "package.json"), "utf8"));
+    if (manifest.dependencies?.["@maataa/film"] !== "0.1.0-alpha.2")
+      errors.push(`${manifest.name} must alias @maataa/film alpha.2`);
+  }
+  assert.deepEqual(errors, [], errors.join("\n"));
+});

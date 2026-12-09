@@ -10,20 +10,8 @@ export {
   type DrawingTool,
   type DrawingToolPaletteProps,
 } from "./DrawingToolPalette";
-export {
-  BrushColorPicker,
-  storyboardSwatches,
-  type BrushColorPickerProps,
-  type Swatch,
-} from "./BrushColorPicker";
+export { BrushColorPicker, type BrushColorPickerProps, type Swatch } from "./BrushColorPicker";
 export { FrameCanvas, type FrameCanvasProps, type FrameCanvasHandle } from "./FrameCanvas";
-export {
-  ShotTypeSelector,
-  CameraAnglePicker,
-  shotTypes,
-  cameraAngles,
-  type ShotTypeSelectorProps,
-} from "./ShotPickers";
 export {
   FrameTimelineStrip,
   moveItem,

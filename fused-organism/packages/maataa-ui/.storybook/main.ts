@@ -9,6 +9,8 @@ const config: StorybookConfig = {
   stories: [
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../src/**/*.mdx",
+    "../../film/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../../labs/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../../shell/stories/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   addons: [

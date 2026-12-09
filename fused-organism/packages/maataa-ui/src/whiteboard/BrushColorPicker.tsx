@@ -13,7 +13,7 @@ export interface Swatch {
 }
 
 /** Storyboard defaults: pencil greys plus one accent for camera moves */
-export const storyboardSwatches: Swatch[] = [
+const defaultSwatches: Swatch[] = [
   { name: "Black", hex: "#111111" },
   { name: "Graphite", hex: "#4A4A4A" },
   { name: "Grey", hex: "#8C8C8C" },
@@ -46,7 +46,7 @@ export function BrushColorPicker({
   onColorChange,
   size,
   onSizeChange,
-  swatches = storyboardSwatches,
+  swatches = defaultSwatches,
   minSize = 1,
   maxSize = 40,
 }: BrushColorPickerProps) {

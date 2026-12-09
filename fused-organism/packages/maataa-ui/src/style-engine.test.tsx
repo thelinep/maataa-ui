@@ -19,13 +19,15 @@ describe("style engine", () => {
   beforeEach(() => resetStyleRegistryForTests());
 
   it("serialises like React inline styles", () => {
-    expect(styleToDeclarations({ marginTop: 4, opacity: 0.5, zIndex: 2, flex: 1, width: "50%" })).toBe(
-      "margin-top:4px;opacity:0.5;z-index:2;flex:1;width:50%;",
+    expect(
+      styleToDeclarations({ marginTop: 4, opacity: 0.5, zIndex: 2, flex: 1, width: "50%" })
+    ).toBe("margin-top:4px;opacity:0.5;z-index:2;flex:1;width:50%;");
+    expect(
+      styleToDeclarations({ WebkitLineClamp: 2, msTransform: "none", "--dx": 3 } as never)
+    ).toBe("-webkit-line-clamp:2;-ms-transform:none;--dx:3;");
+    expect(styleToDeclarations({ color: undefined, padding: 0, display: "" } as never)).toBe(
+      "padding:0;"
     );
-    expect(styleToDeclarations({ WebkitLineClamp: 2, msTransform: "none", "--dx": 3 } as never)).toBe(
-      "-webkit-line-clamp:2;-ms-transform:none;--dx:3;",
-    );
-    expect(styleToDeclarations({ color: undefined, padding: 0, display: "" } as never)).toBe("padding:0;");
   });
 
   it("gives the same class for the same declarations", () => {
@@ -47,7 +49,9 @@ describe("style engine", () => {
   });
 
   it("registers bare <style> tags and keeps nonced ones", () => {
-    expect(transformHostProps("style", { children: "@keyframes k{from{opacity:0}to{opacity:1}}" })).toBeNull();
+    expect(
+      transformHostProps("style", { children: "@keyframes k{from{opacity:0}to{opacity:1}}" })
+    ).toBeNull();
     expect(getRegisteredCss()).toContain("@keyframes k");
     const nonced = { nonce: "abc", children: ".x{}" };
     expect(transformHostProps("style", nonced)).toBe(nonced);
@@ -69,7 +73,7 @@ describe("server render under a strict CSP", () => {
           <input id="n" />
         </FieldShell>
         <DataTable columns={[{ key: "a", header: "A" }] as never} data={[{ a: 1 }] as never} />
-      </div>,
+      </div>
     );
     expect(html).not.toMatch(/style="/);
     expect(html).not.toMatch(/<style(?![^>]*nonce)/);

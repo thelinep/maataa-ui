@@ -46,13 +46,19 @@ describe("NativeSelect", () => {
       />
     );
     const options = screen.getAllByRole("option") as HTMLOptionElement[];
-    expect(options.map((o) => [o.value, o.textContent])).toEqual([["", "Unassigned"], ["a", "Alex"], ["b", "Bea"]]);
+    expect(options.map((o) => [o.value, o.textContent])).toEqual([
+      ["", "Unassigned"],
+      ["a", "Alex"],
+      ["b", "Bea"],
+    ]);
     expect(options[2].disabled).toBe(true);
   });
 
   it("calls onChange with the native event, as a <select> does", () => {
     let received = "";
-    const onChange = vi.fn((event: React.ChangeEvent<HTMLSelectElement>) => { received = event.target.value; });
+    const onChange = vi.fn((event: React.ChangeEvent<HTMLSelectElement>) => {
+      received = event.target.value;
+    });
     render(
       <NativeSelect label="Status" value="planned" onChange={onChange}>
         <option value="planned">Planned</option>
@@ -65,10 +71,18 @@ describe("NativeSelect", () => {
   });
 
   it("announces errors and links help text", () => {
-    const { rerender } = render(<NativeSelect label="Role" helperText="Pick one"><option>x</option></NativeSelect>);
+    const { rerender } = render(
+      <NativeSelect label="Role" helperText="Pick one">
+        <option>x</option>
+      </NativeSelect>
+    );
     const select = screen.getByLabelText("Role");
     expect(select.getAttribute("aria-describedby")).toBe(`${select.id}-help`);
-    rerender(<NativeSelect label="Role" error="Required"><option>x</option></NativeSelect>);
+    rerender(
+      <NativeSelect label="Role" error="Required">
+        <option>x</option>
+      </NativeSelect>
+    );
     expect(select).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("alert")).toHaveTextContent("Required");
   });
@@ -76,14 +90,20 @@ describe("NativeSelect", () => {
   it("takes its id and description from a surrounding FieldShell", () => {
     render(
       <FieldShell label="Department" htmlFor="dept" helperText="Where they work">
-        <NativeSelect id="dept"><option>Camera</option></NativeSelect>
+        <NativeSelect id="dept">
+          <option>Camera</option>
+        </NativeSelect>
       </FieldShell>
     );
     expect(screen.getByLabelText("Department").tagName).toBe("SELECT");
   });
 
   it("matches Input's label size and removes the platform arrow", () => {
-    const { container } = render(<NativeSelect label="Status"><option>x</option></NativeSelect>);
+    const { container } = render(
+      <NativeSelect label="Status">
+        <option>x</option>
+      </NativeSelect>
+    );
     expect(declaredStyle(container.querySelector("label")).fontSize).toBe("14px");
     const style = declaredStyle(container.querySelector("select"));
     expect(style.appearance).toBe("none");
@@ -91,7 +111,12 @@ describe("NativeSelect", () => {
   });
 
   it("server-renders without inline style attributes", () => {
-    const html = renderToString(<NativeSelect label="Status" defaultValue="b"><option value="a">A</option><option value="b">B</option></NativeSelect>);
+    const html = renderToString(
+      <NativeSelect label="Status" defaultValue="b">
+        <option value="a">A</option>
+        <option value="b">B</option>
+      </NativeSelect>
+    );
     expect(html).not.toMatch(/style="/);
     expect(html).toMatch(/<select[^>]*class="m-/);
   });

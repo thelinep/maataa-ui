@@ -10,7 +10,6 @@ import {
   MediaScrubber,
   TimelinePlayhead,
   AudioPlayer,
-  Slate,
 } from "./MediaPlayback";
 
 describe("timecode helpers", () => {
@@ -85,15 +84,5 @@ describe("AudioPlayer", () => {
       "100%"
     );
     expect(screen.getByText("Transcript")).toBeInTheDocument();
-  });
-});
-
-describe("Slate", () => {
-  it("reads as a described figure", () => {
-    render(
-      <Slate production="Monsoon Wedding" roll="A012" scene="14C" take={3} flags={["Night"]} />
-    );
-    expect(screen.getByRole("figure", { name: "Slate: scene 14C, take 3" })).toBeInTheDocument();
-    expect(screen.getByText("Take").nextSibling).toHaveTextContent("3");
   });
 });

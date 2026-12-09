@@ -43,15 +43,6 @@ export {
 
 // Local chatbot
 export {
-  LocalChat,
-  type LocalChatProps,
-  type LocalChatMessage,
-  type ChatTransport,
-  type ChatContext,
-  type ChatCommand,
-  type ChatTransportEvent,
-} from "./LocalChat";
-export {
   streamChat,
   listLocalModels,
   LocalModelError,
@@ -83,20 +74,4 @@ export {
   type MathRenderer,
   type FencedBlock,
 } from "./ChatMarkdown";
-export {
-  ChatChart,
-  ChatChoices,
-  ChatMap,
-  renderChatBlock,
-  repairShotList,
-  findArtifacts,
-  findTasks,
-  CHAT_BLOCKS_PROMPT,
-  CHAT_DIAGRAM_PROMPT,
-  CHAT_3D_PROMPT,
-  CHAT_MEDIA_PROMPT,
-  CHAT_BLOCK_KINDS,
-  type ChatArtifact,
-  type ChatBlockOptions,
-} from "./ChatBlocks";
 export { useSpeech, speakableText } from "./speech";

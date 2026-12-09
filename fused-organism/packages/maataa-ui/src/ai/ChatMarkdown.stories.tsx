@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ChatMarkdown } from "./ChatMarkdown";
-import { renderChatBlock } from "./ChatBlocks";
+import { renderChatBlock } from "@maataa/film";
 
 const meta = {
   title: "AI/ChatMarkdown",

@@ -22,14 +22,6 @@ export {
   type DxfUnit,
 } from "./dxf";
 export { georeference, distanceMetres, type ControlPoint, type Georeference } from "./georeference";
-export {
-  LocationSite,
-  type LocationSiteProps,
-  type SiteZone,
-  type SitePoint,
-  type SiteMeasurement,
-} from "./LocationSite";
-
 // Component metadata for Storybook and docs
 // UI element catalog batch I
 export {
@@ -107,6 +99,7 @@ export {
   type SunTimes,
   type MoonIllumination,
 } from "./skyMath";
+export type { GeoBounds } from "./mapUtils";
 
 export const mapsComponents = [
   {

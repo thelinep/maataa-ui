@@ -379,7 +379,7 @@ const registrySeed = [
     number: 13,
     title: "Permission / governance primitives",
     layer: "governance",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "PermissionGate", status: "planned" },
       { name: "RoleGate", status: "planned" },
@@ -401,7 +401,7 @@ const registrySeed = [
     number: 14,
     title: "Workspace primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "WorkspaceHeader", status: "planned" },
       { name: "WorkspaceCard", status: "planned" },
@@ -420,7 +420,7 @@ const registrySeed = [
     number: 15,
     title: "Project primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "ProjectCard", status: "planned" },
       { name: "ProjectHeader", status: "planned" },
@@ -445,7 +445,7 @@ const registrySeed = [
     number: 16,
     title: "Task / workflow primitives",
     layer: "workflow",
-    canonicalPackage: "@tlps/workflow-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "TaskCard", status: "planned" },
       { name: "TaskList", status: "planned" },
@@ -469,7 +469,7 @@ const registrySeed = [
     number: 17,
     title: "Creative-development primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "IdeaCard", status: "planned" },
       { name: "ConceptCard", status: "planned" },
@@ -500,7 +500,7 @@ const registrySeed = [
     number: 18,
     title: "Casting primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "CastingCall", status: "planned" },
       { name: "CastingBrief", status: "planned" },
@@ -525,7 +525,7 @@ const registrySeed = [
     number: 19,
     title: "Crew primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "CrewCard", status: "planned" },
       { name: "CrewProfile", status: "planned" },
@@ -548,7 +548,7 @@ const registrySeed = [
     number: 20,
     title: "Schedule primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Calendar", status: "planned" },
       { name: "ProductionCalendar", status: "planned" },
@@ -572,7 +572,7 @@ const registrySeed = [
     number: 21,
     title: "Live-production primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "LiveStatus", status: "planned" },
       { name: "SetCommand", status: "planned" },
@@ -595,7 +595,7 @@ const registrySeed = [
     number: 22,
     title: "Location primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "LocationCard", status: "planned" },
       { name: "LocationProfile", status: "planned" },
@@ -617,7 +617,7 @@ const registrySeed = [
     number: 23,
     title: "Travel / logistics primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "TravelPlan", status: "planned" },
       { name: "Itinerary", status: "planned" },
@@ -640,7 +640,7 @@ const registrySeed = [
     number: 24,
     title: "Equipment primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "EquipmentCard", status: "planned" },
       { name: "EquipmentCategory", status: "planned" },
@@ -661,7 +661,7 @@ const registrySeed = [
     number: 25,
     title: "Campaign primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "CampaignCard", status: "planned" },
       { name: "CampaignBrief", status: "planned" },
@@ -689,7 +689,7 @@ const registrySeed = [
     number: 26,
     title: "Marketplace primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "MarketplaceCard", status: "planned" },
       { name: "CategoryCard", status: "planned" },
@@ -709,7 +709,7 @@ const registrySeed = [
     number: 27,
     title: "Procurement primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "RFQ", status: "planned" },
       { name: "RFQLine", status: "planned" },
@@ -731,7 +731,7 @@ const registrySeed = [
     number: 28,
     title: "Evidence primitives",
     layer: "evidence",
-    canonicalPackage: "@tlps/evidence-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "EvidenceCard", status: "planned" },
       { name: "EvidenceCapture", status: "planned" },
@@ -756,7 +756,7 @@ const registrySeed = [
     number: 29,
     title: "Provenance primitives",
     layer: "evidence",
-    canonicalPackage: "@tlps/evidence-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "SourceReference", status: "planned" },
       { name: "SourceLink", status: "planned" },
@@ -775,7 +775,7 @@ const registrySeed = [
     number: 30,
     title: "Approval primitives",
     layer: "evidence",
-    canonicalPackage: "@tlps/evidence-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "ApprovalCard", status: "planned" },
       { name: "ApprovalInbox", status: "planned" },
@@ -796,7 +796,7 @@ const registrySeed = [
     number: 31,
     title: "Document primitives",
     layer: "evidence",
-    canonicalPackage: "@tlps/evidence-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "DocumentCard", status: "planned" },
       { name: "DocumentViewer", status: "planned" },
@@ -818,7 +818,7 @@ const registrySeed = [
     number: 32,
     title: "Risk primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "RiskCard", status: "planned" },
       { name: "RiskRegister", status: "planned" },
@@ -838,7 +838,7 @@ const registrySeed = [
     number: 33,
     title: "Audit primitives",
     layer: "evidence",
-    canonicalPackage: "@tlps/evidence-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "AuditEvent", status: "planned" },
       { name: "AuditTrail", status: "planned" },
@@ -858,7 +858,7 @@ const registrySeed = [
     number: 34,
     title: "Finance primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Budget", status: "planned" },
       { name: "BudgetCategory", status: "planned" },
@@ -889,7 +889,7 @@ const registrySeed = [
     number: 35,
     title: "Commercial primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "RateCard", status: "planned" },
       { name: "Rate", status: "planned" },
@@ -911,7 +911,7 @@ const registrySeed = [
     number: 36,
     title: "Investor primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "InvestmentOpportunity", status: "planned" },
       { name: "InvestmentProfile", status: "planned" },
@@ -931,7 +931,7 @@ const registrySeed = [
     number: 37,
     title: "Rights / distribution primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Right", status: "planned" },
       { name: "RightsWindow", status: "planned" },
@@ -952,7 +952,7 @@ const registrySeed = [
     number: 38,
     title: "Event primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "EventCard", status: "planned" },
       { name: "EventJourney", status: "planned" },
@@ -972,7 +972,7 @@ const registrySeed = [
     number: 39,
     title: "Wedding primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "WeddingJourney", status: "planned" },
       { name: "WeddingEvent", status: "planned" },
@@ -989,7 +989,7 @@ const registrySeed = [
     number: 40,
     title: "Spatial primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Canvas", status: "implemented" },
       { name: "SpatialCanvas", status: "implemented" },
@@ -1019,7 +1019,7 @@ const registrySeed = [
     number: 41,
     title: "3D / simulation primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Scene3D", status: "implemented" },
       { name: "Model3D", status: "implemented" },
@@ -1044,7 +1044,7 @@ const registrySeed = [
     number: 42,
     title: "Composer primitives",
     layer: "composite",
-    canonicalPackage: "@tlps/composites",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "BoardComposer", status: "planned" },
       { name: "Board", status: "planned" },
@@ -1067,7 +1067,7 @@ const registrySeed = [
     number: 43,
     title: "Generative-input primitives",
     layer: "generative",
-    canonicalPackage: "@tlps/generative-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "PromptBox", status: "planned" },
       { name: "PromptTemplate", status: "planned" },
@@ -1086,7 +1086,7 @@ const registrySeed = [
     number: 44,
     title: "Generative-action primitives",
     layer: "generative",
-    canonicalPackage: "@tlps/generative-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Generate", status: "planned" },
       { name: "Regenerate", status: "planned" },
@@ -1114,7 +1114,7 @@ const registrySeed = [
     number: 45,
     title: "Generative-result primitives",
     layer: "generative",
-    canonicalPackage: "@tlps/generative-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "GeneratedResult", status: "planned" },
       { name: "GeneratedCard", status: "planned" },
@@ -1140,7 +1140,7 @@ const registrySeed = [
     number: 46,
     title: "AI primitives",
     layer: "generative",
-    canonicalPackage: "@tlps/generative-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "AICopilot", status: "planned" },
       { name: "AIChat", status: "planned" },
@@ -1193,7 +1193,7 @@ const registrySeed = [
     number: 48,
     title: "Forecast primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Forecast", status: "planned" },
       { name: "Scenario", status: "planned" },
@@ -1235,7 +1235,7 @@ const registrySeed = [
     number: 50,
     title: "Support primitives",
     layer: "domain",
-    canonicalPackage: "@tlps/domain-primitives",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "SupportAgent", status: "planned" },
       { name: "HelpCard", status: "planned" },
@@ -1355,7 +1355,7 @@ const registrySeed = [
     number: 56,
     title: "System/error primitives",
     layer: "template",
-    canonicalPackage: "@tlps/templates",
+    canonicalPackage: "@maataa/film",
     items: [
       { name: "Forbidden403", status: "planned" },
       {
