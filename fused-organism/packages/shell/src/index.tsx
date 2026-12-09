@@ -1,4 +1,13 @@
-import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 export type ShellMode = "rail" | "top" | "compact";
 export interface NavItem {
@@ -96,6 +105,9 @@ export function ShellProvider({
   onSignOut,
 }: ShellProviderProps) {
   const [current, setCurrent] = useState(preferences);
+  useEffect(() => {
+    setCurrent(preferences);
+  }, [preferences]);
   const setPreferences = useCallback(
     (patch: Partial<LayoutPreferences>) => {
       setCurrent((prior) => {
@@ -145,6 +157,9 @@ export function ShellFrame({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [helperOpen, setHelperOpen] = useState(preferences.helperOpen);
+  useEffect(() => {
+    setHelperOpen(preferences.helperOpen);
+  }, [preferences.helperOpen]);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
@@ -161,7 +176,9 @@ export function ShellFrame({
         active instanceof HTMLTextAreaElement ||
         (active instanceof HTMLElement && active.isContentEditable);
       setKeyboardOpen(
-        Boolean(textEntry && window.visualViewport && window.innerHeight - window.visualViewport.height > 160),
+        Boolean(
+          textEntry && window.visualViewport && window.innerHeight - window.visualViewport.height > 160,
+        ),
       );
     };
     window.visualViewport?.addEventListener("resize", update);

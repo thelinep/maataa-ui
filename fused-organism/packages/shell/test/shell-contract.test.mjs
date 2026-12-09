@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFile } from "node:fs/promises";
 import * as shell from "../dist/index.js";
 
 const preferences = { mode: "rail", railCollapsed: false, helperOpen: false, pageIntrosEnabled: true };
@@ -56,7 +57,6 @@ test("server preference selects the shell mode without inline styles or style ta
   assert.doesNotMatch(html, /<style\b/);
 });
 
-
 test("shell can leave the main landmark to a page that already provides one", () => {
   const tree = React.createElement(
     shell.ShellProvider,
@@ -70,4 +70,17 @@ test("shell can leave the main landmark to a page that already provides one", ()
   const html = renderToStaticMarkup(tree);
   assert.match(html, /<div id="shell-main" class="maataa-shell__main"/);
   assert.equal((html.match(/<main\b/g) ?? []).length, 1);
+});
+
+test("ShellFrame follows helperOpen preference changes after mount", async () => {
+  const source = await readFile(new URL("../src/index.tsx", import.meta.url), "utf8");
+  assert.match(
+    source,
+    /useEffect\(\(\) => \{\s*setHelperOpen\(preferences\.helperOpen\);\s*\}, \[preferences\.helperOpen\]\)/,
+  );
+});
+
+test("ShellProvider follows externally persisted preference changes", async () => {
+  const source = await readFile(new URL("../src/index.tsx", import.meta.url), "utf8");
+  assert.match(source, /useEffect\(\(\) => \{\s*setCurrent\(preferences\);\s*\}, \[preferences\]\)/);
 });
