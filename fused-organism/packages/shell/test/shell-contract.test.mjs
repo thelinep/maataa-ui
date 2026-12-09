@@ -57,6 +57,51 @@ test("server preference selects the shell mode without inline styles or style ta
   assert.doesNotMatch(html, /<style\b/);
 });
 
+test("production top mode renders six grouped disclosure menus and named controls", () => {
+  const groups = ["Plan", "Create", "Produce", "Post", "Release", "Business"].map((label) => ({
+    id: label.toLowerCase(),
+    label,
+    items: [{ id: `${label}-overview`, label: `${label} overview`, href: `/${label.toLowerCase()}` }],
+  }));
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences: { ...preferences, mode: "top" } },
+    React.createElement(
+      shell.ShellFrame,
+      {
+        navModel: {
+          areas: [{ id: "production", label: "Production", groups }],
+          productionContext: { name: "Pilot production", role: "producer" },
+        },
+        pageTitle: "Schedule",
+      },
+      React.createElement("article", null, "Sample work"),
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.equal((html.match(/aria-controls="production-menu-/g) ?? []).length, 6);
+  for (const label of ["Plan", "Create", "Produce", "Post", "Release", "Business"])
+    assert.match(html, new RegExp(`${label} <span aria-hidden="true">▾</span>`));
+  assert.match(html, /Pilot production/);
+  assert.match(html, /producer/);
+  assert.match(html, /View <span aria-hidden="true">▾<\/span>/);
+  assert.match(html, /aria-label="Toggle helper panel"[\s\S]*?<svg/);
+});
+
+test("production strip never clips its open group menus", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const strip = /\.maataa-shell__topstrip \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  assert.ok(strip, "the strip has a base rule");
+  assert.doesNotMatch(
+    strip,
+    /(^|[;\s])overflow\s*:\s*(hidden|auto|scroll)/,
+    "overflow on both axes clips the menu panel",
+  );
+  assert.doesNotMatch(strip, /overflow-y\s*:\s*(hidden|auto|scroll|clip)/);
+  assert.match(css, /\.maataa-shell__production-menu-panel \{[^}]*position: absolute/);
+});
+
 test("shell can leave the main landmark to a page that already provides one", () => {
   const tree = React.createElement(
     shell.ShellProvider,

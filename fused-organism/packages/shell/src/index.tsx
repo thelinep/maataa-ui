@@ -33,6 +33,7 @@ export interface NavArea {
 export interface NavModel {
   areas: NavArea[];
   context?: { title: string; subtitle?: string };
+  productionContext?: { name: string; role: string };
 }
 export interface ShellUser {
   id: string;
@@ -259,6 +260,7 @@ export function ShellFrame({
           ☰
         </button>
         {topBarContent}
+        {mode === "top" && !navModel.productionContext && <ShellTopAreaLinks areas={navModel.areas} />}
         {contextSwitch && (
           <div className="maataa-shell__switchers">
             <label>
@@ -313,7 +315,10 @@ export function ShellFrame({
               setPreferences({ helperOpen: open });
             }}
           >
-            ⓘ
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M12.5 3.5v13" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
           </button>
           <button
             type="button"
@@ -334,7 +339,14 @@ export function ShellFrame({
           )}
         </div>
       </ShellTopBar>
-      {mode === "top" && <ShellTopStrip>{nav}</ShellTopStrip>}
+      {mode === "top" && navModel.productionContext && (
+        <ShellProductionStrip
+          context={navModel.productionContext}
+          areas={navModel.areas}
+          pageTitle={pageTitle}
+          actions={visibleActions}
+        />
+      )}
       <div className="maataa-shell__body">
         {mode !== "top" && (
           <ShellRail collapsed={mode === "compact" || preferences.railCollapsed}>
@@ -357,7 +369,9 @@ export function ShellFrame({
           </div>
         )}
         <div className={`maataa-shell__workspace ${helperOpen ? "has-helper" : ""}`}>
-          <ShellPageBar title={pageTitle} breadcrumbs={breadcrumbs} actions={visibleActions} />
+          {!(mode === "top" && navModel.productionContext) && (
+            <ShellPageBar title={pageTitle} breadcrumbs={breadcrumbs} actions={visibleActions} />
+          )}
           {mainLandmark ? (
             <main id="shell-main" className="maataa-shell__main" tabIndex={-1}>
               {pageIntro && <ShellPageIntro intro={pageIntro} />}
@@ -468,6 +482,87 @@ export function ShellRail({
 }
 export function ShellTopStrip({ children }: { children?: React.ReactNode }) {
   return <div className="maataa-shell__topstrip">{children}</div>;
+}
+const productionGroups = ["Plan", "Create", "Produce", "Post", "Release", "Business"] as const;
+
+function ShellTopAreaLinks({ areas }: { areas: NavArea[] }) {
+  return (
+    <nav className="maataa-shell__area-links" aria-label="Primary navigation">
+      {areas.map((area) => (
+        <a
+          href={area.groups.flatMap((group) => group.items)[0]?.href ?? "/"}
+          key={area.id}
+          aria-current={
+            area.groups.some((group) => group.items.some((item) => item.current)) ? "page" : undefined
+          }
+        >
+          {area.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function ShellProductionStrip({
+  context,
+  areas,
+  pageTitle,
+  actions,
+}: {
+  context: { name: string; role: string };
+  areas: NavArea[];
+  pageTitle: string;
+  actions: ShellAction[];
+}) {
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const production = areas.find((area) => area.label === "Production");
+  const groups = new Map((production?.groups ?? []).map((group) => [group.label ?? "", group]));
+  return (
+    <div className="maataa-shell__topstrip" data-testid="production-strip">
+      <div className="maataa-shell__production-context" aria-label={`${context.name}, ${context.role}`}>
+        <strong title={context.name}>{context.name}</strong>
+        <span>{context.role}</span>
+      </div>
+      <nav className="maataa-shell__production-groups" aria-label="Production navigation">
+        {productionGroups.map((label) => {
+          const group = groups.get(label);
+          const id = `production-menu-${label.toLowerCase()}`;
+          const expanded = openGroup === label;
+          return (
+            <div className="maataa-shell__production-menu" key={label}>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={id}
+                onClick={() => setOpenGroup((current) => (current === label ? null : label))}
+              >
+                {label} <span aria-hidden="true">▾</span>
+              </button>
+              {expanded && (
+                <div
+                  className="maataa-shell__production-menu-panel"
+                  id={id}
+                  role="region"
+                  aria-label={`${label} modules`}
+                >
+                  {group?.items.length ? (
+                    group.items.map((item) => (
+                      <a href={item.href} key={item.id} aria-current={item.current ? "page" : undefined}>
+                        {item.label}
+                      </a>
+                    ))
+                  ) : (
+                    <span>No modules available</span>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+      <ShellPageBar title={pageTitle} actions={actions} />
+    </div>
+  );
 }
 export function ShellPageBar({
   title,
@@ -706,7 +801,7 @@ export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (
         }}
         onClick={() => setOpen((value) => !value)}
       >
-        View
+        View <span aria-hidden="true">▾</span>
       </button>
       {open && (
         <div

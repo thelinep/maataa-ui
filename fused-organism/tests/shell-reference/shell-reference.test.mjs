@@ -193,7 +193,15 @@ for (const product of products)
               ).violations,
           );
           assert.deepEqual(
-            violations.map((item) => ({ id: item.id, impact: item.impact, nodes: item.nodes.length })),
+            violations.map((item) => ({
+              id: item.id,
+              impact: item.impact,
+              nodes: item.nodes.map((node) => ({
+                target: node.target,
+                html: node.html,
+                summary: node.failureSummary,
+              })),
+            })),
             [],
           );
           console.log(
