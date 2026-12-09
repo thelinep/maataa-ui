@@ -53,4 +53,27 @@ describe("FormulaInput", () => {
     expect(screen.getByLabelText("Crew cost")).toHaveValue("days * rate");
     expect(screen.getByRole("status")).toHaveTextContent("Result: 3,00,000");
   });
+
+  it("keeps the caret after immediate typing between variable insertions", async () => {
+    const user = userEvent.setup();
+    function H() {
+      const [v, setV] = useState("");
+      return (
+        <FormulaInput
+          label="Crew cost"
+          value={v}
+          onChange={(t) => setV(t)}
+          variables={[
+            { name: "days", value: 12, label: "Shoot days" },
+            { name: "rate", value: 25000 },
+          ]}
+        />
+      );
+    }
+    render(<H />);
+    await user.click(screen.getByRole("button", { name: /days · Shoot days/ }));
+    await user.keyboard(" * ");
+    await user.click(screen.getByRole("button", { name: /^rate/ }));
+    expect(screen.getByLabelText("Crew cost")).toHaveValue("days * rate");
+  });
 });

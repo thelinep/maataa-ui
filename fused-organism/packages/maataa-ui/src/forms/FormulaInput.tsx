@@ -5,7 +5,7 @@
  */
 
 import { englishT, useT, type TranslateFn } from "../i18n/LocaleProvider";
-import React, { useRef } from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 import { FieldFrame, controlStyle, smallButtonStyle } from "./fieldKit";
 
@@ -162,20 +162,28 @@ export function FormulaInput({
 }: FormulaInputProps) {
   const t = useT();
   const ref = useRef<HTMLInputElement>(null);
+  const pendingCaretPosition = useRef<number | null>(null);
   const vars = Object.fromEntries(variables.map((v) => [v.name, v.value]));
   const result = value.trim() ? evaluateFormula(value, vars, t) : null;
   const err = result && !result.ok ? result.error : undefined;
+
+  useLayoutEffect(() => {
+    const caretPosition = pendingCaretPosition.current;
+    if (caretPosition === null) return;
+    pendingCaretPosition.current = null;
+    const input = ref.current;
+    if (!input) return;
+    input.focus();
+    input.setSelectionRange(caretPosition, caretPosition);
+  }, [value]);
 
   const insert = (text: string) => {
     const el = ref.current;
     const s = el?.selectionStart ?? value.length;
     const e = el?.selectionEnd ?? value.length;
     const next = value.slice(0, s) + text + value.slice(e);
+    pendingCaretPosition.current = s + text.length;
     onChange(next, evaluateFormula(next, vars, t));
-    requestAnimationFrame(() => {
-      el?.focus();
-      el?.setSelectionRange(s + text.length, s + text.length);
-    });
   };
 
   return (
