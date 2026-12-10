@@ -35,5 +35,8 @@
     "type": "git",
     "url": "https://github.com/thelinep/maataa-ui.git",
     "directory": "fused-organism/packages/shell"
+  },
+  "maataaPolicy": {
+    "versioning": "independent"
   }
 }

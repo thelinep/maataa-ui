@@ -2,9 +2,9 @@
 
 Failures listed here are known, predate the work that observes them, and must not be read as regressions. Remove an entry when its gate passes again.
 
-## `gate:version-sync` / `check:version-sync` — open since 2026-12-09
+## `gate:version-sync` / `check:version-sync` — resolved 2026-12-10
 
-**Status:** FAIL, 11 findings (7 package versions, 4 internal dependency ranges).
+**Status:** PASS after the owner-selected kernel release `0.4.2-alpha.1` and independent versioning policy for the five product-phase packages. `npm run check:version-sync` passes; `npm run test:contracts` passes 3/3.
 
 **Introduced by:** `a9ac181` (feat: establish MAATAA product shell and package map). The gate passes on `a9ac181^` (`version sync PASS (0.4.2-alpha.0 ...)`) and fails on every commit since, including the shell `0.1.0-alpha.6` release (`f5c90d9`).
 
@@ -24,7 +24,7 @@ Failures listed here are known, predate the work that observes them, and must no
 | Range   | `@maataa-app/admin-template` → `@maataa/ui`   | `^1.0.0-alpha.3` | range naming `1.0.0-alpha.5` |
 | Range   | `@maataa-app/tlps-application` → `@maataa/ui` | `^1.0.0-alpha.3` | range naming `1.0.0-alpha.5` |
 
-**Why it is not fixed in place:** each fix is a versioning decision, not a mechanical edit.
+**Decision history:** the mismatch required a versioning decision, not a mechanical edit. The owner selected the `0.4.2-alpha.1` kernel release; the five product-phase packages continue on independent version lines.
 
 1. The five product-phase packages (`events`, `film`, `labs`, `shell`, `shell-reference`) already carry their own `0.1.x` version lines. Fixing them means adding `"maataaPolicy": { "versioning": "independent" }` to each, as `@maataa/ui` and `@maataa/domain-registry` do. That is a policy choice about how these packages are released.
 2. `@maataa/primitives` and `@maataa/tokens` were bumped ahead of the root. Fixing them means either bumping the root, lockfile, `api/public-api.json`, `registry/components.registry.json` and `architecture.json` to `0.4.2-alpha.1` (a kernel release), or reverting the two packages to `0.4.2-alpha.0`.
@@ -32,4 +32,4 @@ Failures listed here are known, predate the work that observes them, and must no
 
 **Impact on TLPS:** none at runtime. TLPS vendors `@maataa/shell` `0.1.0-alpha.6`, and its `scripts/check-maataa-vendor.mjs` passes (27 tarballs, source `08ff5cd`). This failure only blocks `check:product`, `certify:kernel` and any MAATAA command that chains `gate:version-sync`.
 
-**To close:** the MAATAA owner picks the policy for (1) and (2); then apply it, raise the ranges in (3), refresh `package-lock.json`, and rerun `npm run gate:version-sync`.
+**Resolution evidence:** updated root/kernel package metadata, internal dependency ranges, lockfile, API/registry/architecture version records, and independent package policy. The version-sync gate and contract tests pass on the current worktree.

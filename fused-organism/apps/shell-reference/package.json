@@ -17,5 +17,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "^5.7.0"
+  },
+  "maataaPolicy": {
+    "versioning": "independent"
   }
 }

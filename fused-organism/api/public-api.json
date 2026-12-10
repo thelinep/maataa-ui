@@ -1,35 +1,51 @@
 {
   "schemaVersion": 1,
   "generated": true,
-  "productVersion": "0.4.2-alpha.0",
+  "productVersion": "0.4.2-alpha.1",
   "packages": [
     {
       "name": "@maataa/adapter-sdk",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["createCameraSimulatorAdapter", "defineAdapter"]
+      "namedExports": [
+        "createCameraSimulatorAdapter",
+        "defineAdapter"
+      ]
     },
     {
       "name": "@maataa/ai",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["agentStep", "createHeadlessComponent", "recommendationViewModel", "usageSnapshot"]
+      "namedExports": [
+        "agentStep",
+        "createHeadlessComponent",
+        "recommendationViewModel",
+        "usageSnapshot"
+      ]
     },
     {
       "name": "@tlps/composites",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
-      "namedExports": ["CompositesCatalog", "CompositesCategories", "implementedComposites"]
+      "namedExports": [
+        "CompositesCatalog",
+        "CompositesCategories",
+        "implementedComposites"
+      ]
     },
     {
       "name": "@maataa/contracts",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["assertContract", "schemas", "validateContract"]
+      "namedExports": [
+        "assertContract",
+        "schemas",
+        "validateContract"
+      ]
     },
     {
       "name": "@maataa/control",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
       "namedExports": [
         "acquireLease",
@@ -50,7 +66,7 @@
     },
     {
       "name": "@maataa/core",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
       "namedExports": [
         "accessibleName",
@@ -64,7 +80,7 @@
     },
     {
       "name": "@tlps/domain-primitives",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
       "namedExports": [
         "Canvas",
@@ -120,7 +136,7 @@
     },
     {
       "name": "@tlps/evidence-primitives",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
       "namedExports": [
         "EvidencePrimitivesCatalog",
@@ -266,7 +282,7 @@
     },
     {
       "name": "@tlps/generative-primitives",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
       "namedExports": [
         "GenerativePrimitivesCatalog",
@@ -276,9 +292,14 @@
     },
     {
       "name": "@maataa/governance",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["canDispatch", "createHeadlessComponent", "evidenceReceipt", "policyOutcomes"]
+      "namedExports": [
+        "canDispatch",
+        "createHeadlessComponent",
+        "evidenceReceipt",
+        "policyOutcomes"
+      ]
     },
     {
       "name": "@maataa/labs",
@@ -342,7 +363,7 @@
     },
     {
       "name": "@maataa/react",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
       "namedExports": [
         "REACT_ADAPTER_CONTRACT_VERSION",
@@ -353,25 +374,34 @@
     },
     {
       "name": "@maataa/recipes",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["governedCameraControlRecipe"]
+      "namedExports": [
+        "governedCameraControlRecipe"
+      ]
     },
     {
       "name": "@maataa/registry",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["getRegistryEntry", "isRegisteredComponent", "registry"]
+      "namedExports": [
+        "getRegistryEntry",
+        "isRegisteredComponent",
+        "registry"
+      ]
     },
     {
       "name": "@maataa/renderer",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["createRenderPlan", "renderText"]
+      "namedExports": [
+        "createRenderPlan",
+        "renderText"
+      ]
     },
     {
       "name": "@maataa/shell",
-      "version": "0.1.0-alpha.2",
+      "version": "0.1.0-alpha.6",
       "entry": "./dist/index.js",
       "namedExports": [
         "ShellBottomBar",
@@ -391,15 +421,24 @@
     },
     {
       "name": "@tlps/templates",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
-      "namedExports": ["TemplatesCatalog", "TemplatesCategories", "implementedTemplates"]
+      "namedExports": [
+        "TemplatesCatalog",
+        "TemplatesCategories",
+        "implementedTemplates"
+      ]
     },
     {
       "name": "@maataa/testing",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./src/index.mjs",
-      "namedExports": ["approvedApproval", "approvedPolicy", "assertTerminal", "connectedCameraSimulator"]
+      "namedExports": [
+        "approvedApproval",
+        "approvedPolicy",
+        "assertTerminal",
+        "connectedCameraSimulator"
+      ]
     },
     {
       "name": "@maataa/tokens",
@@ -434,7 +473,7 @@
     },
     {
       "name": "@tlps/workflow-primitives",
-      "version": "0.4.2-alpha.0",
+      "version": "0.4.2-alpha.1",
       "entry": "./dist/index.js",
       "namedExports": [
         "WorkflowPrimitivesCatalog",
