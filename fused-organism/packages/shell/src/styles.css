@@ -27,7 +27,9 @@
   font: inherit;
   color: inherit;
 }
-.maataa-shell a {
+/* :where keeps this at element specificity so a product's link-button class
+   (for example a dark primary action with white text) always wins. */
+:where(.maataa-shell) a {
   color: inherit;
 }
 .maataa-shell button:focus-visible,

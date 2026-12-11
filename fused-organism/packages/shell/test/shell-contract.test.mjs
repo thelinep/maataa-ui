@@ -102,6 +102,17 @@ test("production strip never clips its open group menus", async () => {
   assert.match(css, /\.maataa-shell__production-menu-panel \{[^}]*position: absolute/);
 });
 
+test("shell link colour never outranks a product link-button class", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.doesNotMatch(
+    css,
+    /(^|\n)\.maataa-shell a \{/,
+    "a class-scoped link rule beats .button-like classes",
+  );
+  assert.match(css, /:where\(\.maataa-shell\) a \{\s*color: inherit;/);
+});
+
 test("shell can leave the main landmark to a page that already provides one", () => {
   const tree = React.createElement(
     shell.ShellProvider,
