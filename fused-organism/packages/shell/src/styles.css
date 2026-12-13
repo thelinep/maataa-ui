@@ -6,6 +6,9 @@
   --shell-border: #d8ded9;
   --shell-green: #0d5b50;
   --shell-focus: #0969da;
+  /* Where the person is: the current rail item and its area heading. */
+  --shell-current-bg: color-mix(in srgb, var(--shell-ink) 8%, transparent);
+  --shell-current-mark: var(--shell-green);
   color: var(--shell-ink);
   background: var(--shell-page);
   font:
@@ -106,6 +109,9 @@
 }
 .maataa-shell__view > button {
   min-height: 44px;
+  min-width: 44px;
+  display: inline-grid;
+  place-items: center;
   border: 1px solid var(--shell-border);
   background: #202326;
   color: #fff;
@@ -201,6 +207,19 @@
 .maataa-shell__nav-link:hover,
 .maataa-shell__nav-link:focus-visible {
   background: #edf3f0;
+}
+.maataa-shell__nav-link[aria-current="page"] {
+  background: var(--shell-current-bg);
+  box-shadow: inset 3px 0 0 var(--shell-current-mark);
+  color: var(--shell-ink);
+  font-weight: 600;
+}
+.maataa-shell__nav-area[data-current="true"] > h2 {
+  background: var(--shell-current-bg);
+  color: var(--shell-ink);
+  border-radius: 5px;
+  margin-inline: 0;
+  padding: 6px;
 }
 .maataa-shell__nav-icon {
   width: 22px;

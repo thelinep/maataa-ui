@@ -33,6 +33,8 @@ export interface NavArea {
   key?: string;
   label: string;
   groups: NavGroup[];
+  /** Marks the area as the one the current page belongs to, even when none of its items is that page. */
+  current?: boolean;
 }
 export interface NavModel {
   areas: NavArea[];
@@ -299,7 +301,12 @@ export function ShellFrame({
   const nav = (
     <nav className={`maataa-shell__nav maataa-shell__nav--${mode}`} aria-label={labels.primaryNavigation}>
       {navModel.areas.map((area) => (
-        <section className="maataa-shell__nav-area" key={area.id} aria-label={area.label}>
+        <section
+          className="maataa-shell__nav-area"
+          key={area.id}
+          aria-label={area.label}
+          data-current={areaIsCurrent(area) ? "true" : undefined}
+        >
           <h2>{area.label}</h2>
           {area.groups.map((group) => (
             <div className="maataa-shell__nav-group" key={group.id}>
@@ -568,6 +575,10 @@ export function ShellTopStrip({ children }: { children?: React.ReactNode }) {
 }
 const productionGroups = ["Plan", "Create", "Produce", "Post", "Release", "Business"] as const;
 
+function areaIsCurrent(area: NavArea) {
+  return Boolean(area.current) || area.groups.some((group) => group.items.some((item) => item.current));
+}
+
 function ShellTopAreaLinks({ areas }: { areas: NavArea[] }) {
   const labels = useShellLabels();
   return (
@@ -576,9 +587,7 @@ function ShellTopAreaLinks({ areas }: { areas: NavArea[] }) {
         <a
           href={area.groups.flatMap((group) => group.items)[0]?.href ?? "/"}
           key={area.id}
-          aria-current={
-            area.groups.some((group) => group.items.some((item) => item.current)) ? "page" : undefined
-          }
+          aria-current={areaIsCurrent(area) ? "page" : undefined}
         >
           {area.label}
         </a>
@@ -891,8 +900,19 @@ export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (
           }
         }}
         onClick={() => setOpen((value) => !value)}
+        aria-label={labels.view}
+        title={labels.view}
+        aria-haspopup="menu"
       >
-        {labels.view} <span aria-hidden="true">▾</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path
+            d="M1.8 10S4.8 4.2 10 4.2 18.2 10 18.2 10 15.2 15.8 10 15.8 1.8 10 1.8 10Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <circle cx="10" cy="10" r="2.6" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
       </button>
       {open && (
         <div

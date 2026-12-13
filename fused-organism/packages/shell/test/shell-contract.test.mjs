@@ -84,7 +84,11 @@ test("production top mode renders six grouped disclosure menus and named control
     assert.match(html, new RegExp(`${label} <span aria-hidden="true">▾</span>`));
   assert.match(html, /Pilot production/);
   assert.match(html, /producer/);
-  assert.match(html, /View <span aria-hidden="true">▾<\/span>/);
+  assert.match(
+    html,
+    /aria-label="View"[^>]*aria-haspopup="menu"[^>]*>\s*<svg/,
+    "the view menu is an icon button named View",
+  );
   assert.match(html, /aria-label="Toggle helper panel"[\s\S]*?<svg/);
 });
 
@@ -174,10 +178,58 @@ test("translated labels replace shell text and translated areas still find the p
   );
   const html = renderToStaticMarkup(tree);
   assert.match(html, /सामग्री पर जाएँ/);
-  assert.match(html, /दृश्य/);
+  assert.match(html, /aria-label="दृश्य"/);
   assert.match(html, />योजना </);
   assert.match(html, />पोस्ट </);
   assert.match(html, /aria-label="Helper panel"/, "labels left out stay English");
   assert.equal(typeof shell.useShellLabels, "function");
   assert.equal(shell.DEFAULT_SHELL_LABELS.signOut, "Sign out");
+});
+
+test("rail marks the current page and its area", async () => {
+  const React = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const shell = await import("../dist/index.js");
+  const tree = React.createElement(
+    shell.ShellProvider,
+    {
+      user: { id: "demo", name: "Asha" },
+      preferences: { mode: "rail", railCollapsed: false, helperOpen: false },
+    },
+    React.createElement(
+      shell.ShellFrame,
+      {
+        navModel: {
+          areas: [
+            {
+              id: "home",
+              label: "Home",
+              current: true,
+              groups: [{ id: "g", items: [{ id: "d", label: "Dashboard", href: "/d" }] }],
+            },
+            {
+              id: "work",
+              label: "Work",
+              groups: [{ id: "w", items: [{ id: "t", label: "Tasks", href: "/t", current: true }] }],
+            },
+            {
+              id: "other",
+              label: "Other",
+              groups: [{ id: "o", items: [{ id: "x", label: "Elsewhere", href: "/x" }] }],
+            },
+          ],
+        },
+        pageTitle: "Tasks",
+      },
+      "Work",
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /aria-label="Home" data-current="true"/, "an area can be marked current on its own");
+  assert.match(html, /aria-label="Work" data-current="true"/, "an area holding the current item is current");
+  assert.doesNotMatch(html, /aria-label="Other" data-current/);
+  assert.match(html, /aria-label="Tasks" aria-current="page"/);
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.maataa-shell__nav-link\[aria-current="page"\] \{/, "the current rail item is styled");
 });
