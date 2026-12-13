@@ -587,7 +587,13 @@ function ShellTopAreaLinks({ areas }: { areas: NavArea[] }) {
         <a
           href={area.groups.flatMap((group) => group.items)[0]?.href ?? "/"}
           key={area.id}
-          aria-current={areaIsCurrent(area) ? "page" : undefined}
+          aria-current={
+            area.groups.some((group) => group.items.some((item) => item.current))
+              ? "page"
+              : area.current
+                ? "true"
+                : undefined
+          }
         >
           {area.label}
         </a>

@@ -508,6 +508,13 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.maataa-shell__area-links a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--shell-current-mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 .maataa-shell--top .maataa-shell__workspace {
   min-height: calc(100dvh - 92px);
 }

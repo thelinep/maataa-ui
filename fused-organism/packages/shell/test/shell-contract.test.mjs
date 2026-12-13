@@ -232,4 +232,13 @@ test("rail marks the current page and its area", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.match(css, /\.maataa-shell__nav-link\[aria-current="page"\] \{/, "the current rail item is styled");
+  const top = renderToStaticMarkup(
+    React.cloneElement(tree, { preferences: { mode: "top", railCollapsed: false, helperOpen: false } }),
+  );
+  assert.match(
+    top,
+    /aria-current="true">Home</,
+    "an area marked current on its own is not claimed as the page",
+  );
+  assert.match(top, /aria-current="page">Work</);
 });
