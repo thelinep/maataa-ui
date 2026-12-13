@@ -22,11 +22,15 @@ export interface NavItem {
 }
 export interface NavGroup {
   id: string;
+  /** Stable, untranslated name used for matching (for example a production group). Defaults to label. */
+  key?: string;
   label?: string;
   items: NavItem[];
 }
 export interface NavArea {
   id: string;
+  /** Stable, untranslated name used for matching (for example "Production"). Defaults to label. */
+  key?: string;
   label: string;
   groups: NavGroup[];
 }
@@ -79,20 +83,94 @@ export interface ShellAction {
   primary?: boolean;
   disabled?: boolean;
 }
+/** Text the shell itself shows. Pass translations through ShellProvider's labels prop. */
+export interface ShellLabels {
+  skipToContent: string;
+  openNavigation: string;
+  closeNavigation: string;
+  close: string;
+  workspace: string;
+  context: string;
+  openCommandPalette: string;
+  toggleHelperPanel: string;
+  signOut: string;
+  expandNavigation: string;
+  collapseNavigation: string;
+  helpForThisPage: string;
+  primaryNavigation: string;
+  productionNavigation: string;
+  /** Accessible name of a production group's menu, for example "Plan modules". */
+  groupModules: (group: string) => string;
+  noModulesAvailable: string;
+  breadcrumb: string;
+  morePageActions: string;
+  helperPanel: string;
+  mobileNavigation: string;
+  commandPaletteTitle: string;
+  searchCommands: string;
+  commands: string;
+  view: string;
+  layoutMode: string;
+  layoutModes: Record<ShellMode, string>;
+  aboutThisPage: string;
+  hidePageIntros: string;
+  continue: string;
+  /** Visible names of the production groups, keyed by their English name. */
+  productionGroups: Partial<Record<(typeof productionGroups)[number], string>>;
+}
+export const DEFAULT_SHELL_LABELS: ShellLabels = {
+  skipToContent: "Skip to content",
+  openNavigation: "Open navigation",
+  closeNavigation: "Close navigation",
+  close: "Close",
+  workspace: "Workspace",
+  context: "Context",
+  openCommandPalette: "⌘K (Open command palette)",
+  toggleHelperPanel: "Toggle helper panel",
+  signOut: "Sign out",
+  expandNavigation: "Expand navigation",
+  collapseNavigation: "Collapse navigation",
+  helpForThisPage: "Help for this page",
+  primaryNavigation: "Primary navigation",
+  productionNavigation: "Production navigation",
+  groupModules: (group) => `${group} modules`,
+  noModulesAvailable: "No modules available",
+  breadcrumb: "Breadcrumb",
+  morePageActions: "More page actions",
+  helperPanel: "Helper panel",
+  mobileNavigation: "Mobile navigation",
+  commandPaletteTitle: "Go to or do…",
+  searchCommands: "Search commands",
+  commands: "Commands",
+  view: "View",
+  layoutMode: "Layout mode",
+  layoutModes: { rail: "rail", top: "top", compact: "compact" },
+  aboutThisPage: "About this page",
+  hidePageIntros: "Don’t show page introductions automatically",
+  continue: "Continue",
+  productionGroups: {},
+};
 export interface ShellProviderProps {
   children: React.ReactNode;
   user: ShellUser;
   preferences: LayoutPreferences;
   preferenceStore?: PreferenceStore;
   onSignOut?: () => void;
+  /** Translated shell text; anything left out stays English. */
+  labels?: Partial<ShellLabels>;
 }
 interface ShellState {
   user: ShellUser;
   preferences: LayoutPreferences;
   setPreferences: (patch: Partial<LayoutPreferences>) => void;
   onSignOut?: () => void;
+  labels: ShellLabels;
 }
 const ShellContext = createContext<ShellState | null>(null);
+/** The shell's text: the provider's labels, or English outside a provider. */
+export function useShellLabels(): ShellLabels {
+  return useContext(ShellContext)?.labels ?? DEFAULT_SHELL_LABELS;
+}
 export function useShell(): ShellState {
   const value = useContext(ShellContext);
   if (!value) throw new Error("useShell must be used inside ShellProvider");
@@ -104,6 +182,7 @@ export function ShellProvider({
   preferences,
   preferenceStore,
   onSignOut,
+  labels,
 }: ShellProviderProps) {
   const [current, setCurrent] = useState(preferences);
   useEffect(() => {
@@ -119,9 +198,10 @@ export function ShellProvider({
     },
     [preferenceStore],
   );
+  const mergedLabels = useMemo(() => ({ ...DEFAULT_SHELL_LABELS, ...labels }), [labels]);
   const value = useMemo(
-    () => ({ user, preferences: current, setPreferences, onSignOut }),
-    [user, current, setPreferences, onSignOut],
+    () => ({ user, preferences: current, setPreferences, onSignOut, labels: mergedLabels }),
+    [user, current, setPreferences, onSignOut, mergedLabels],
   );
   return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;
 }
@@ -154,6 +234,7 @@ export function ShellFrame({
   mobileItems,
   mainLandmark = true,
 }: ShellFrameProps) {
+  const labels = useShellLabels();
   const { user, preferences, setPreferences, onSignOut } = useShell();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -216,7 +297,7 @@ export function ShellFrame({
   const activeItems = mobileItems ?? allItems.slice(0, 5);
   const mode = preferences.mode;
   const nav = (
-    <nav className={`maataa-shell__nav maataa-shell__nav--${mode}`} aria-label="Primary navigation">
+    <nav className={`maataa-shell__nav maataa-shell__nav--${mode}`} aria-label={labels.primaryNavigation}>
       {navModel.areas.map((area) => (
         <section className="maataa-shell__nav-area" key={area.id} aria-label={area.label}>
           <h2>{area.label}</h2>
@@ -255,7 +336,7 @@ export function ShellFrame({
           aria-expanded={mobileOpen}
           aria-controls="shell-mobile-nav"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+          aria-label={mobileOpen ? labels.closeNavigation : labels.openNavigation}
         >
           ☰
         </button>
@@ -264,9 +345,9 @@ export function ShellFrame({
         {contextSwitch && (
           <div className="maataa-shell__switchers">
             <label>
-              Workspace
+              {labels.workspace}
               <select
-                aria-label="Workspace"
+                aria-label={labels.workspace}
                 value={contextSwitch.currentWorkspaceId ?? ""}
                 onChange={(e) => contextSwitch.onWorkspaceChange?.(e.target.value)}
               >
@@ -279,9 +360,9 @@ export function ShellFrame({
             </label>
             {contextSwitch.contexts && (
               <label>
-                Context
+                {labels.context}
                 <select
-                  aria-label="Context"
+                  aria-label={labels.context}
                   value={contextSwitch.currentContextId ?? ""}
                   onChange={(e) => contextSwitch.onContextChange?.(e.target.value)}
                 >
@@ -300,14 +381,14 @@ export function ShellFrame({
             ref={paletteTrigger}
             type="button"
             onClick={() => setPaletteOpen(true)}
-            aria-label="⌘K (Open command palette)"
+            aria-label={labels.openCommandPalette}
           >
             ⌘K
           </button>
           <ShellViewMenu mode={mode} onChange={(choice) => setPreferences({ mode: choice })} />
           <button
             type="button"
-            aria-label="Toggle helper panel"
+            aria-label={labels.toggleHelperPanel}
             aria-pressed={helperOpen}
             onClick={() => {
               const open = !helperOpen;
@@ -333,7 +414,7 @@ export function ShellFrame({
             <div role="menu" className="maataa-shell__user-menu">
               <div role="presentation">{user.email ?? user.name}</div>
               <button type="button" role="menuitem" onClick={() => onSignOut?.()}>
-                Sign out
+                {labels.signOut}
               </button>
             </div>
           )}
@@ -354,7 +435,7 @@ export function ShellFrame({
             <button
               type="button"
               onClick={() => setPreferences({ railCollapsed: !preferences.railCollapsed })}
-              aria-label={preferences.railCollapsed ? "Expand navigation" : "Collapse navigation"}
+              aria-label={preferences.railCollapsed ? labels.expandNavigation : labels.collapseNavigation}
             >
               ⇤
             </button>
@@ -362,8 +443,8 @@ export function ShellFrame({
         )}
         {mobileOpen && (
           <div className="maataa-shell__mobile-panel" id="shell-mobile-nav">
-            <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
-              Close
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label={labels.closeNavigation}>
+              {labels.close}
             </button>
             {nav}
           </div>
@@ -384,7 +465,7 @@ export function ShellFrame({
             </div>
           )}
         </div>
-        <ShellHelperPanel open={helperOpen}>{helper ?? <p>Help for this page</p>}</ShellHelperPanel>
+        <ShellHelperPanel open={helperOpen}>{helper ?? <p>{labels.helpForThisPage}</p>}</ShellHelperPanel>
       </div>
       <ShellBottomBar items={activeItems} hidden={keyboardOpen} />
       <ShellCommandPalette
@@ -400,12 +481,13 @@ export function ShellFrame({
 }
 
 export function ShellPageIntro({ intro }: { intro: PageIntro }) {
+  const labels = useShellLabels();
   const { preferences, setPreferences } = useShell();
   const [open, setOpen] = useState(Boolean(intro.autoShow && preferences.pageIntrosEnabled));
   if (!open)
     return (
       <button className="maataa-shell__intro-open" type="button" onClick={() => setOpen(true)}>
-        About this page
+        {labels.aboutThisPage}
       </button>
     );
   return (
@@ -432,10 +514,10 @@ export function ShellPageIntro({ intro }: { intro: PageIntro }) {
             checked={!preferences.pageIntrosEnabled}
             onChange={(e) => setPreferences({ pageIntrosEnabled: !e.target.checked })}
           />{" "}
-          Don’t show page introductions automatically
+          {labels.hidePageIntros}
         </label>
         <button type="button" onClick={() => setOpen(false)}>
-          Continue
+          {labels.continue}
         </button>
       </section>
     </div>
@@ -444,14 +526,15 @@ export function ShellPageIntro({ intro }: { intro: PageIntro }) {
 
 export function ShellSkipLink({
   href = "#shell-main",
-  children = "Skip to content",
+  children,
 }: {
   href?: string;
   children?: React.ReactNode;
 }) {
+  const labels = useShellLabels();
   return (
     <a className="maataa-shell__skip" href={href}>
-      {children}
+      {children ?? labels.skipToContent}
     </a>
   );
 }
@@ -486,8 +569,9 @@ export function ShellTopStrip({ children }: { children?: React.ReactNode }) {
 const productionGroups = ["Plan", "Create", "Produce", "Post", "Release", "Business"] as const;
 
 function ShellTopAreaLinks({ areas }: { areas: NavArea[] }) {
+  const labels = useShellLabels();
   return (
-    <nav className="maataa-shell__area-links" aria-label="Primary navigation">
+    <nav className="maataa-shell__area-links" aria-label={labels.primaryNavigation}>
       {areas.map((area) => (
         <a
           href={area.groups.flatMap((group) => group.items)[0]?.href ?? "/"}
@@ -514,20 +598,22 @@ function ShellProductionStrip({
   pageTitle: string;
   actions: ShellAction[];
 }) {
+  const labels = useShellLabels();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const production = areas.find((area) => area.label === "Production");
-  const groups = new Map((production?.groups ?? []).map((group) => [group.label ?? "", group]));
+  const production = areas.find((area) => (area.key ?? area.label) === "Production");
+  const groups = new Map((production?.groups ?? []).map((group) => [group.key ?? group.label ?? "", group]));
   return (
     <div className="maataa-shell__topstrip" data-testid="production-strip">
       <div className="maataa-shell__production-context" aria-label={`${context.name}, ${context.role}`}>
         <strong title={context.name}>{context.name}</strong>
         <span>{context.role}</span>
       </div>
-      <nav className="maataa-shell__production-groups" aria-label="Production navigation">
+      <nav className="maataa-shell__production-groups" aria-label={labels.productionNavigation}>
         {productionGroups.map((label) => {
           const group = groups.get(label);
           const id = `production-menu-${label.toLowerCase()}`;
           const expanded = openGroup === label;
+          const name = labels.productionGroups[label] ?? group?.label ?? label;
           return (
             <div className="maataa-shell__production-menu" key={label}>
               <button
@@ -536,14 +622,14 @@ function ShellProductionStrip({
                 aria-controls={id}
                 onClick={() => setOpenGroup((current) => (current === label ? null : label))}
               >
-                {label} <span aria-hidden="true">▾</span>
+                {name} <span aria-hidden="true">▾</span>
               </button>
               {expanded && (
                 <div
                   className="maataa-shell__production-menu-panel"
                   id={id}
                   role="region"
-                  aria-label={`${label} modules`}
+                  aria-label={labels.groupModules(name)}
                 >
                   {group?.items.length ? (
                     group.items.map((item) => (
@@ -552,7 +638,7 @@ function ShellProductionStrip({
                       </a>
                     ))
                   ) : (
-                    <span>No modules available</span>
+                    <span>{labels.noModulesAvailable}</span>
                   )}
                 </div>
               )}
@@ -573,6 +659,7 @@ export function ShellPageBar({
   breadcrumbs?: Array<{ label: string; href?: string }>;
   actions?: ShellAction[];
 }) {
+  const labels = useShellLabels();
   const [expanded, setExpanded] = useState(false);
   const heading = useRef<HTMLDivElement>(null);
   const actionRegion = useRef<HTMLDivElement>(null);
@@ -613,7 +700,7 @@ export function ShellPageBar({
     <section className="maataa-shell__pagebar">
       <div className="maataa-shell__page-heading" ref={heading}>
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb">
+          <nav aria-label={labels.breadcrumb}>
             <ol>
               {breadcrumbs.map((crumb) => (
                 <li key={crumb.label}>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</li>
@@ -640,7 +727,7 @@ export function ShellPageBar({
             <button
               ref={overflowButton}
               type="button"
-              aria-label="More page actions"
+              aria-label={labels.morePageActions}
               aria-expanded={expanded}
               onKeyDown={(event) => {
                 if (event.key === "Escape" && expanded) {
@@ -692,15 +779,17 @@ export function ShellPageBar({
   );
 }
 export function ShellHelperPanel({ open, children }: { open: boolean; children?: React.ReactNode }) {
+  const labels = useShellLabels();
   return (
-    <aside className={`maataa-shell__helper ${open ? "is-open" : ""}`} aria-label="Helper panel">
+    <aside className={`maataa-shell__helper ${open ? "is-open" : ""}`} aria-label={labels.helperPanel}>
       {open && children}
     </aside>
   );
 }
 export function ShellBottomBar({ items, hidden = false }: { items: NavItem[]; hidden?: boolean }) {
+  const labels = useShellLabels();
   return (
-    <nav className="maataa-shell__bottom" aria-label="Mobile navigation" hidden={hidden}>
+    <nav className="maataa-shell__bottom" aria-label={labels.mobileNavigation} hidden={hidden}>
       {items.slice(0, 5).map((item) => (
         <a href={item.href} key={item.id}>
           <span aria-hidden="true">{item.icon ?? "•"}</span>
@@ -719,6 +808,7 @@ export function ShellCommandPalette({
   onClose: () => void;
   items: NavItem[];
 }) {
+  const labels = useShellLabels();
   const search = useRef<HTMLInputElement>(null);
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -739,7 +829,7 @@ export function ShellCommandPalette({
           if (event.key === "Escape") onClose();
         }}
       >
-        <h2 id="shell-palette-title">Go to or do…</h2>
+        <h2 id="shell-palette-title">{labels.commandPaletteTitle}</h2>
         <input
           ref={search}
           autoFocus
@@ -748,7 +838,7 @@ export function ShellCommandPalette({
           aria-expanded={filteredItems.length > 0}
           aria-controls={listId}
           aria-activedescendant={activeItem ? `${listId}-${activeItem.id}` : undefined}
-          aria-label="Search commands"
+          aria-label={labels.searchCommands}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -767,7 +857,7 @@ export function ShellCommandPalette({
             }
           }}
         />
-        <div id={listId} role="listbox" aria-label="Commands">
+        <div id={listId} role="listbox" aria-label={labels.commands}>
           {filteredItems.map((item, index) => (
             <a
               id={`${listId}-${item.id}`}
@@ -785,6 +875,7 @@ export function ShellCommandPalette({
   );
 }
 export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (mode: ShellMode) => void }) {
+  const labels = useShellLabels();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   return (
@@ -801,13 +892,13 @@ export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (
         }}
         onClick={() => setOpen((value) => !value)}
       >
-        View <span aria-hidden="true">▾</span>
+        {labels.view} <span aria-hidden="true">▾</span>
       </button>
       {open && (
         <div
           className="maataa-shell__view-menu"
           role="menu"
-          aria-label="Layout mode"
+          aria-label={labels.layoutMode}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               setOpen(false);
@@ -827,7 +918,7 @@ export function ShellViewMenu({ mode, onChange }: { mode: ShellMode; onChange: (
                 button.current?.focus();
               }}
             >
-              {choice}
+              {labels.layoutModes[choice]}
             </button>
           ))}
         </div>

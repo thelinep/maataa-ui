@@ -140,3 +140,44 @@ test("ShellProvider follows externally persisted preference changes", async () =
   const source = await readFile(new URL("../src/index.tsx", import.meta.url), "utf8");
   assert.match(source, /useEffect\(\(\) => \{\s*setCurrent\(preferences\);\s*\}, \[preferences\]\)/);
 });
+
+test("translated labels replace shell text and translated areas still find the production groups", () => {
+  const groups = ["Plan", "Create"].map((key) => ({
+    id: key.toLowerCase(),
+    key,
+    label: key === "Plan" ? "योजना" : "रचना",
+    items: [{ id: `${key}-overview`, label: `${key} overview`, href: `/${key.toLowerCase()}` }],
+  }));
+  const tree = React.createElement(
+    shell.ShellProvider,
+    {
+      user: { id: "demo", name: "Asha" },
+      preferences: { ...preferences, mode: "top" },
+      labels: {
+        skipToContent: "सामग्री पर जाएँ",
+        primaryNavigation: "मुख्य नेविगेशन",
+        view: "दृश्य",
+        productionGroups: { Post: "पोस्ट" },
+      },
+    },
+    React.createElement(
+      shell.ShellFrame,
+      {
+        navModel: {
+          areas: [{ id: "production", key: "Production", label: "प्रोडक्शन", groups }],
+          productionContext: { name: "Pilot production", role: "producer" },
+        },
+        pageTitle: "Today",
+      },
+      "Work",
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /सामग्री पर जाएँ/);
+  assert.match(html, /दृश्य/);
+  assert.match(html, />योजना </);
+  assert.match(html, />पोस्ट </);
+  assert.match(html, /aria-label="Helper panel"/, "labels left out stay English");
+  assert.equal(typeof shell.useShellLabels, "function");
+  assert.equal(shell.DEFAULT_SHELL_LABELS.signOut, "Sign out");
+});
