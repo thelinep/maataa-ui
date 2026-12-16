@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.9
+
+### Patch Changes
+
+- Add a narrow named client entrypoint for Next.js client boundaries.
+
 ## 1.0.0-alpha.8
 
 ### Patch Changes

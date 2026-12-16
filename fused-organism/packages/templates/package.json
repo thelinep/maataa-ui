@@ -22,7 +22,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@maataa/film": "0.1.0-alpha.5"
+    "@maataa/film": "0.1.0-alpha.6"
   },
   "repository": {
     "type": "git",

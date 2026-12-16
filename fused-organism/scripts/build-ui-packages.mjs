@@ -151,6 +151,7 @@ for (const packageDirectory of packages) {
     const clientCategories = new Set([
       "./actions",
       "./ai",
+      "./client",
       "./data",
       "./forms",
       "./i18n",
