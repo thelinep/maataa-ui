@@ -1,6 +1,7 @@
 /**
  * @maataa/ui/navigation/AppShell
  * Responsive application frame for workspace navigation and page content.
+ * @deprecated Use `@maataa/shell` for product application shells. This legacy UI shell remains for compatibility.
  */
 
 import { useT } from "../i18n/LocaleProvider";

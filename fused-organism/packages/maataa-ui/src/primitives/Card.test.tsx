@@ -13,6 +13,27 @@ describe("Card", () => {
     expect(screen.getByText("Profile")).toBeInTheDocument();
   });
 
+  it("supports rich titles, icons, actions and an explicit label association", () => {
+    render(
+      <Card
+        title={<span>Project summary</span>}
+        icon={<span data-testid="icon">Film</span>}
+        action={<button type="button">Open</button>}
+        labelledBy="summary-title"
+        data-testid="summary-card"
+      >
+        Content
+      </Card>
+    );
+    expect(screen.getByTestId("summary-card")).toHaveAttribute("aria-labelledby", "summary-title");
+    expect(screen.getByRole("heading", { name: "Project summary" })).toHaveAttribute(
+      "id",
+      "summary-title"
+    );
+    expect(screen.getByTestId("icon")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open" })).toBeInTheDocument();
+  });
+
   it("renders a subtitle when provided", () => {
     render(
       <Card title="Profile" subtitle="User information">

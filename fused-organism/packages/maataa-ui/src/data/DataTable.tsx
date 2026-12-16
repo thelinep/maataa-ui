@@ -13,7 +13,7 @@ export type DataTableRow = object;
 export interface DataTableColumn<T extends DataTableRow = Record<string, unknown>> {
   /** The row property this column reads. */
   key: string;
-  header: string;
+  header: React.ReactNode;
   align?: "left" | "right" | "center";
   sortable?: boolean;
   /** Custom cell renderer. Receives the raw cell value and the full row. */
@@ -29,6 +29,8 @@ export interface DataTableProps<T extends DataTableRow = Record<string, unknown>
 
   /** Rendered instead of the table body when `data` is empty. */
   emptyState?: React.ReactNode;
+  /** Accessible table name, rendered as a visually-hidden caption. */
+  caption?: React.ReactNode;
   /**
    * Makes each row actionable (e.g. open a detail view). Rows become
    * focusable and respond to Enter and Space as well as clicks. `index` is
@@ -40,6 +42,8 @@ export interface DataTableProps<T extends DataTableRow = Record<string, unknown>
    * Defaults to the text of the first column. Only used with `onRowClick`.
    */
   getRowLabel?: (row: T, index: number) => string;
+  selectedRowKey?: string | number | null;
+  rowAttributes?: (row: T) => Record<string, string>;
 
   className?: string;
   style?: React.CSSProperties;
@@ -72,8 +76,11 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
     data,
     getRowKey,
     emptyState,
+    caption,
     onRowClick,
     getRowLabel,
+    selectedRowKey,
+    rowAttributes,
     className,
     style,
   }: DataTableProps<T>,
@@ -125,6 +132,23 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
           fontSize: typographyTokens.fontSize.sm,
         }}
       >
+        {caption && (
+          <caption
+            style={{
+              position: "absolute",
+              width: 1,
+              height: 1,
+              padding: 0,
+              margin: -1,
+              overflow: "hidden",
+              clip: "rect(0, 0, 0, 0)",
+              whiteSpace: "nowrap",
+              border: 0,
+            }}
+          >
+            {caption}
+          </caption>
+        )}
         <thead>
           <tr>
             {columns.map((column) => {
@@ -133,6 +157,8 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
                 <th
                   key={column.key}
                   scope="col"
+                  data-col={column.key}
+                  data-align={column.align}
                   aria-sort={
                     isActive ? (sortDirection === "asc" ? "ascending" : "descending") : undefined
                   }
@@ -176,6 +202,14 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
           {sortedData.map((row, index) => (
             <tr
               key={getRowKey ? getRowKey(row, index) : index}
+              aria-selected={
+                selectedRowKey !== undefined
+                  ? getRowKey
+                    ? String(selectedRowKey) === String(getRowKey(row, index))
+                    : undefined
+                  : undefined
+              }
+              {...(rowAttributes?.(row) ?? {})}
               {...(onRowClick
                 ? {
                     tabIndex: 0,
@@ -216,6 +250,8 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
                 return (
                   <td
                     key={column.key}
+                    data-col={column.key}
+                    data-align={column.align}
                     style={{
                       textAlign: column.align ?? "left",
                       padding: spacingTokens.sm,

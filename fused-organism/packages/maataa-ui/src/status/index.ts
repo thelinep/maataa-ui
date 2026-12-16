@@ -4,7 +4,7 @@
  */
 
 // Re-export types
-export type { Readiness, StatusBadgeProps } from "./StatusBadge";
+export type { Readiness, BadgeTone, StatusBadgeProps } from "./StatusBadge";
 
 export type { SpinnerProps, SpinnerSize } from "./Spinner";
 export type { StepIndicatorProps, Step, StepState } from "./StepIndicator";

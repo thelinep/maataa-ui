@@ -1,6 +1,6 @@
 {
   "name": "@maataa/ui",
-  "version": "1.0.0-alpha.5",
+  "version": "1.0.0-alpha.6",
   "maataaPolicy": {
     "versioning": "independent",
     "apiManifest": "separate-typescript-package",
@@ -82,6 +82,10 @@
     "./data": {
       "types": "./dist/data/index.d.ts",
       "default": "./dist/data/index.js"
+    },
+    "./frames": {
+      "types": "./dist/frames/index.d.ts",
+      "default": "./dist/frames/index.js"
     },
     "./effects": {
       "types": "./dist/effects/index.d.ts",
@@ -199,10 +203,10 @@
     "prepublishOnly": "npm run build && npm run test"
   },
   "dependencies": {
-    "@maataa/governance": "^0.4.2-alpha.1",
-    "@maataa/primitives": "0.4.2-alpha.1",
-    "@maataa/react": "^0.4.2-alpha.1",
-    "@maataa/tokens": "0.4.2-alpha.1"
+    "@maataa/governance": "^0.4.2-alpha.2",
+    "@maataa/primitives": "0.4.2-alpha.2",
+    "@maataa/react": "^0.4.2-alpha.2",
+    "@maataa/tokens": "0.4.2-alpha.2"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20",

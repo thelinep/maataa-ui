@@ -6,6 +6,19 @@
 
 export { Legend, type LegendProps, type LegendItem } from "./Legend";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
+export {
+  ContextInspector,
+  type ContextInspectorProps,
+  type ContextInspectorLink,
+} from "./ContextInspector";
+export {
+  Pill,
+  FactList,
+  type PillProps,
+  type PillTone,
+  type FactListProps,
+  type FactItem,
+} from "./RecordPrimitives";
 export { Sparkline, type SparklineProps } from "./Sparkline";
 export { MetricCard, type MetricCardProps } from "./MetricCard";
 export { LineChart, type LineChartProps, type ChartSeries } from "./LineChart";

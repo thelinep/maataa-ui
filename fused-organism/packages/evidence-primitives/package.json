@@ -1,6 +1,6 @@
 {
   "name": "@tlps/evidence-primitives",
-  "version": "0.4.2-alpha.1",
+  "version": "0.4.2-alpha.2",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -22,7 +22,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@maataa/film": "0.1.0-alpha.2"
+    "@maataa/film": "0.1.0-alpha.3"
   },
   "repository": {
     "type": "git",

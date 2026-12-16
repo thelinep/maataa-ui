@@ -1,5 +1,13 @@
 # @maataa/labs
 
+## 0.1.0-alpha.3
+
+### Patch Changes
+
+- Release the MAATAA UI, primitive extensions, and aligned workspace packages on one patch alpha train.
+- Updated dependencies
+  - @maataa/ui@1.0.0-alpha.6
+
 ## 0.1.0-alpha.1
 
 ### Minor Changes

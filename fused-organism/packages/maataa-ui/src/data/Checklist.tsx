@@ -23,6 +23,8 @@ export interface ChecklistProps extends Omit<React.HTMLAttributes<HTMLElement>, 
   onChange?: (id: string, checked: boolean) => void;
   /** Heading level of the title @default 3 */
   headingLevel?: 2 | 3 | 4;
+  /** Render a non-interactive list without progress controls for read-only content. */
+  readOnly?: boolean;
 }
 
 /**
@@ -36,11 +38,30 @@ export interface ChecklistProps extends Omit<React.HTMLAttributes<HTMLElement>, 
  * ```
  */
 export const Checklist = React.forwardRef<HTMLElement, ChecklistProps>(
-  ({ title, items, onChange, headingLevel = 3, style, ...props }, ref) => {
+  ({ title, items, onChange, headingLevel = 3, readOnly = false, style, ...props }, ref) => {
     const id = useId();
     const done = items.filter((i) => i.checked).length;
     const pct = items.length ? Math.round((done / items.length) * 100) : 0;
     const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
+    if (readOnly) {
+      return (
+        <section ref={ref} style={style} {...props}>
+          <ul aria-label={title} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {items.map((item) => (
+              <li
+                key={item.id}
+                style={{ display: "flex", gap: spacingTokens.sm, padding: `${spacingTokens.xs} 0` }}
+              >
+                <span aria-hidden="true" style={{ color: colorTokens.interactive.success }}>
+                  ✓
+                </span>
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
     return (
       <section ref={ref} aria-labelledby={`${id}-title`} style={style} {...props}>
         <Heading id={`${id}-title`} style={{ margin: `0 0 ${spacingTokens.xs}` }}>

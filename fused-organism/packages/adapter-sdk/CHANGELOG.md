@@ -1,5 +1,13 @@
 # @maataa/adapter-sdk
 
+## 0.4.2-alpha.2
+
+### Patch Changes
+
+- Release the MAATAA UI, primitive extensions, and aligned workspace packages on one patch alpha train.
+- Updated dependencies
+  - @maataa/contracts@0.4.2-alpha.2
+
 ## 0.4.2-alpha.0
 
 ### Patch Changes

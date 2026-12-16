@@ -46,6 +46,8 @@ export { FormActions, type FormActionsProps } from "./FormActions";
 
 // Date & time components (MUI-03 extension)
 export { DatePicker, type DatePickerProps } from "./DatePicker";
+export { DateField, type DateFieldProps } from "./DateField";
+export { SearchableSelectField, type SearchableSelectFieldProps } from "./SearchableSelectField";
 export { TimePicker, type TimePickerProps } from "./TimePicker";
 export { DateTimePicker, type DateTimePickerProps } from "./DateTimePicker";
 export { DateRangePicker, type DateRangePickerProps, type DateRange } from "./DateRangePicker";

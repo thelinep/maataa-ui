@@ -24,6 +24,10 @@ yarn add @maataa/ui
 
 ## 🚀 Quick Start
 
+### Application shell ownership
+
+`AppShell` in `@maataa/ui/navigation` is retained for compatibility and is deprecated for new product shells. Use `@maataa/shell` for product navigation, layout preferences, and shell contracts.
+
 ### Basic Button
 
 ```tsx

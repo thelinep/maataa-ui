@@ -366,6 +366,7 @@ Entry: `./src/index.mjs`
 
 Entry: `./dist/index.js`
 
+- `DEFAULT_SHELL_LABELS`
 - `ShellBottomBar`
 - `ShellCommandPalette`
 - `ShellFrame`
@@ -379,6 +380,7 @@ Entry: `./dist/index.js`
 - `ShellTopStrip`
 - `ShellViewMenu`
 - `useShell`
+- `useShellLabels`
 
 ## `@tlps/templates`
 

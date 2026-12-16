@@ -6,12 +6,15 @@
 import React from "react";
 import { colorTokens, radiusTokens, spacingTokens } from "@maataa/tokens";
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  title?: string;
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title?: React.ReactNode;
   subtitle?: string;
   footer?: React.ReactNode;
   elevated?: boolean;
   interactive?: boolean;
+  icon?: React.ReactNode;
+  action?: React.ReactNode;
+  labelledBy?: string;
   children: React.ReactNode;
 }
 
@@ -28,12 +31,28 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
  * ```
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ title, subtitle, footer, elevated = false, interactive = false, children, style, ...props }, ref) => {
+  (
+    {
+      title,
+      subtitle,
+      footer,
+      elevated = false,
+      interactive = false,
+      icon,
+      action,
+      labelledBy,
+      children,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
     const [isHovering, setIsHovering] = React.useState(false);
 
     return (
       <div
         ref={ref}
+        aria-labelledby={labelledBy}
         style={{
           backgroundColor: colorTokens.background.primary,
           border: `1px solid ${colorTokens.interactive.secondary}`,
@@ -48,28 +67,41 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         onMouseLeave={() => interactive && setIsHovering(false)}
         {...props}
       >
-        {(title || subtitle) && (
+        {(title || subtitle || icon || action) && (
           <div
             style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: spacingTokens.md,
               padding: spacingTokens.md,
               borderBottom: `1px solid ${colorTokens.border.secondary}`,
             }}
           >
-            {title && (
-              <h3
-                style={{
-                  margin: "0 0 4px 0",
-                  fontSize: "16px",
-                  fontWeight: "600",
-                  color: colorTokens.text.primary,
-                }}
-              >
-                {title}
-              </h3>
-            )}
-            {subtitle && (
-              <p style={{ margin: "0", fontSize: "13px", color: colorTokens.text.secondary }}>{subtitle}</p>
-            )}
+            <div style={{ display: "flex", alignItems: "center", gap: spacingTokens.sm, minWidth: 0 }}>
+              {icon && <span aria-hidden="true">{icon}</span>}
+              <div>
+                {title && (
+                  <h3
+                    id={labelledBy}
+                    style={{
+                      margin: "0 0 4px 0",
+                      fontSize: "16px",
+                      fontWeight: "600",
+                      color: colorTokens.text.primary,
+                    }}
+                  >
+                    {title}
+                  </h3>
+                )}
+                {subtitle && (
+                  <p style={{ margin: "0", fontSize: "13px", color: colorTokens.text.secondary }}>
+                    {subtitle}
+                  </p>
+                )}
+              </div>
+            </div>
+            {action && <div>{action}</div>}
           </div>
         )}
 

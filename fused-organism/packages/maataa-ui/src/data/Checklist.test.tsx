@@ -21,4 +21,10 @@ describe("Checklist", () => {
     await user.click(screen.getByRole("checkbox", { name: /Insurance/ }));
     expect(onChange).toHaveBeenCalledWith("b", true);
   });
+  it("renders read-only items without interactive checkboxes", () => {
+    render(<Checklist title="Included" items={items} readOnly />);
+    expect(screen.getByRole("list", { name: "Included" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(screen.getByText("Insurance")).toBeInTheDocument();
+  });
 });

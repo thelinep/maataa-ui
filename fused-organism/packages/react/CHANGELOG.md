@@ -1,5 +1,18 @@
 # @maataa/react
 
+## 0.4.2-alpha.2
+
+### Patch Changes
+
+- Release the MAATAA UI, primitive extensions, and aligned workspace packages on one patch alpha train.
+- Updated dependencies
+  - @maataa/ai@0.4.2-alpha.2
+  - @maataa/control@0.4.2-alpha.2
+  - @maataa/core@0.4.2-alpha.2
+  - @maataa/governance@0.4.2-alpha.2
+  - @maataa/registry@0.4.2-alpha.2
+  - @maataa/renderer@0.4.2-alpha.2
+
 ## 0.4.2-alpha.0
 
 ### Patch Changes

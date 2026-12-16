@@ -7,12 +7,16 @@ import React from "react";
 import { Badge, type BadgeProps } from "../primitives/Badge";
 
 export type Readiness = "ready" | "partial" | "blocked" | "unknown";
+export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger" | "progress";
 
 export interface StatusBadgeProps extends Omit<BadgeProps, "variant" | "children"> {
   /**
    * The readiness state to display
    */
-  state: Readiness;
+  state?: Readiness;
+  /** Generic status tone for product adapters that own labels and translations. */
+  tone?: BadgeTone;
+  children?: React.ReactNode;
 }
 
 const readinessVariant: Record<Readiness, NonNullable<BadgeProps["variant"]>> = {
@@ -20,6 +24,14 @@ const readinessVariant: Record<Readiness, NonNullable<BadgeProps["variant"]>> = 
   partial: "warning",
   blocked: "error",
   unknown: "default",
+};
+const toneVariant: Record<BadgeTone, NonNullable<BadgeProps["variant"]>> = {
+  neutral: "default",
+  info: "info",
+  success: "success",
+  warning: "warning",
+  danger: "error",
+  progress: "info",
 };
 
 /**
@@ -35,9 +47,13 @@ const readinessVariant: Record<Readiness, NonNullable<BadgeProps["variant"]>> = 
  * ```
  */
 export const StatusBadge = React.forwardRef<HTMLSpanElement, StatusBadgeProps>(
-  ({ state, ...props }, ref) => (
-    <Badge ref={ref} variant={readinessVariant[state]} {...props}>
-      {state}
+  ({ state, tone, children, ...props }, ref) => (
+    <Badge
+      ref={ref}
+      variant={tone ? toneVariant[tone] : state ? readinessVariant[state] : "default"}
+      {...props}
+    >
+      {children ?? state ?? ""}
     </Badge>
   )
 );

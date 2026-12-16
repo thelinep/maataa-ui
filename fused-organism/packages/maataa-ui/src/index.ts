@@ -15,6 +15,27 @@ export * from "./navigation";
 export * from "./maps";
 export * from "./effects";
 export * from "./data";
+export {
+  Avatar,
+  initialsOf,
+  FactList,
+  Pill,
+  Card,
+  FrameHeader,
+  FrameTabs,
+  FrameToolbar,
+  SearchField,
+  FilterSelect,
+  FrameTable,
+  FrameFooter,
+  Inspector,
+  Progress,
+  Stepper,
+  type Tone,
+  type Crumb,
+  type FrameTab,
+  type Column,
+} from "./frames";
 export * from "./status";
 export * from "./trust";
 export * from "./devices";

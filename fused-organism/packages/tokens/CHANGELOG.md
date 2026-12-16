@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.2
+
+### Patch Changes
+
+- Release the MAATAA UI, primitive extensions, and aligned workspace packages on one patch alpha train.
+
 ## 0.4.2-alpha.1
 
 ### Patch Changes

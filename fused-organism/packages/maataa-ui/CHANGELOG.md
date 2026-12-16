@@ -1,5 +1,16 @@
 # @maataa/ui
 
+## 1.0.0-alpha.6
+
+### Patch Changes
+
+- Release the MAATAA UI, primitive extensions, and aligned workspace packages on one patch alpha train.
+- Updated dependencies
+  - @maataa/governance@0.4.2-alpha.2
+  - @maataa/primitives@0.4.2-alpha.2
+  - @maataa/react@0.4.2-alpha.2
+  - @maataa/tokens@0.4.2-alpha.2
+
 ## 1.0.0-alpha.4
 
 ### Minor Changes
