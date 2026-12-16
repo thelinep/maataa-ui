@@ -57,6 +57,7 @@ export default function ReferenceShell({ initialMode }: { initialMode: ShellMode
         },
       ],
       context: { title: current.context, subtitle: "Active context" },
+      productionContext: { name: current.context, role: "Producer" },
     }),
     [product, current],
   );

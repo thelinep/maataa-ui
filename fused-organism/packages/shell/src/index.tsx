@@ -661,7 +661,9 @@ function ShellProductionStrip({
           );
         })}
       </nav>
-      <ShellPageBar title={pageTitle} actions={actions} />
+      <div className="maataa-shell__pagebar-slot">
+        <ShellPageBar title={pageTitle} actions={actions} />
+      </div>
     </div>
   );
 }
@@ -680,6 +682,7 @@ export function ShellPageBar({
   const actionRegion = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(actions.length);
+  const [compactActions, setCompactActions] = useState(false);
   const overflowButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const recompute = () => {
@@ -688,6 +691,12 @@ export function ShellPageBar({
       );
       const totalRegion =
         actionRegion.current?.parentElement?.getBoundingClientRect().width ?? window.innerWidth;
+      const isCompact = totalRegion <= 330;
+      setCompactActions(isCompact);
+      if (isCompact) {
+        setVisibleCount(actions.length);
+        return;
+      }
       const headingWidth = heading.current?.getBoundingClientRect().width ?? Math.min(420, title.length * 10);
       const available = Math.max(44, totalRegion - headingWidth - 32);
       const primaryIndex = Math.max(
@@ -709,8 +718,8 @@ export function ShellPageBar({
     if (actionRegion.current?.parentElement) observer.observe(actionRegion.current.parentElement);
     return () => observer.disconnect();
   }, [actions, title]);
-  const visible = actions.slice(0, visibleCount);
-  const overflow = actions.slice(visibleCount);
+  const visible = compactActions ? actions.filter((action) => action.primary) : actions.slice(0, visibleCount);
+  const overflow = compactActions ? actions.filter((action) => !action.primary) : actions.slice(visibleCount);
   return (
     <section className="maataa-shell__pagebar">
       <div className="maataa-shell__page-heading" ref={heading}>

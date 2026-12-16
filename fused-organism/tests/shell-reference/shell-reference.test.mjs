@@ -74,6 +74,9 @@ for (const product of products)
             const main = document.querySelector("main");
             const heading = document.querySelector(".maataa-shell__page-heading");
             const actions = document.querySelector(".maataa-shell__page-actions");
+            const pageBarSlot = document.querySelector(".maataa-shell__pagebar-slot");
+            const pageBar = pageBarSlot?.querySelector(".maataa-shell__pagebar") ?? document.querySelector(".maataa-shell__pagebar");
+            const more = pageBar?.querySelector(".maataa-shell__overflow");
             const buttons = Array.from(actions?.querySelectorAll("button") ?? []).filter(
               (button) => getComputedStyle(button).display !== "none",
             );
@@ -90,6 +93,7 @@ for (const product of products)
               headerCount: document.querySelectorAll("header").length,
               mainCount: document.querySelectorAll("main").length,
               primaryNavCount: document.querySelectorAll('nav[aria-label="Primary navigation"]').length,
+              productionNavCount: document.querySelectorAll('nav[aria-label="Production navigation"]').length,
               helperCount: document.querySelectorAll('aside[aria-label="Helper panel"]').length,
               actionsFit: (actions?.scrollWidth ?? 0) <= (actions?.clientWidth ?? 0),
               actionTextFits: buttons.every((button) => button.scrollWidth <= button.clientWidth + 1),
@@ -102,6 +106,9 @@ for (const product of products)
                 }),
               ),
               stripHeight: topstrip?.getBoundingClientRect().height ?? 0,
+              pageBarInlineSize: pageBarSlot ? getComputedStyle(pageBarSlot).width : null,
+              pageBarHeight: pageBar?.getBoundingClientRect().height ?? 0,
+              pageBarQueryBranch: more && getComputedStyle(more).display !== "none" ? "collapsed-more" : "expanded-actions",
               inlineStyleTags: document.querySelectorAll("style:not([nonce])").length,
               inlineStyleAttrs: document.querySelectorAll(".maataa-shell [style]").length,
               csp: "",
@@ -123,7 +130,7 @@ for (const product of products)
           assert.equal(pageFacts.h1Count, 1);
           assert.equal(pageFacts.headerCount, 1);
           assert.equal(pageFacts.mainCount, 1);
-          assert.equal(pageFacts.primaryNavCount, 1);
+          assert.equal(mode === "top" ? pageFacts.productionNavCount : pageFacts.primaryNavCount, 1);
           assert.equal(pageFacts.helperCount, 1);
           assert.ok(pageFacts.actionsFit, "page action region fits without clipping");
           assert.ok(pageFacts.actionTextFits, "visible action labels are not clipped");
@@ -171,6 +178,8 @@ for (const product of products)
             );
           if (mode === "top" && viewport.width >= 1024)
             assert.ok(pageFacts.stripHeight <= 44, "top strip stays a single 44px row");
+          if (mode === "top" && viewport.width === 900)
+            assert.equal(pageFacts.pageBarQueryBranch, "collapsed-more");
           if (viewport.name === "mobile") {
             assert.equal(pageFacts.bottomVisible, true);
             assert.equal(pageFacts.visibleActionCount, 1, "mobile keeps the primary page action only");
@@ -205,7 +214,7 @@ for (const product of products)
             [],
           );
           console.log(
-            `SHELL_METRIC ${JSON.stringify({ product, mode, viewport: viewport.name, width: viewport.width, firstContentY: Math.round(pageFacts.y), mainWidth: Math.round(pageFacts.mainWidth), cspNonceStyleTags: pageFacts.inlineStyleTags })}`,
+            `SHELL_METRIC ${JSON.stringify({ product, mode, viewport: viewport.name, width: viewport.width, firstContentY: Math.round(pageFacts.y), mainWidth: Math.round(pageFacts.mainWidth), pageBarInlineSize: pageFacts.pageBarInlineSize, pageBarHeight: pageFacts.pageBarHeight, pageBarQueryBranch: pageFacts.pageBarQueryBranch, cspNonceStyleTags: pageFacts.inlineStyleTags })}`,
           );
         } finally {
           await page.close();
