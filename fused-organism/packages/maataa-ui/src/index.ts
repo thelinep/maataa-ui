@@ -15,6 +15,7 @@ export * from "./navigation";
 export * from "./maps";
 export * from "./effects";
 export * from "./data";
+export * from "./work-surfaces";
 export {
   Avatar,
   initialsOf,
@@ -62,5 +63,5 @@ export type {
 } from "./kernelIntegration";
 
 // Version
-export const VERSION = "1.0.0-alpha.5";
+export const VERSION = "1.0.0-alpha.7";
 export const PACKAGE_NAME = "@maataa/ui";

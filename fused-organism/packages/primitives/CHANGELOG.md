@@ -16,6 +16,14 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.3
+
+### Patch Changes
+
+- Align the remaining lockstep packages with the combined MAATAA 0.4.2 alpha release.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.3
+
 ## 0.4.2-alpha.2
 
 ### Patch Changes

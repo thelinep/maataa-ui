@@ -1,5 +1,15 @@
 # @maataa/renderer
 
+## 0.4.2-alpha.3
+
+### Patch Changes
+
+- Align the remaining lockstep packages with the combined MAATAA 0.4.2 alpha release.
+- Updated dependencies
+  - @maataa/contracts@0.4.2-alpha.3
+  - @maataa/core@0.4.2-alpha.3
+  - @maataa/registry@0.4.2-alpha.3
+
 ## 0.4.2-alpha.2
 
 ### Patch Changes

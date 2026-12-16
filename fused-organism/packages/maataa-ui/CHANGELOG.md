@@ -1,5 +1,19 @@
 # @maataa/ui
 
+## 1.0.0-alpha.7
+
+### Minor Changes
+
+- Add responsive List + Inspector, Document, and Board/Timeline work-surface templates.
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/governance@0.4.2-alpha.3
+  - @maataa/primitives@0.4.2-alpha.3
+  - @maataa/react@0.4.2-alpha.3
+  - @maataa/tokens@0.4.2-alpha.3
+
 ## 1.0.0-alpha.6
 
 ### Patch Changes

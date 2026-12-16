@@ -1,5 +1,17 @@
 # @maataa/testing
 
+## 0.4.2-alpha.3
+
+### Patch Changes
+
+- Align the remaining lockstep packages with the combined MAATAA 0.4.2 alpha release.
+- Updated dependencies
+  - @maataa/adapter-sdk@0.4.2-alpha.3
+  - @maataa/contracts@0.4.2-alpha.3
+  - @maataa/control@0.4.2-alpha.3
+  - @maataa/registry@0.4.2-alpha.3
+  - @maataa/renderer@0.4.2-alpha.3
+
 ## 0.4.2-alpha.2
 
 ### Patch Changes

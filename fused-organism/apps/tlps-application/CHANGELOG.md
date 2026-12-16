@@ -1,5 +1,15 @@
 # @maataa-app/tlps-application
 
+## 0.4.2-alpha.3
+
+### Patch Changes
+
+- Align the remaining lockstep packages with the combined MAATAA 0.4.2 alpha release.
+- Updated dependencies
+- Updated dependencies
+  - @maataa/ui@1.0.0-alpha.7
+  - @tlps/domain-primitives@0.4.2-alpha.3
+
 ## 0.4.2-alpha.2
 
 ### Patch Changes

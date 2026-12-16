@@ -1,5 +1,12 @@
 # @tlps/templates
 
+## 0.4.2-alpha.3
+
+### Patch Changes
+
+- Align the remaining lockstep packages with the combined MAATAA 0.4.2 alpha release.
+- @maataa/film@0.1.0-alpha.4
+
 ## 0.4.2-alpha.2
 
 ### Patch Changes

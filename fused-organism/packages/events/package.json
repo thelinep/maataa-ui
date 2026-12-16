@@ -1,6 +1,6 @@
 {
   "name": "@maataa/events",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "description": "Events domain package for MAATAA UI",
   "license": "Apache-2.0",
   "type": "module",
@@ -21,7 +21,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@maataa/ui": "1.0.0-alpha.6"
+    "@maataa/ui": "1.0.0-alpha.7"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20",

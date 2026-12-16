@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2-alpha.3 — Combined lockstep release
+
+- aligned all lockstep kernel workspaces, package manifests, lockfile, architecture, API, and component registry on one alpha version;
+- added MAATAA UI 1.0.0-alpha.7 responsive work-surface templates.
+
 ## 0.4.1 — M2 Evidence Closeout
 
 - pinned browser certification to exact Chromium 144.0.7559.96 instead of claiming an untested >=120 range;
