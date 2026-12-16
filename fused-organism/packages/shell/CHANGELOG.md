@@ -1,5 +1,11 @@
 # @maataa/shell
 
+## 0.1.0-alpha.19
+
+### Patch Changes
+
+- Refresh the shell package's internal MAATAA UI dependency range.
+
 ## 0.1.0-alpha.18
 
 ### Patch Changes

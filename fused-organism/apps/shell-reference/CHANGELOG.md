@@ -1,5 +1,12 @@
 # @maataa-app/shell-reference
 
+## 0.1.1-alpha.6
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.19
+
 ## 0.1.1-alpha.5
 
 ### Patch Changes
