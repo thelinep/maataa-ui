@@ -1,5 +1,14 @@
 # @maataa/ui
 
+## 1.0.0-alpha.15
+
+### Patch Changes
+
+- @maataa/governance@0.4.2-alpha.7
+  - @maataa/primitives@0.4.2-alpha.7
+  - @maataa/react@0.4.2-alpha.7
+  - @maataa/tokens@0.4.2-alpha.7
+
 ## 1.0.0-alpha.14
 
 ### Patch Changes

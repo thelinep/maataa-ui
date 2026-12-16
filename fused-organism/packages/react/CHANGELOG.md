@@ -1,5 +1,16 @@
 # @maataa/react
 
+## 0.4.2-alpha.7
+
+### Patch Changes
+
+- @maataa/ai@0.4.2-alpha.7
+  - @maataa/control@0.4.2-alpha.7
+  - @maataa/core@0.4.2-alpha.7
+  - @maataa/governance@0.4.2-alpha.7
+  - @maataa/registry@0.4.2-alpha.7
+  - @maataa/renderer@0.4.2-alpha.7
+
 ## 0.4.2-alpha.6
 
 ### Patch Changes

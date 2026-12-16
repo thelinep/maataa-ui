@@ -1,5 +1,12 @@
 # @tlps/workflow-primitives
 
+## 0.4.2-alpha.7
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/film@0.1.0-alpha.8
+
 ## 0.4.2-alpha.6
 
 No changes in this release.

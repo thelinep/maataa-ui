@@ -1,5 +1,12 @@
 # @maataa/labs
 
+## 0.1.0-alpha.8
+
+### Patch Changes
+
+- Refresh the internal MAATAA UI dependency range used by these independent packages.
+- @maataa/ui@1.0.0-alpha.15
+
 ## 0.1.0-alpha.7
 
 ### Patch Changes
