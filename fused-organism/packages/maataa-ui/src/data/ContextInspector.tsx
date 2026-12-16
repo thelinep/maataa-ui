@@ -49,6 +49,7 @@ export function ContextInspector({
   const titleId = `${id}-title`;
   return (
     <aside
+      {...props}
       aria-labelledby={titleId}
       className={["maataa-context-inspector", className].filter(Boolean).join(" ")}
       data-context-inspector
@@ -62,7 +63,6 @@ export function ContextInspector({
         background: colorTokens.background.primary,
         ...style,
       }}
-      {...props}
     >
       <header
         style={{

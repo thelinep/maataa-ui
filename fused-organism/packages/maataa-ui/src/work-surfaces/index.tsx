@@ -1,4 +1,4 @@
-import React, { useState, useSyncExternalStore } from "react";
+import React, { useId, useState, useSyncExternalStore } from "react";
 import { Button } from "../primitives/Button";
 import { colorTokens, spacingTokens } from "../tokens";
 
@@ -69,6 +69,7 @@ export function ListInspectorTemplate({
   ...props
 }: ListInspectorTemplateProps) {
   const narrow = useNarrowViewport();
+  const inspectorHeadingId = `${useId()}-inspector-title`;
   const [localOpen, setLocalOpen] = useState(false);
   const detailOpen = mobileDetailOpen ?? localOpen;
   const setDetailOpen = (open: boolean) => {
@@ -99,13 +100,13 @@ export function ListInspectorTemplate({
         </section>
       )}
       {(!narrow || detailOpen) && (
-        <section aria-label={inspectorLabel} style={{ ...panelStyle, width: "100%" }}>
+        <section aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
           {narrow && (
             <Button variant="secondary" type="button" onClick={() => setDetailOpen(false)}>
               {backLabel}
             </Button>
           )}
-          <h2>{inspectorTitle}</h2>
+          <h2 id={inspectorHeadingId}>{inspectorTitle}</h2>
           {inspector}
         </section>
       )}
@@ -123,6 +124,9 @@ export interface DocumentTemplateProps extends Omit<React.HTMLAttributes<HTMLDiv
   inspectorToggleLabel: string;
   closeInspectorLabel: string;
   actions?: React.ReactNode;
+  /** A parent can open the context panel when a document selection changes. */
+  mobileInspectorOpen?: boolean;
+  onMobileInspectorOpenChange?: (open: boolean) => void;
 }
 
 /** Document-first work surface with an optional, closable context panel. */
@@ -136,12 +140,20 @@ export function DocumentTemplate({
   inspectorToggleLabel,
   closeInspectorLabel,
   actions,
+  mobileInspectorOpen,
+  onMobileInspectorOpenChange,
   className,
   style,
   ...props
 }: DocumentTemplateProps) {
   const narrow = useNarrowViewport();
-  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const inspectorHeadingId = `${useId()}-inspector-title`;
+  const [localInspectorOpen, setLocalInspectorOpen] = useState(false);
+  const inspectorOpen = mobileInspectorOpen ?? localInspectorOpen;
+  const setInspectorOpen = (open: boolean) => {
+    setLocalInspectorOpen(open);
+    onMobileInspectorOpenChange?.(open);
+  };
 
   return (
     <div
@@ -165,14 +177,14 @@ export function DocumentTemplate({
             flexWrap: "wrap",
           }}
         >
-          <h1>{title}</h1>
+          <h2>{title}</h2>
           <div style={{ display: "flex", gap: spacingTokens.sm, flexWrap: "wrap" }}>
             {actions}
             {narrow && inspector && (
               <Button
                 variant="secondary"
                 type="button"
-                onClick={() => setInspectorOpen((open) => !open)}
+                onClick={() => setInspectorOpen(!inspectorOpen)}
               >
                 {inspectorOpen ? closeInspectorLabel : inspectorToggleLabel}
               </Button>
@@ -182,8 +194,8 @@ export function DocumentTemplate({
         {document}
       </section>
       {inspector && (!narrow || inspectorOpen) && (
-        <aside aria-label={inspectorLabel} style={{ ...panelStyle, width: "100%" }}>
-          <h2>{inspectorTitle}</h2>
+        <aside aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
+          <h2 id={inspectorHeadingId}>{inspectorTitle ?? inspectorLabel}</h2>
           {inspector}
         </aside>
       )}
@@ -222,6 +234,7 @@ export function BoardTimelineTemplate({
   ...props
 }: BoardTimelineTemplateProps) {
   const narrow = useNarrowViewport();
+  const inspectorHeadingId = `${useId()}-inspector-title`;
   const [inspectorOpen, setInspectorOpen] = useState(false);
 
   return (
@@ -245,7 +258,7 @@ export function BoardTimelineTemplate({
             flexWrap: "wrap",
           }}
         >
-          <h1>{title}</h1>
+          <h2>{title}</h2>
           <div style={{ display: "flex", gap: spacingTokens.sm, flexWrap: "wrap" }}>
             {actions}
             {narrow && (
@@ -262,8 +275,8 @@ export function BoardTimelineTemplate({
         {board}
       </section>
       {(!narrow || inspectorOpen) && (
-        <aside aria-label={inspectorLabel} style={{ ...panelStyle, width: "100%" }}>
-          <h2>{inspectorTitle}</h2>
+        <aside aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
+          <h2 id={inspectorHeadingId}>{inspectorTitle}</h2>
           {inspector}
         </aside>
       )}

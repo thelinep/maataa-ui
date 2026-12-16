@@ -6,15 +6,20 @@ import { ContextInspector } from "./ContextInspector";
 describe("ContextInspector", () => {
   it("renders a selected-record heading, facts, related links and actions", () => {
     render(
-      <ContextInspector
-        title="Scene 12"
-        status={<span>In review</span>}
-        facts={[{ id: "location", label: "Location", value: "Studio" }]}
-        relatedLinks={[{ id: "script", label: "Open script", href: "/script" }]}
-        footerActions={<button type="button">Approve</button>}
-      />
+      <main>
+        <h1>Production</h1>
+        <ContextInspector
+          title="Scene 12"
+          status={<span>In review</span>}
+          facts={[{ id: "location", label: "Location", value: "Studio" }]}
+          relatedLinks={[{ id: "script", label: "Open script", href: "/script" }]}
+          footerActions={<button type="button">Approve</button>}
+        />
+      </main>
     );
-    expect(screen.getByRole("heading", { name: "Scene 12" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Scene 12", level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Scene 12" })).toBeInTheDocument();
     expect(screen.getByText("Selected record")).toBeInTheDocument();
     expect(screen.getByText("Studio")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open script" })).toHaveAttribute("href", "/script");

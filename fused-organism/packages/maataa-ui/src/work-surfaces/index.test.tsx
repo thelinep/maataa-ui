@@ -33,53 +33,72 @@ describe("MAATAA work-surface templates", () => {
     );
 
     expect(screen.getByRole("region", { name: "Scene list" })).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Selected scene" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Scene 12" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open selected scene" }));
-    expect(screen.getByRole("region", { name: "Selected scene" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Scene 12" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Scene 12", level: 2 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Back to scenes" }));
     expect(screen.getByRole("region", { name: "Scene list" })).toBeInTheDocument();
   });
 
   it("keeps document content primary and exposes its context on narrow screens", () => {
     setViewport(true);
+    function ControlledDocument() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <DocumentTemplate
+          document={<p>Screenplay pages</p>}
+          inspector={<p>Scene notes</p>}
+          title="Screenplay"
+          inspectorTitle="Scene notes"
+          documentLabel="Screenplay document"
+          inspectorLabel="Screenplay context"
+          inspectorToggleLabel="Show scene notes"
+          closeInspectorLabel="Hide scene notes"
+          mobileInspectorOpen={open}
+          onMobileInspectorOpenChange={setOpen}
+        />
+      );
+    }
     render(
-      <DocumentTemplate
-        document={<p>Screenplay pages</p>}
-        inspector={<p>Scene notes</p>}
-        title="Screenplay"
-        inspectorTitle="Scene notes"
-        documentLabel="Screenplay document"
-        inspectorLabel="Screenplay context"
-        inspectorToggleLabel="Show scene notes"
-        closeInspectorLabel="Hide scene notes"
-      />
+      <main>
+        <h1>Production script</h1>
+        <ControlledDocument />
+      </main>
     );
     expect(screen.getByRole("region", { name: "Screenplay document" })).toBeInTheDocument();
-    expect(
-      screen.queryByRole("complementary", { name: "Screenplay context" })
-    ).not.toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Screenplay", level: 2 })).toBeInTheDocument();
+    expect(screen.queryByRole("complementary", { name: "Scene notes" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show scene notes" }));
-    expect(screen.getByRole("complementary", { name: "Screenplay context" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Scene notes" })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Scene notes", level: 2 })).toBeInTheDocument();
   });
 
   it("keeps the board primary and allows its inspector to open on narrow screens", () => {
     setViewport(true);
     render(
-      <BoardTimelineTemplate
-        board={<p>Storyboard frames</p>}
-        inspector={<p>Shot details</p>}
-        title="Boards"
-        inspectorTitle="Shot 4"
-        boardLabel="Storyboard board"
-        inspectorLabel="Shot inspector"
-        inspectorToggleLabel="Show shot details"
-        closeInspectorLabel="Hide shot details"
-      />
+      <main>
+        <h1>Production boards</h1>
+        <BoardTimelineTemplate
+          board={<p>Storyboard frames</p>}
+          inspector={<p>Shot details</p>}
+          title="Boards"
+          inspectorTitle="Shot 4"
+          boardLabel="Storyboard board"
+          inspectorLabel="Shot inspector"
+          inspectorToggleLabel="Show shot details"
+          closeInspectorLabel="Hide shot details"
+        />
+      </main>
     );
     expect(screen.getByRole("region", { name: "Storyboard board" })).toBeInTheDocument();
-    expect(screen.queryByRole("complementary", { name: "Shot inspector" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Boards", level: 2 })).toBeInTheDocument();
+    expect(screen.queryByRole("complementary", { name: "Shot 4" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show shot details" }));
-    expect(screen.getByRole("complementary", { name: "Shot inspector" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Shot 4" })).toBeInTheDocument();
   });
 
   it("keeps both list and context visible at the desktop breakpoint", () => {
@@ -97,6 +116,7 @@ describe("MAATAA work-surface templates", () => {
       />
     );
     expect(screen.getByRole("region", { name: "People list" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Member context" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Crew member" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Crew member", level: 2 })).toBeInTheDocument();
   });
 });
