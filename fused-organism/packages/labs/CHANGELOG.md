@@ -1,5 +1,11 @@
 # @maataa/labs
 
+## 0.1.0-alpha.7
+
+### Patch Changes
+
+- Update the UI dependency to 1.0.0-alpha.10.
+
 ## 0.1.0-alpha.6
 
 ### Patch Changes

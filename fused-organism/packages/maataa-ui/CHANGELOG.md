@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.10
+
+### Patch Changes
+
+- Expose all client-used data components through the explicit client entrypoint.
+
 ## 1.0.0-alpha.9
 
 ### Patch Changes
