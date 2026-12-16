@@ -16,6 +16,12 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.5
+
+### Patch Changes
+
+- Keep icon controls fixed at a 44px square touch target and size the mobile shell to its containing viewport without `100vw` overflow.
+
 ## 0.4.2-alpha.4
 
 ### Patch Changes

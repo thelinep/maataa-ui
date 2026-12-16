@@ -71,9 +71,12 @@ const sizeStyles: Record<ButtonSize, React.CSSProperties> = {
     minWidth: "120px",
   },
   icon: {
+    inlineSize: "44px",
+    minInlineSize: "44px",
     width: "44px",
     height: "44px",
-    minWidth: "auto",
+    minWidth: "44px",
+    flex: "0 0 44px",
     minHeight: "44px",
     padding: 0,
     fontSize: "20px",
@@ -106,7 +109,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     if (process.env.NODE_ENV !== "production" && size === "icon" && !ariaLabel) {
-      console.warn("MAATAA Button with size=\"icon\" requires an aria-label.");
+      console.warn('MAATAA Button with size="icon" requires an aria-label.');
     }
     const inactive = Boolean(disabled || isLoading);
     return (

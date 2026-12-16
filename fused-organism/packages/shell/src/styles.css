@@ -614,9 +614,10 @@
 }
 @media (max-width: 767px) {
   .maataa-shell {
-    width: 100vw;
-    max-width: 100vw;
-    margin-inline: calc(50% - 50vw);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
   }
   .maataa-shell__topbar {
     padding: 0 10px;
@@ -703,6 +704,9 @@
     z-index: 35;
     left: 0;
     right: 0;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
     bottom: 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));

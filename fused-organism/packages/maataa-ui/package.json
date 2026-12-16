@@ -1,6 +1,6 @@
 {
   "name": "@maataa/ui",
-  "version": "1.0.0-alpha.11",
+  "version": "1.0.0-alpha.12",
   "maataaPolicy": {
     "versioning": "independent",
     "apiManifest": "separate-typescript-package",
@@ -208,7 +208,7 @@
   },
   "dependencies": {
     "@maataa/governance": "^0.4.2-alpha.4",
-    "@maataa/primitives": "0.4.2-alpha.4",
+    "@maataa/primitives": "0.4.2-alpha.5",
     "@maataa/react": "^0.4.2-alpha.4",
     "@maataa/tokens": "0.4.2-alpha.4"
   },

@@ -33,6 +33,27 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: size })).toBeInTheDocument();
   });
 
+  it('keeps the "icon" size at a 44px square touch target', () => {
+    render(
+      <Button size="icon" aria-label="Open settings">
+        <span aria-hidden="true">⚙</span>
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Open settings" });
+    expect(button).toHaveStyle({
+      inlineSize: "44px",
+      minInlineSize: "44px",
+      width: "44px",
+      minWidth: "44px",
+      height: "44px",
+      minHeight: "44px",
+      padding: "0px",
+      flex: "0 0 44px",
+      alignItems: "center",
+      justifyContent: "center",
+    });
+  });
+
   it("shows loading text and disables the button when isLoading is true", () => {
     render(<Button isLoading>Save</Button>);
     const button = screen.getByRole("button");

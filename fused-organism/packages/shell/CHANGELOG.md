@@ -1,5 +1,12 @@
 # @maataa/shell
 
+## 0.1.0-alpha.18
+
+### Patch Changes
+
+- Keep icon controls fixed at a 44px square touch target and size the mobile shell to its containing viewport without `100vw` overflow.
+- @maataa/ui@1.0.0-alpha.12
+
 ## 0.1.0-alpha.17
 
 ### Patch Changes
