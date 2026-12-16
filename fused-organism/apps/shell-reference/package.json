@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@maataa/shell": "0.1.0-alpha.18",
-    "@maataa/ui": "^1.0.0-alpha.12",
+    "@maataa/ui": "^1.0.0-alpha.14",
     "@types/node": "^22.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

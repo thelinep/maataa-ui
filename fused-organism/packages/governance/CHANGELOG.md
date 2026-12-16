@@ -1,5 +1,12 @@
 # @maataa/governance
 
+## 0.4.2-alpha.6
+
+### Patch Changes
+
+- @maataa/contracts@0.4.2-alpha.6
+  - @maataa/core@0.4.2-alpha.6
+
 ## 0.4.2-alpha.3
 
 ### Patch Changes

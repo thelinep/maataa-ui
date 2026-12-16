@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generated": true,
-  "productVersion": "0.4.2-alpha.4",
+  "productVersion": "0.4.2-alpha.6",
   "packages": [
     {
       "name": "@maataa/adapter-sdk",

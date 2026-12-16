@@ -1,5 +1,21 @@
 # @maataa/ui
 
+## 1.0.0-alpha.14
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.6
+  - @maataa/primitives@0.4.2-alpha.6
+  - @maataa/governance@0.4.2-alpha.6
+  - @maataa/react@0.4.2-alpha.6
+
+## 1.0.0-alpha.13
+
+### Patch Changes
+
+- Give work-surface inspectors a stable accessible name and keep document and board titles below the application page heading.
+
 ## 1.0.0-alpha.12
 
 ### Patch Changes

@@ -16,6 +16,13 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.6
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.6
+
 ## 0.4.2-alpha.5
 
 ### Patch Changes

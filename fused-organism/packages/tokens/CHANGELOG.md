@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.6
+
+### Patch Changes
+
+- Keep the MAATAA lockstep workspace packages on one fixed Changesets release version.
+
 ## 0.4.2-alpha.3
 
 ### Patch Changes

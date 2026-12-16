@@ -1,5 +1,12 @@
 # @maataa-app/tlps-application
 
+## 0.4.2-alpha.6
+
+### Patch Changes
+
+- @maataa/ui@1.0.0-alpha.14
+  - @tlps/domain-primitives@0.4.2-alpha.6
+
 ## 0.4.2-alpha.3
 
 ### Patch Changes
