@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@maataa/shell": "0.1.0-alpha.12",
+    "@maataa/shell": "0.1.0-alpha.13",
     "@maataa/ui": "^1.0.0-alpha.8",
     "@types/node": "^22.0.0",
     "@types/react": "19.3.3",

@@ -1,5 +1,11 @@
 # @maataa/film
 
+## 0.1.0-alpha.5
+
+### Patch Changes
+
+- Update the UI dependency to 1.0.0-alpha.8.
+
 ## 0.1.0-alpha.4
 
 ### Patch Changes
