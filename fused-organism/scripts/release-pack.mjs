@@ -5,6 +5,8 @@ import { spawnSync } from "node:child_process";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
 const output = path.join(root, "release", "phase0-1");
+// Ship the UI/film packages plus their private runtime dependency closure so
+// file-based consumers never fall back to an unavailable private registry.
 const packageNames = new Set([
   "@maataa/tokens",
   "@maataa/primitives",
@@ -12,6 +14,15 @@ const packageNames = new Set([
   "@maataa/shell",
   "@maataa/film",
   "@maataa/labs",
+  "@maataa/adapter-sdk",
+  "@maataa/ai",
+  "@maataa/contracts",
+  "@maataa/control",
+  "@maataa/core",
+  "@maataa/governance",
+  "@maataa/react",
+  "@maataa/registry",
+  "@maataa/renderer",
 ]);
 
 if (fs.existsSync(output) && fs.readdirSync(output).length) {
