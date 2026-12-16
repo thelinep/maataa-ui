@@ -8,7 +8,7 @@ import { colorTokens, radiusTokens, spacingTokens, transitionTokens } from "@maa
 import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "./style-engine";
 
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -70,6 +70,14 @@ const sizeStyles: Record<ButtonSize, React.CSSProperties> = {
     fontSize: "16px",
     minWidth: "120px",
   },
+  icon: {
+    width: "44px",
+    height: "44px",
+    minWidth: "auto",
+    minHeight: "44px",
+    padding: 0,
+    fontSize: "20px",
+  },
 };
 
 /** Disabled looks inactive for every variant: pale fill, muted text, quiet edge. */
@@ -92,10 +100,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       style,
       disabled,
+      "aria-label": ariaLabel,
       ...props
     },
     ref,
   ) => {
+    if (process.env.NODE_ENV !== "production" && size === "icon" && !ariaLabel) {
+      console.warn("MAATAA Button with size=\"icon\" requires an aria-label.");
+    }
     const inactive = Boolean(disabled || isLoading);
     return (
       <>
@@ -107,6 +119,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           type={type}
           aria-busy={isLoading || undefined}
           className={className}
+          aria-label={ariaLabel}
           style={{
             ...variantStyles[variant],
             ...sizeStyles[size],

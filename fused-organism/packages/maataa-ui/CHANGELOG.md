@@ -1,5 +1,12 @@
 # @maataa/ui
 
+## 1.0.0-alpha.11
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/primitives@0.4.2-alpha.4
+
 ## 1.0.0-alpha.10
 
 ### Patch Changes

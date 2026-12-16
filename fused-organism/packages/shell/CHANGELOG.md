@@ -1,5 +1,12 @@
 # @maataa/shell
 
+## 0.1.0-alpha.16
+
+### Patch Changes
+
+- Add a labelled 44px icon button size and make the production page bar shrink with secondary actions available from its overflow menu.
+- @maataa/ui@1.0.0-alpha.11
+
 ## 0.1.0-alpha.15
 
 ### Patch Changes

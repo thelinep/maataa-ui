@@ -16,6 +16,12 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.4
+
+### Patch Changes
+
+- Add a labelled 44px icon button size and make the production page bar shrink with secondary actions available from its overflow menu.
+
 ## 0.4.2-alpha.3
 
 ### Patch Changes

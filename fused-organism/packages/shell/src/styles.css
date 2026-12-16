@@ -279,6 +279,7 @@
   background: var(--shell-paper);
   border-bottom: 1px solid var(--shell-border);
   min-width: 0;
+  flex: 1 1 auto;
 }
 .maataa-shell__page-heading {
   min-width: 0;
@@ -446,15 +447,33 @@
   background: #edf3f0;
 }
 .maataa-shell__topstrip > .maataa-shell__pagebar {
-  flex: 0 1 330px;
+  flex: 1 1 auto;
   width: auto;
   min-width: 0;
+  container-type: inline-size;
   height: 42px;
-  flex-basis: 330px;
+  flex-basis: auto;
   padding: 0 2px;
   gap: 6px;
   border: 0;
   background: transparent;
+}
+.maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__page-heading,
+.maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__page-actions {
+  min-width: 0;
+}
+.maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__page-heading h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-width: 330px) {
+  .maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__page-actions > button:not([data-primary="true"]) {
+    display: none !important;
+  }
+  .maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__overflow {
+    display: block !important;
+  }
 }
 .maataa-shell__topstrip > .maataa-shell__pagebar .maataa-shell__page-heading {
   flex: 0 1 120px;

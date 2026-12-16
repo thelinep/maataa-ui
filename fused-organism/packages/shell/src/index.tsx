@@ -723,7 +723,7 @@ export function ShellPageBar({
             </ol>
           </nav>
         )}
-        <h1>{title}</h1>
+        <h1 title={title}>{title}</h1>
       </div>
       <div className="maataa-shell__page-actions" ref={actionRegion}>
         {visible.map((action) => (
@@ -752,7 +752,7 @@ export function ShellPageBar({
               }}
               onClick={() => setExpanded((value) => !value)}
             >
-              ⋯
+              More
             </button>
             {expanded && (
               <div
