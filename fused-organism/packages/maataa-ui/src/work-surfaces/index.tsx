@@ -155,7 +155,7 @@ export function DocumentTemplate({
         ...style,
       }}
     >
-      <main aria-label={documentLabel} style={{ ...panelStyle, width: "100%" }}>
+      <section aria-label={documentLabel} style={{ ...panelStyle, width: "100%" }}>
         <header
           style={{
             display: "flex",
@@ -180,7 +180,7 @@ export function DocumentTemplate({
           </div>
         </header>
         {document}
-      </main>
+      </section>
       {inspector && (!narrow || inspectorOpen) && (
         <aside aria-label={inspectorLabel} style={{ ...panelStyle, width: "100%" }}>
           <h2>{inspectorTitle}</h2>

@@ -54,7 +54,7 @@ describe("MAATAA work-surface templates", () => {
         closeInspectorLabel="Hide scene notes"
       />
     );
-    expect(screen.getByRole("main", { name: "Screenplay document" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Screenplay document" })).toBeInTheDocument();
     expect(
       screen.queryByRole("complementary", { name: "Screenplay context" })
     ).not.toBeInTheDocument();

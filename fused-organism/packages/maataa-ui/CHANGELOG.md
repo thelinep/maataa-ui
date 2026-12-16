@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.8
+
+### Patch Changes
+
+- Render DocumentTemplate as a named section so it composes inside application main landmarks.
+
 ## 1.0.0-alpha.7
 
 ### Minor Changes

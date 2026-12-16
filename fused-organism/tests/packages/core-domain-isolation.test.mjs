@@ -144,10 +144,11 @@ test("Film and Labs depend on UI one-way and legacy TLPS packages alias Film", (
     "composites",
     "templates",
   ];
+  const filmVersion = JSON.parse(fs.readFileSync(path.join(root, "packages/film/package.json"), "utf8")).version;
   for (const dir of aliases) {
     const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages", dir, "package.json"), "utf8"));
-    if (manifest.dependencies?.["@maataa/film"] !== "0.1.0-alpha.2")
-      errors.push(`${manifest.name} must alias @maataa/film alpha.2`);
+    if (manifest.dependencies?.["@maataa/film"] !== filmVersion)
+      errors.push(`${manifest.name} must alias @maataa/film ${filmVersion}`);
   }
   assert.deepEqual(errors, [], errors.join("\n"));
 });
