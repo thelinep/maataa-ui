@@ -1,5 +1,48 @@
 # @maataa/shell
 
+## 0.1.0-alpha.29
+
+### Patch Changes
+
+- Expose the contextual helper from the mobile More sheet while keeping it out of the compact top bar.
+
+## 0.1.0-alpha.28
+
+### Patch Changes
+
+- Let primary action labels use their required width in the production page bar.
+
+## 0.1.0-alpha.27
+
+### Patch Changes
+
+- Keep primary page-action labels fully visible in the production strip.
+
+## 0.1.0-alpha.26
+
+### Patch Changes
+
+- Keep production-strip breadcrumbs in the page title tooltip and accessible description.
+- Carry production-strip breadcrumb context into the page title description.
+
+## 0.1.0-alpha.25
+
+### Patch Changes
+
+- Give the page title the remaining page-bar width beside status and actions.
+
+## 0.1.0-alpha.24
+
+### Patch Changes
+
+- Give the mobile page title room beside its status chip and primary action.
+
+## 0.1.0-alpha.23
+
+### Patch Changes
+
+- Align the shared shell with the approved 48px top bar, 44px page bar, grouped rail, and mobile navigation.
+
 ## 0.1.0-alpha.22
 
 ### Patch Changes

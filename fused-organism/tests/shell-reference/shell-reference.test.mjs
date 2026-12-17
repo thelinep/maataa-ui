@@ -73,14 +73,18 @@ for (const product of products)
             const work = document.querySelector('[data-testid="first-work"]');
             const main = document.querySelector("main");
             const heading = document.querySelector(".maataa-shell__page-heading");
+            const headingTitle = heading?.querySelector("h1");
             const actions = document.querySelector(".maataa-shell__page-actions");
             const pageBarSlot = document.querySelector(".maataa-shell__pagebar-slot");
-            const pageBar = pageBarSlot?.querySelector(".maataa-shell__pagebar") ?? document.querySelector(".maataa-shell__pagebar");
+            const pageBar =
+              pageBarSlot?.querySelector(".maataa-shell__pagebar") ??
+              document.querySelector(".maataa-shell__pagebar");
             const more = pageBar?.querySelector(".maataa-shell__overflow");
             const buttons = Array.from(actions?.querySelectorAll("button") ?? []).filter(
               (button) => getComputedStyle(button).display !== "none",
             );
             const topstrip = document.querySelector(".maataa-shell__topstrip");
+            const topbar = document.querySelector(".maataa-shell__topbar");
             return {
               y: work?.getBoundingClientRect().top,
               mainWidth: main?.getBoundingClientRect().width,
@@ -90,6 +94,10 @@ for (const product of products)
                   parseFloat(getComputedStyle(main).paddingRight)
                 : 0,
               h1Count: document.querySelectorAll("h1").length,
+              pageTitle: headingTitle?.textContent?.trim() ?? "",
+              pageTitleFits: (headingTitle?.scrollWidth ?? 0) <= (headingTitle?.clientWidth ?? 0) + 1,
+              pageDescription: document.querySelector(".maataa-shell__page-description")?.textContent?.trim() ?? "",
+              pageTitleTooltip: headingTitle?.getAttribute("title") ?? "",
               headerCount: document.querySelectorAll("header").length,
               mainCount: document.querySelectorAll("main").length,
               primaryNavCount: document.querySelectorAll('nav[aria-label="Primary navigation"]').length,
@@ -106,9 +114,24 @@ for (const product of products)
                 }),
               ),
               stripHeight: topstrip?.getBoundingClientRect().height ?? 0,
+              topbarHeight: topbar?.getBoundingClientRect().height ?? 0,
+              documentWidth: document.documentElement.scrollWidth,
+              viewportWidth: window.innerWidth,
+              overflowOffenders: Array.from(document.querySelectorAll("body *"))
+                .map((element) => ({
+                  tag: element.tagName.toLowerCase(),
+                  className: typeof element.className === "string" ? element.className : "",
+                  left: Math.round(element.getBoundingClientRect().left),
+                  right: Math.round(element.getBoundingClientRect().right),
+                  scrollWidth: element.scrollWidth,
+                  clientWidth: element.clientWidth,
+                }))
+                .filter((element) => element.right > window.innerWidth + 1 || element.left < -1)
+                .slice(0, 8),
               pageBarInlineSize: pageBarSlot ? getComputedStyle(pageBarSlot).width : null,
               pageBarHeight: pageBar?.getBoundingClientRect().height ?? 0,
-              pageBarQueryBranch: more && getComputedStyle(more).display !== "none" ? "collapsed-more" : "expanded-actions",
+              pageBarQueryBranch:
+                more && getComputedStyle(more).display !== "none" ? "collapsed-more" : "expanded-actions",
               inlineStyleTags: document.querySelectorAll("style:not([nonce])").length,
               inlineStyleAttrs: document.querySelectorAll(".maataa-shell [style]").length,
               csp: "",
@@ -132,7 +155,17 @@ for (const product of products)
           assert.equal(pageFacts.mainCount, 1);
           assert.equal(mode === "top" ? pageFacts.productionNavCount : pageFacts.primaryNavCount, 1);
           assert.equal(pageFacts.helperCount, 1);
+          assert.equal(pageFacts.topbarHeight, 48, "the top bar stays 48px in every layout and viewport");
+          assert.ok(
+            pageFacts.documentWidth <= pageFacts.viewportWidth + 1,
+            `the shell does not overflow horizontally: ${JSON.stringify(pageFacts.overflowOffenders)}`,
+          );
           assert.ok(pageFacts.actionsFit, "page action region fits without clipping");
+          if (mode === "top") {
+            const expectedContext = product === "film" ? "Film / The River Cut" : "Events / Lantern Sessions";
+            assert.ok(pageFacts.pageDescription.includes(expectedContext), "page context remains available to screen readers");
+            assert.ok(pageFacts.pageTitleTooltip.includes(expectedContext), "page context remains available in the title tooltip");
+          }
           assert.ok(pageFacts.actionTextFits, "visible action labels are not clipped");
           const railWidth =
             viewport.width < 600
@@ -183,6 +216,10 @@ for (const product of products)
           if (viewport.name === "mobile") {
             assert.equal(pageFacts.bottomVisible, true);
             assert.equal(pageFacts.visibleActionCount, 1, "mobile keeps the primary page action only");
+            if (product === "film") {
+              assert.equal(pageFacts.pageTitle, "Schedule");
+              assert.equal(pageFacts.pageTitleFits, true, "Schedule fits beside its status and page action");
+            }
             assert.equal(
               pageFacts.mobileTargetsAtLeast44,
               true,

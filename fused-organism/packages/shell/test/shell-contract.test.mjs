@@ -92,6 +92,80 @@ test("production top mode renders six grouped disclosure menus and named control
   assert.match(html, /aria-label="Toggle helper panel"[\s\S]*?<svg/);
 });
 
+test("grouped rail opens only the active group and marks its item without a colored strip", async () => {
+  const groups = ["Plan", "Create", "Produce"].map((label) => ({
+    id: label.toLowerCase(),
+    label,
+    items: [
+      {
+        id: `${label}-item`,
+        label: `${label} item`,
+        href: `/${label.toLowerCase()}`,
+        current: label === "Create",
+      },
+    ],
+  }));
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences },
+    React.createElement(
+      shell.ShellFrame,
+      { navModel: { areas: [{ id: "production", label: "Production", groups }] }, pageTitle: "Storyboard" },
+      React.createElement("article", null, "Work"),
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  const rail = html.match(/<nav class="maataa-shell__nav[^\"]*"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  assert.equal((html.match(/aria-expanded="true"/g) ?? []).length, 1);
+  assert.match(rail, /href="\/create"[^>]*aria-current="page"/);
+  assert.doesNotMatch(rail, /href="\/plan"|href="\/produce"/);
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const active = /\.maataa-shell__nav-link\[aria-current="page"\] \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  assert.doesNotMatch(active, /box-shadow\s*:\s*inset/);
+  assert.match(css, /border(?:-right|-bottom)?:\s*1px solid var\(--shell-border\)/);
+});
+
+test("page bar is one 44px row with a 20px bold heading and accessible context/status", async () => {
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences },
+    React.createElement(
+      shell.ShellFrame,
+      {
+        navModel: model,
+        pageTitle: "Schedule",
+        breadcrumbs: [{ label: "Production" }, { label: "Pilot film" }],
+        pageDescription: "Production plan versioned",
+        pageStatus: "Draft v3",
+        actions: [{ id: "save", label: "Save", onSelect: () => {}, primary: true }],
+      },
+      React.createElement("article", null, "Work"),
+    ),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(
+    html,
+    /<h1[^>]*title="Schedule · Production \/ Pilot film · Production plan versioned"[^>]*aria-describedby="[^"]+"[^>]*>Schedule<\/h1>/,
+  );
+  assert.match(html, /class="maataa-shell__page-status">Draft v3<\/span>/);
+  assert.doesNotMatch(html, /<nav aria-label="Breadcrumb"/);
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.maataa-shell__pagebar \{[^}]*height:\s*44px;[^}]*flex:\s*0 0 44px/s);
+  assert.match(css, /\.maataa-shell__page-heading h1 \{[^}]*font-size:\s*20px;[^}]*font-weight:\s*700/s);
+  assert.match(css, /\.maataa-shell__bottom svg \{[^}]*width:\s*22px;[^}]*height:\s*22px/s);
+});
+
+test("Film OS Kit story records the approved shell dimensions and title scale", async () => {
+  const story = await readFile(
+    new URL("../../maataa-ui/src/themes/ThemeStyle.stories.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(story, /Top bar 48px · page bar 44px · rail 240px or 64px/);
+  assert.match(story, /Page title 20px \/ 700/);
+  assert.match(story, /Top bar right side: Ask TLPS, notifications, helper, account/);
+  assert.match(story, /Breadcrumb and context appear in the title tooltip and accessible description/);
+});
+
 test("production strip never clips its open group menus", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
@@ -108,10 +182,17 @@ test("production strip never clips its open group menus", async () => {
 
 test("mobile bottom navigation can shrink below its min-content width", async () => {
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
-  const mobile = /@media \(max-width: 767px\) \{([\s\S]*?)\.maataa-shell__bottom \{([^}]*)\}/.exec(css)?.[2] ?? "";
+  const mobile =
+    /@media \(max-width: 767px\) \{([\s\S]*?)\.maataa-shell__bottom \{([^}]*)\}/.exec(css)?.[2] ?? "";
   assert.match(mobile, /min-width:\s*0\s*;/);
   assert.match(mobile, /inline-size:\s*100dvw\s*;/);
   assert.match(mobile, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+});
+
+test("mobile More navigation exposes the helper without adding it to the top bar", async () => {
+  const source = await readFile(new URL("../src/index.tsx", import.meta.url), "utf8");
+  assert.match(source, /className="maataa-shell__mobile-helper-toggle"[\s\S]*?aria-pressed=\{helperOpen\}[\s\S]*?labels\.toggleHelperPanel/);
+  assert.match(source, /className="maataa-shell__mobile-more"[\s\S]*?className="maataa-shell__mobile-helper-toggle"/);
 });
 
 test("shell link colour never outranks a product link-button class", async () => {

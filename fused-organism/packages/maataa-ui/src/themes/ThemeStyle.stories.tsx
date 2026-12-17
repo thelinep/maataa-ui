@@ -276,7 +276,8 @@ export const FilmOsKit: Story = {
                   .join(" · ")}
               </li>
               <li>Hairline borders, no heavy black outlines</li>
-              <li>Top bar 56px · rail 240px or 64px · bottom bar 76px</li>
+              <li>Top bar 48px · page bar 44px · rail 240px or 64px</li>
+              <li>Page title 20px / 700 · one status chip · compact action row</li>
               <li>Helper panel 340px; desktop content shifts to make room</li>
             </ul>
           </div>
@@ -292,11 +293,13 @@ export const FilmOsKit: Story = {
               color: "#2B3350",
             }}
           >
-            <li>Top bar right side holds exactly three things: notifications, helper, account.</li>
+            <li>Top bar right side: Ask TLPS, notifications, helper, account.</li>
             <li>
               Mobile top bar: menu, production, search, account. Alerts live in the bottom bar.
             </li>
-            <li>Every page has breadcrumb, title, one status chip, context and actions.</li>
+            <li>Page bar: one 44px row with a 20px / 700 title, one status chip and actions.</li>
+            <li>Breadcrumb and context appear in the title tooltip and accessible description.</li>
+            <li>Grouped navigation opens only the group containing the current page.</li>
             <li>Empty pages explain the next step and offer one primary action.</li>
           </ul>
         </section>

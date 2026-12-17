@@ -1,5 +1,55 @@
 # @maataa-app/shell-reference
 
+## 0.1.1-alpha.16
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.29
+
+## 0.1.1-alpha.15
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.28
+
+## 0.1.1-alpha.14
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.27
+
+## 0.1.1-alpha.13
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.26
+
+## 0.1.1-alpha.12
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.25
+
+## 0.1.1-alpha.11
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.24
+
+## 0.1.1-alpha.10
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/shell@0.1.0-alpha.23
+
 ## 0.1.1-alpha.9
 
 ### Patch Changes

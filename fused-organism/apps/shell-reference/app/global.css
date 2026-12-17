@@ -38,6 +38,7 @@ body {
 .reference-product {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 6px;
   white-space: nowrap;
 }
@@ -57,10 +58,16 @@ body {
 }
 @media (max-width: 600px) {
   .reference-product label {
-    font-size: 11px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
   }
   .reference-product select {
-    max-width: 86px;
+    width: 76px;
+    min-width: 0;
+    max-width: 76px;
     min-height: 44px;
   }
   .sample-content {

@@ -17,7 +17,7 @@ const preferences: LayoutPreferences = {
 const products = {
   film: {
     name: "Film",
-    title: "Production workspace",
+    title: "Schedule",
     workspace: "Northlight Pictures",
     context: "The River Cut",
     nav: [
@@ -89,6 +89,7 @@ export default function ReferenceShell({ initialMode }: { initialMode: ShellMode
         }
         navModel={navModel}
         pageTitle={current.title}
+        pageStatus="Approved v1"
         breadcrumbs={[{ label: current.name }, { label: current.context }]}
         actions={[
           { id: "save", label: "Save draft", onSelect: () => {}, primary: false },
