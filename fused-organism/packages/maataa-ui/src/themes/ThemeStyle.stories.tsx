@@ -1,7 +1,14 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ThemeStyle } from "./ThemeStyle";
-import { paperTheme, tlpsV2Theme } from "../tokens";
+import {
+  filmOsSpacingTokens,
+  filmOsTypographyTokens,
+  paperTheme,
+  tlpsV2BrandTokens,
+  tlpsV2Theme,
+} from "../tokens";
 import { Badge, Button, Card, Input } from "../primitives";
 import { Checkbox } from "../forms/Checkbox";
 import { Toggle } from "../forms/Toggle";
@@ -10,6 +17,7 @@ import { MetricCard } from "../data/MetricCard";
 import { BarChart } from "../data/BarChart";
 import { SegmentedTabs } from "../navigation/TabVariants";
 import { CountBadge, PriorityBadge } from "../status/Indicators";
+import { IconButton } from "../actions/IconButton";
 
 const meta = {
   title: "Themes/ThemeStyle",
@@ -30,10 +38,41 @@ function Sample({ title }: { title: string }) {
         display: "grid",
         gap: 16,
         padding: 20,
-        background: "var(--maataa-color-background-secondary, #FAF6F1)",
+        background: "var(--maataa-color-background-primary, #FBFAF7)",
       }}
     >
-      <h3 style={{ margin: 0, fontFamily: "var(--maataa-font-base)" }}>{title}</h3>
+      <header style={{ display: "grid", gap: 8 }}>
+        <h3
+          style={{ margin: 0, fontFamily: "var(--maataa-font-base)", color: tlpsV2BrandTokens.ink }}
+        >
+          {title}
+        </h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 8 }}>
+          {[
+            ["Blue", tlpsV2BrandTokens.action],
+            ["Navy", tlpsV2BrandTokens.brand],
+            ["Active", tlpsV2BrandTokens.active],
+            ["Hero", tlpsV2BrandTokens.hero],
+            ["Ink", tlpsV2BrandTokens.ink],
+            ["Line", tlpsV2BrandTokens.line],
+          ].map(([label, color]) => (
+            <div
+              key={label}
+              style={{ display: "grid", gap: 4, fontSize: 11, color: tlpsV2BrandTokens.muted }}
+            >
+              <span
+                style={{
+                  height: 28,
+                  borderRadius: 8,
+                  background: color,
+                  border: `1px solid ${tlpsV2BrandTokens.line}`,
+                }}
+              />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </header>
       <SegmentedTabs
         label="Project sections"
         value={tab}
@@ -62,8 +101,7 @@ function Sample({ title }: { title: string }) {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Button>Publish call sheet</Button>
             <Button variant="secondary">Save draft</Button>
-            <Button variant="tertiary">Preview</Button>
-            <Button variant="danger">Withdraw</Button>
+            <IconButton icon="⋯" aria-label="More call sheet actions" />
           </div>
         </div>
       </Card>
@@ -98,6 +136,144 @@ export const TlpsV2: Story = {
       </div>
     </>
   ),
+};
+
+export const FilmOsKit: Story = {
+  args: { theme: tlpsV2Theme },
+  render: () => (
+    <>
+      <ThemeStyle theme={tlpsV2Theme} selector=".film-os-kit" />
+      <main
+        className="film-os-kit"
+        style={{
+          width: 900,
+          minHeight: 844,
+          boxSizing: "border-box",
+          padding: 40,
+          display: "flex",
+          flexDirection: "column",
+          gap: 24,
+          color: tlpsV2BrandTokens.ink,
+          fontFamily: "var(--maataa-font-base)",
+        }}
+      >
+        <header>
+          <h1 style={{ ...filmOsTypographyTokens.emptyTitle, margin: 0 }}>Shell kit</h1>
+          <p
+            style={{
+              ...filmOsTypographyTokens.body,
+              color: tlpsV2BrandTokens.muted,
+              margin: "6px 0 0",
+            }}
+          >
+            One shared Film OS palette, control scale and status language.
+          </p>
+        </header>
+        <section aria-label="Film OS colors and status">
+          <h2 style={kitSectionTitle}>COLOUR</h2>
+          <div
+            style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 10 }}
+          >
+            {[
+              ["Blue", tlpsV2BrandTokens.action, "action"],
+              ["Navy", tlpsV2BrandTokens.brand, "brand"],
+              ["Blue tint", tlpsV2BrandTokens.active, "active"],
+              ["Hero", tlpsV2BrandTokens.hero, "surface"],
+              ["Ink", tlpsV2BrandTokens.ink, "text"],
+              ["Line", tlpsV2BrandTokens.line, "hairline"],
+            ].map(([label, color, role]) => (
+              <div key={label} style={{ display: "grid", gap: 4, ...filmOsTypographyTokens.label }}>
+                <span
+                  style={{
+                    height: 44,
+                    border: `1px solid ${tlpsV2BrandTokens.line}`,
+                    borderRadius: 8,
+                    background: color,
+                  }}
+                />
+                <strong>{label}</strong>
+                <span style={{ color: tlpsV2BrandTokens.muted }}>
+                  {color} · {role}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+            <Badge variant="success" size="sm">
+              Locked / done
+            </Badge>
+            <Badge variant="warning" size="sm">
+              Draft / waiting
+            </Badge>
+            <Badge variant="error" size="sm">
+              Blocked / due
+            </Badge>
+            <Badge variant="info" size="sm">
+              Info / INT
+            </Badge>
+            <Badge variant="default" size="sm">
+              Neutral
+            </Badge>
+          </div>
+        </section>
+        <section>
+          <h2 style={kitSectionTitle}>ACTIONS · FORMS</h2>
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <Button>Primary action</Button>
+            <Button variant="secondary">Secondary action</Button>
+            <IconButton icon="⋯" aria-label="More actions" />
+            <span style={{ ...filmOsTypographyTokens.body, color: tlpsV2BrandTokens.muted }}>
+              Icon control: 36px visual · 44px target
+            </span>
+          </div>
+        </section>
+        <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+          <div>
+            <h2 style={kitSectionTitle}>TYPE · INTER</h2>
+            <div style={{ display: "grid", gap: 6 }}>
+              <span style={filmOsTypographyTokens.emptyTitle}>Empty-state title 28/800</span>
+              <span style={filmOsTypographyTokens.pageTitle}>Page title 24/700</span>
+              <span style={filmOsTypographyTokens.panelTitle}>Panel title 17/700</span>
+              <span style={filmOsTypographyTokens.body}>Body and table 14/400</span>
+              <span style={filmOsTypographyTokens.label}>LABEL 12/600</span>
+            </div>
+          </div>
+          <div>
+            <h2 style={kitSectionTitle}>SHAPE AND SPACE</h2>
+            <ul
+              style={{
+                margin: 0,
+                paddingLeft: 18,
+                lineHeight: 1.7,
+                color: tlpsV2Theme.colors.text.secondary,
+              }}
+            >
+              <li>Radius 8 controls · 10 cards · 50% avatars</li>
+              <li>4px spacing grid: {Object.values(filmOsSpacingTokens).join(" · ")}</li>
+              <li>Hairline borders, no heavy black outlines</li>
+              <li>Top bar 56px · rail 240px or 64px · bottom bar 76px</li>
+              <li>Helper panel 340px; desktop content shifts to make room</li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h2 style={kitSectionTitle}>SHELL RULES</h2>
+          <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, color: "#2B3350" }}>
+            <li>Every page has a breadcrumb, title, status, context and page actions.</li>
+            <li>Mobile controls keep 44px touch targets; alerts live in the bottom bar.</li>
+            <li>Empty pages explain the next step and offer one primary action.</li>
+          </ul>
+        </section>
+      </main>
+    </>
+  ),
+};
+
+const kitSectionTitle: CSSProperties = {
+  ...filmOsTypographyTokens.label,
+  color: "#4A5168",
+  letterSpacing: ".04em",
+  margin: "0 0 10px",
 };
 
 export const SideBySide: Story = {

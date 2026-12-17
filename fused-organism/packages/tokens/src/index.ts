@@ -203,13 +203,48 @@ export const darkColorTokens: ColorPalette = {
 export const spacingTokens = {
   xs: "4px",
   sm: "8px",
+  smMd: "12px",
   md: "16px",
+  mdLg: "20px",
   lg: "24px",
+  lgXl: "28px",
   xl: "32px",
   "2xl": "40px",
   "3xl": "48px",
   "4xl": "56px",
 };
+
+/** Film OS spacing steps used by the TLPS shared shell and work surfaces. */
+export const filmOsSpacingTokens = {
+  space2: "8px",
+  space3: "12px",
+  space4: "16px",
+  space5: "20px",
+  space7: "28px",
+} as const;
+
+/** Semantic palette aliases used by the TLPS Film OS shell. */
+export const tlpsV2BrandTokens = {
+  action: "#1A47D1",
+  brand: "#14275E",
+  active: "#EAF0FD",
+  hero: "#EEF2FB",
+  page: "#FBFAF7",
+  surface: "#FFFFFF",
+  ink: "#0E1630",
+  muted: "#4A5168",
+  line: "#DCDFE6",
+  chip: "#EEF0F4",
+} as const;
+
+/** Semantic typography used by the shared Film OS page and panel hierarchy. */
+export const filmOsTypographyTokens = {
+  emptyTitle: { fontSize: "28px", fontWeight: 800, lineHeight: 1.2 },
+  pageTitle: { fontSize: "24px", fontWeight: 700, lineHeight: 1.25 },
+  panelTitle: { fontSize: "17px", fontWeight: 700, lineHeight: 1.3 },
+  body: { fontSize: "14px", fontWeight: 400, lineHeight: 1.5 },
+  label: { fontSize: "12px", fontWeight: 600, lineHeight: 1.3 },
+} as const;
 
 // Border radius tokens
 export const radiusPalette = {
@@ -377,68 +412,64 @@ export const darkTheme: MaataaTheme = {
 };
 
 /**
- * TLPS v2 look: near-black ink on warm paper, white panels, hairline borders,
- * square 2px corners, Inter, with the signal red-orange as the brand mark and
- * the v2 green for success. Primary actions are solid ink, as in v2.
+ * TLPS Film OS: Film OS blue actions and navy brand, pale blue active and hero
+ * surfaces, warm-white page background, white cards, ink text and hairline
+ * borders. Controls use an 8px radius and cards use 10px. Primary actions are
+ * blue and secondary actions are white with a light border.
  *
- * Contrast (WCAG 2.2 AA), measured on all three backgrounds (#FFFEFA,
- * #F4F1EB, #EBE7DF): text.primary 14.2:1 or more, secondary 9.3:1 or more,
- * tertiary 4.85:1 or more; border.control 3.18:1 or more (WCAG 1.4.11);
- * interactive.primary 14.2:1 or more, with white on it 17.5:1; success,
- * warning, error and info 5.0:1 or more; every semantic text-on-fill pair
- * 5.1:1 or more. v2's own --muted (#696b69) is darkened slightly for
- * tertiary text so it also passes on the tertiary background.
+ * Contrast (WCAG 2.2 AA) is covered by ThemeStyle.test.tsx for text and
+ * semantic pairs on the page, surface and active backgrounds.
  */
 export const tlpsV2Theme: MaataaTheme = {
   name: "tlps-v2",
   label: "TLPS v2",
   colors: {
     text: {
-      primary: "#171A1D",
-      secondary: "#363A3D",
-      tertiary: "#62645F",
-      inverse: "#FFFEFA",
-      disabled: "#B6B2AA",
+      primary: "#0E1630",
+      secondary: "#2B3350",
+      tertiary: "#4A5168",
+      inverse: "#FFFFFF",
+      disabled: "#858B9A",
     },
     background: {
-      primary: "#FFFEFA",
-      secondary: "#F4F1EB",
-      tertiary: "#EBE7DF",
-      inverse: "#171A1D",
+      primary: "#FBFAF7",
+      secondary: "#FFFFFF",
+      tertiary: "#EEF2FB",
+      inverse: "#14275E",
     },
     border: {
-      primary: "#D8D3CA",
-      secondary: "#E4DFD6",
-      tertiary: "#EEEAE2",
-      control: "#858077",
+      primary: "#DCDFE6",
+      secondary: "#E8EAF0",
+      tertiary: "#F0F1F5",
+      control: "#747C90",
     },
     interactive: {
-      primary: "#171A1D",
-      secondary: "#E2DDD3",
-      success: "#315F4E",
-      warning: "#7A5B3D",
-      error: "#8C2119",
-      info: "#1F4E79",
+      primary: "#1A47D1",
+      secondary: "#EEF0F4",
+      success: "#197A4B",
+      warning: "#8A5300",
+      error: "#B8361A",
+      info: "#1A47D1",
     },
     semantic: {
-      success: { bg: "#E6EEE8", text: "#315F4E" },
-      warning: { bg: "#F1E9DC", text: "#7A5B3D" },
-      error: { bg: "#FAE9E6", text: "#8C2119" },
-      info: { bg: "#E3ECF4", text: "#1F4E79" },
+      success: { bg: "#E7F5EE", text: "#197A4B" },
+      warning: { bg: "#FFF4E0", text: "#8A5300" },
+      error: { bg: "#FDECE7", text: "#B8361A" },
+      info: { bg: "#EAF0FD", text: "#1A47D1" },
     },
     shadow: {
-      sm: "0 2px 0 rgba(23, 26, 29, 0.03)",
-      md: "0 8px 30px rgba(32, 32, 26, 0.03)",
-      lg: "0 18px 60px rgba(32, 32, 26, 0.07)",
-      xl: "0 24px 72px rgba(32, 32, 26, 0.12)",
+      sm: "0 1px 2px rgba(20, 39, 94, 0.05)",
+      md: "0 4px 12px rgba(20, 39, 94, 0.08)",
+      lg: "0 12px 28px rgba(20, 39, 94, 0.10)",
+      xl: "0 20px 44px rgba(20, 39, 94, 0.14)",
     },
   },
-  radius: { sm: "2px", md: "2px", lg: "4px", xl: "8px", "2xl": "14px" },
+  radius: { sm: "4px", md: "8px", lg: "10px", xl: "14px", "2xl": "20px" },
   fontFamily: {
     base: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     mono: "ui-monospace, SFMono-Regular, Menlo, monospace",
   },
-  chartSingle: "#C2442D",
+  chartSingle: "#1A47D1",
   colorScheme: "light",
 };
 
@@ -652,7 +683,10 @@ export function themeToCss(theme: MaataaTheme, selector = ":root"): string {
     .map(([name, value]) => `${name}:${value};`)
     .join("");
   const scheme = theme.colorScheme ? `color-scheme:${theme.colorScheme};` : "";
-  return `${selector}{${body}${scheme}}`;
+  const typography = theme.fontFamily?.base ? `font-family:${theme.fontFamily.base};` : "";
+  const foreground = `color:${theme.colors.text.primary};`;
+  const surface = `background-color:${theme.colors.background.primary};`;
+  return `${selector}{${body}${scheme}${typography}${foreground}${surface}}`;
 }
 
 /** Options for {@link themesToCss}. */

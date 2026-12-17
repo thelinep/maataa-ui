@@ -1,5 +1,11 @@
 # @maataa/adapter-sdk
 
+## 0.4.2-alpha.8
+
+### Patch Changes
+
+- @maataa/contracts@0.4.2-alpha.8
+
 ## 0.4.2-alpha.7
 
 ### Patch Changes

@@ -30,24 +30,21 @@ const variantStyles: Record<ButtonVariant, React.CSSProperties> = {
     border: "none",
   },
   secondary: {
-    backgroundColor: colorTokens.interactive.secondary,
+    backgroundColor: colorTokens.background.primary,
     color: colorTokens.text.primary,
-    // A visible edge so the shape reads on tinted panels, where the fill alone
-    // can be close to the panel colour.
-    border: `1px solid ${colorTokens.border.control}`,
+    border: `1px solid ${colorTokens.border.primary}`,
   },
+  // Kept as source-compatible names; the Film OS kit renders only the shared
+  // primary and secondary visual treatments.
   tertiary: {
-    backgroundColor: "transparent",
-    // Brand-coloured outline; the label uses text.primary because
-    // interactive.primary text is under 4.5:1 on background.secondary.
+    backgroundColor: colorTokens.background.primary,
     color: colorTokens.text.primary,
-    border: `2px solid ${colorTokens.interactive.primary}`,
+    border: `1px solid ${colorTokens.border.primary}`,
   },
   danger: {
-    // Solid fill: semantic.error.text on semantic.error.bg is only 4.40:1.
-    backgroundColor: colorTokens.interactive.error,
-    color: colorTokens.text.inverse,
-    border: "none",
+    backgroundColor: colorTokens.background.primary,
+    color: colorTokens.text.primary,
+    border: `1px solid ${colorTokens.border.primary}`,
   },
 };
 

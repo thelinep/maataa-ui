@@ -1,6 +1,6 @@
 {
   "name": "@maataa/react",
-  "version": "0.4.2-alpha.7",
+  "version": "0.4.2-alpha.8",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,
@@ -17,12 +17,12 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@maataa/core": "0.4.2-alpha.7",
-    "@maataa/ai": "0.4.2-alpha.7",
-    "@maataa/governance": "0.4.2-alpha.7",
-    "@maataa/control": "0.4.2-alpha.7",
-    "@maataa/renderer": "0.4.2-alpha.7",
-    "@maataa/registry": "0.4.2-alpha.7"
+    "@maataa/core": "0.4.2-alpha.8",
+    "@maataa/ai": "0.4.2-alpha.8",
+    "@maataa/governance": "0.4.2-alpha.8",
+    "@maataa/control": "0.4.2-alpha.8",
+    "@maataa/renderer": "0.4.2-alpha.8",
+    "@maataa/registry": "0.4.2-alpha.8"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20"

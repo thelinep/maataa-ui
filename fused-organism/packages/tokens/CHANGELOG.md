@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.8
+
+### Patch Changes
+
+- Align the shared MAATAA component kit with the TLPS Film OS palette, type, spacing, controls, and status treatment.
+
 ## 0.4.2-alpha.7
 
 No changes in this release.

@@ -66,10 +66,10 @@ describe("ConfirmButton", () => {
     expect(screen.getByRole("button", { name: "Nevermind" })).toBeInTheDocument();
   });
 
-  it("defaults to the danger variant", () => {
+  it("uses the shared secondary style while keeping the confirmation guard", () => {
     render(<ConfirmButton onConfirm={() => {}}>Delete</ConfirmButton>);
     expect(screen.getByRole("button", { name: "Delete" })).toHaveStyle({
-      backgroundColor: colorTokens.interactive.error,
+      backgroundColor: colorTokens.background.primary,
     });
   });
 

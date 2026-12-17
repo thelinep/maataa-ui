@@ -15,7 +15,7 @@ import { ThemeStyle, tlpsV2Theme } from "@maataa/ui/theme-style";
 
 // Or as plain CSS
 import { themeToCss, tlpsV2Theme } from "@maataa/tokens";
-const css = themeToCss(tlpsV2Theme); // ":root{--maataa-color-text-primary:#171A1D;…}"
+const css = themeToCss(tlpsV2Theme); // Film OS tokens plus inherited font, text and page surface
 ```
 
 `themeToCss(theme, selector)` scopes a theme to part of a page. Code that needs a literal color (canvas drawing, contrast maths) should use the raw palettes (`paperColorPalette`, `darkColorTokens`, `tlpsV2Theme.colors`) or resolve the variable with `getComputedStyle`.

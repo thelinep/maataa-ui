@@ -3,7 +3,7 @@
  * Icon-only button for compact, high-frequency actions
  */
 
-import React from "react";
+import React, { useState } from "react";
 import { colorTokens, radiusTokens, transitionTokens } from "../tokens";
 import type { ButtonVariant } from "../primitives/Button";
 
@@ -35,39 +35,16 @@ export interface IconButtonProps extends Omit<
   size?: "sm" | "md" | "lg";
 
   /**
-   * Whether the button is fully circular rather than rounded-square
-   * @default true
+   * Whether the visual surface is fully circular rather than rounded-square
+   * @default false
    */
   rounded?: boolean;
 }
 
-const variantStyles: Record<ButtonVariant, React.CSSProperties> = {
-  primary: {
-    backgroundColor: colorTokens.interactive.primary,
-    color: colorTokens.text.inverse,
-    border: "none",
-  },
-  secondary: {
-    backgroundColor: colorTokens.interactive.secondary,
-    color: colorTokens.text.primary,
-    border: "none",
-  },
-  tertiary: {
-    backgroundColor: "transparent",
-    color: colorTokens.interactive.primary,
-    border: `2px solid ${colorTokens.interactive.primary}`,
-  },
-  danger: {
-    backgroundColor: colorTokens.semantic.error.bg,
-    color: colorTokens.semantic.error.text,
-    border: "none",
-  },
-};
-
 const sizeStyles = {
   sm: { width: "28px", height: "28px", fontSize: "14px" },
   md: { width: "36px", height: "36px", fontSize: "16px" },
-  lg: { width: "44px", height: "44px", fontSize: "20px" },
+  lg: { width: "36px", height: "36px", fontSize: "20px" },
 };
 
 /**
@@ -77,36 +54,91 @@ const sizeStyles = {
  *
  * @example
  * ```tsx
- * <IconButton icon="✕" aria-label="Close" variant="tertiary" />
+ * <IconButton icon="✕" aria-label="Close" variant="secondary" />
  * ```
  */
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
-    { icon, variant = "secondary", size = "md", rounded = true, disabled, style, ...props },
+    {
+      icon,
+      variant = "secondary",
+      size = "md",
+      rounded = false,
+      disabled,
+      style,
+      onFocus,
+      onBlur,
+      onMouseEnter,
+      onMouseLeave,
+      ...props
+    },
     ref
   ) => {
+    const [active, setActive] = useState(false);
+    const visualStyle =
+      variant === "primary"
+        ? { backgroundColor: colorTokens.interactive.primary, color: colorTokens.text.inverse }
+        : {
+            backgroundColor: active ? "#EAF0FD" : colorTokens.interactive.secondary,
+            color: colorTokens.text.primary,
+          };
     return (
       <button
         ref={ref}
         type="button"
         disabled={disabled}
         style={{
-          ...variantStyles[variant],
-          ...sizeStyles[size],
+          backgroundColor: "transparent",
+          color: colorTokens.text.primary,
+          border: 0,
+          width: "44px",
+          minWidth: "44px",
+          height: "44px",
+          minHeight: "44px",
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
           padding: 0,
-          borderRadius: rounded ? radiusTokens.full : radiusTokens.md,
+          borderRadius: radiusTokens.md,
           cursor: disabled ? "not-allowed" : "pointer",
           opacity: disabled ? 0.6 : 1,
-          transition: `all ${transitionTokens.base}`,
+          transition: `background-color ${transitionTokens.base}`,
           flexShrink: 0,
           ...style,
         }}
+        onFocus={(event) => {
+          setActive(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setActive(false);
+          onBlur?.(event);
+        }}
+        onMouseEnter={(event) => {
+          setActive(true);
+          onMouseEnter?.(event);
+        }}
+        onMouseLeave={(event) => {
+          setActive(false);
+          onMouseLeave?.(event);
+        }}
         {...props}
       >
-        {icon}
+        <span
+          aria-hidden="true"
+          style={{
+            ...sizeStyles[size],
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: rounded ? radiusTokens.full : radiusTokens.md,
+            transition: `background-color ${transitionTokens.base}`,
+            pointerEvents: "none",
+            ...visualStyle,
+          }}
+        >
+          {icon}
+        </span>
       </button>
     );
   }

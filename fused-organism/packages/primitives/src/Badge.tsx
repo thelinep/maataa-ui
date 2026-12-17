@@ -88,7 +88,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
           backgroundColor: styles.bg,
           color: styles.color,
           border: styles.border,
-          borderRadius: radiusTokens.lg,
+          borderRadius: "6px",
           fontWeight: "500",
           whiteSpace: "nowrap",
           ...sizeStyle,

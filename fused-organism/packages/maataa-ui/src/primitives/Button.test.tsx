@@ -28,6 +28,22 @@ describe("Button", () => {
     }
   );
 
+  it("keeps the Film OS button system to primary and secondary visual treatments", () => {
+    const { rerender } = render(<Button variant="secondary">Secondary</Button>);
+    const secondary = screen.getByRole("button", { name: "Secondary" });
+    expect(secondary).toHaveStyle({
+      backgroundColor: "var(--maataa-color-background-primary, #FFFAF0)",
+    });
+    const secondaryBackground = secondary.style.backgroundColor;
+    const secondaryBorder = secondary.style.border;
+    for (const variant of ["tertiary", "danger"] as const) {
+      rerender(<Button variant={variant}>{`Legacy ${variant}`}</Button>);
+      const legacyVariant = screen.getByRole("button", { name: `Legacy ${variant}` });
+      expect(legacyVariant.style.backgroundColor).toBe(secondaryBackground);
+      expect(legacyVariant.style.border).toBe(secondaryBorder);
+    }
+  });
+
   it.each(["sm", "md", "lg"] as const)("renders the %s size without throwing", (size) => {
     render(<Button size={size}>{size}</Button>);
     expect(screen.getByRole("button", { name: size })).toBeInTheDocument();
@@ -37,7 +53,7 @@ describe("Button", () => {
     render(
       <Button size="icon" aria-label="Open settings">
         <span aria-hidden="true">⚙</span>
-      </Button>,
+      </Button>
     );
     const button = screen.getByRole("button", { name: "Open settings" });
     expect(button).toHaveStyle({

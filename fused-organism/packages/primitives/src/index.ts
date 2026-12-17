@@ -33,7 +33,7 @@ export const primitiveComponents = [
     component: "Button",
     category: "Primitives",
     description: "A versatile button component with multiple variants and sizes",
-    variants: ["primary", "secondary", "tertiary", "danger"],
+    variants: ["primary", "secondary"],
     sizes: ["sm", "md", "lg"],
   },
   {

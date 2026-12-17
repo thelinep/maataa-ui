@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { IconButton } from "./IconButton";
@@ -29,14 +29,27 @@ describe("IconButton", () => {
     expect(screen.getByRole("button")).toBeDisabled();
   });
 
-  it("renders as fully circular by default", () => {
+  it("renders a 36px rounded-square visual inside a 44px target by default", () => {
     render(<IconButton icon="✕" aria-label="Close" />);
-    expect(screen.getByRole("button")).toHaveStyle({ borderRadius: radiusTokens.full });
+    const button = screen.getByRole("button", { name: "Close" });
+    expect(button).toHaveStyle({
+      width: "44px",
+      minWidth: "44px",
+      height: "44px",
+      minHeight: "44px",
+    });
+    expect(button.firstElementChild).toHaveStyle({
+      width: "36px",
+      height: "36px",
+      borderRadius: radiusTokens.md,
+    });
   });
 
   it("renders as rounded-square when rounded is false", () => {
     render(<IconButton icon="✕" aria-label="Close" rounded={false} />);
-    expect(screen.getByRole("button")).toHaveStyle({ borderRadius: radiusTokens.md });
+    expect(screen.getByRole("button").firstElementChild).toHaveStyle({
+      borderRadius: radiusTokens.md,
+    });
   });
 
   it("applies size dimensions", () => {
@@ -46,9 +59,16 @@ describe("IconButton", () => {
 
   it("defaults to the secondary variant", () => {
     render(<IconButton icon="✕" aria-label="Close" />);
-    expect(screen.getByRole("button")).toHaveStyle({
+    expect(screen.getByRole("button").firstElementChild).toHaveStyle({
       backgroundColor: colorTokens.interactive.secondary,
     });
+  });
+
+  it("shows the active tint when focused", () => {
+    render(<IconButton icon="✕" aria-label="Close" />);
+    const button = screen.getByRole("button", { name: "Close" });
+    fireEvent.focus(button);
+    expect(button.firstElementChild).toHaveStyle({ backgroundColor: "#EAF0FD" });
   });
 
   it("has type=button so it never submits a form by default", () => {

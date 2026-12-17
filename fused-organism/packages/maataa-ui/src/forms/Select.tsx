@@ -564,9 +564,9 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
           width: "100%",
           boxSizing: "border-box",
           ...sizeStyle,
-          border: `2px solid ${borderColor}`,
-          outline: focused ? `2px solid ${colorTokens.interactive.primary}` : "none",
-          outlineOffset: focused ? "2px" : undefined,
+          border: `1px solid ${borderColor}`,
+          outline: "none",
+          boxShadow: focused || isOpen ? "0 0 0 3px rgba(26, 71, 209, 0.16)" : "none",
           borderRadius: radiusTokens.md,
           backgroundColor: disabled
             ? colorTokens.background.tertiary

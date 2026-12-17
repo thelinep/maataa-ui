@@ -62,7 +62,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             minHeight: "88px",
             fontSize: "14px",
             fontFamily: "inherit",
-            border: `2px solid ${
+            border: `1px solid ${
               error
                 ? colorTokens.interactive.error
                 : focused
@@ -71,6 +71,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             }`,
             borderRadius: radiusTokens.md,
             outline: "none",
+            boxShadow: focused && !error ? "0 0 0 3px rgba(26, 71, 209, 0.16)" : "none",
             transition: "all 0.2s ease",
             backgroundColor: colorTokens.background.primary,
             color: colorTokens.text.primary,

@@ -3,12 +3,15 @@ import { ThemeStyle } from "./ThemeStyle";
 import {
   colorTokens,
   darkTheme,
+  filmOsSpacingTokens,
+  filmOsTypographyTokens,
   paperColorPalette,
   paperTheme,
   radiusTokens,
   themeToCss,
   themeToCssVariables,
   tlpsV2Theme,
+  tlpsV2BrandTokens,
   typographyTokens,
 } from "../tokens";
 import { declaredStyle } from "../test-utils/declaredStyle";
@@ -27,11 +30,13 @@ describe("themeable tokens", () => {
 
   it("maps every color token of a theme to a variable", () => {
     const vars = themeToCssVariables(tlpsV2Theme);
-    expect(vars["--maataa-color-text-primary"]).toBe("#171A1D");
-    expect(vars["--maataa-color-semantic-error-text"]).toBe("#8C2119");
-    expect(vars["--maataa-radius-md"]).toBe("2px");
+    expect(vars["--maataa-color-text-primary"]).toBe("#0E1630");
+    expect(vars["--maataa-color-interactive-primary"]).toBe("#1A47D1");
+    expect(vars["--maataa-color-semantic-error-text"]).toBe("#B8361A");
+    expect(vars["--maataa-radius-md"]).toBe("8px");
+    expect(vars["--maataa-radius-lg"]).toBe("10px");
     expect(vars["--maataa-font-base"]).toMatch(/^Inter/);
-    expect(vars["--maataa-chart-single"]).toBe("#C2442D");
+    expect(vars["--maataa-chart-single"]).toBe("#1A47D1");
     // Same set of color variables as the defaults, so nothing is left unthemed
     const names = (t: typeof paperTheme) =>
       Object.keys(themeToCssVariables(t)).filter((n) => n.startsWith("--maataa-color-"));
@@ -39,11 +44,35 @@ describe("themeable tokens", () => {
     expect(names(darkTheme).sort()).toEqual(names(paperTheme).sort());
   });
 
+  it("exposes the Film OS palette, spacing, and type scale", () => {
+    expect(tlpsV2BrandTokens).toMatchObject({
+      action: "#1A47D1",
+      brand: "#14275E",
+      active: "#EAF0FD",
+      hero: "#EEF2FB",
+      page: "#FBFAF7",
+      surface: "#FFFFFF",
+      ink: "#0E1630",
+      muted: "#4A5168",
+      line: "#DCDFE6",
+      chip: "#EEF0F4",
+    });
+    expect(Object.values(filmOsSpacingTokens)).toEqual(["8px", "12px", "16px", "20px", "28px"]);
+    expect(filmOsTypographyTokens.pageTitle).toEqual({
+      fontSize: "24px",
+      fontWeight: 700,
+      lineHeight: 1.25,
+    });
+  });
+
   it("builds a CSS rule for a selector", () => {
     const css = themeToCss(tlpsV2Theme, ".tlps");
     expect(css.startsWith(".tlps{")).toBe(true);
-    expect(css).toContain("--maataa-color-background-primary:#FFFEFA;");
+    expect(css).toContain("--maataa-color-background-primary:#FBFAF7;");
     expect(css).toContain("color-scheme:light;");
+    expect(css).toContain("font-family:Inter,");
+    expect(css).toContain("color:#0E1630;");
+    expect(css).toContain("background-color:#FBFAF7;");
   });
 });
 

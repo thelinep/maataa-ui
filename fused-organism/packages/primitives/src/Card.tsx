@@ -55,8 +55,8 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         aria-labelledby={labelledBy}
         style={{
           backgroundColor: colorTokens.background.primary,
-          border: `1px solid ${colorTokens.interactive.secondary}`,
-          borderRadius: radiusTokens.md,
+          border: `1px solid ${colorTokens.border.primary}`,
+          borderRadius: radiusTokens.lg,
           overflow: "hidden",
           transition: "all 0.3s ease",
           boxShadow: elevated || isHovering ? colorTokens.shadow.lg : colorTokens.shadow.sm,

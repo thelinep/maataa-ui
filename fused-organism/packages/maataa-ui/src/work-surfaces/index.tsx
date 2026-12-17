@@ -35,6 +35,18 @@ const panelStyle: React.CSSProperties = {
   background: colorTokens.background.primary,
 };
 
+const visuallyHiddenStyle: React.CSSProperties = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  padding: 0,
+  margin: "-1px",
+  overflow: "hidden",
+  clip: "rect(0, 0, 0, 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+};
+
 export interface ListInspectorTemplateProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "title"
@@ -70,6 +82,7 @@ export function ListInspectorTemplate({
 }: ListInspectorTemplateProps) {
   const narrow = useNarrowViewport();
   const inspectorHeadingId = `${useId()}-inspector-title`;
+  const inspectorLabelId = `${useId()}-inspector-label`;
   const [localOpen, setLocalOpen] = useState(false);
   const detailOpen = mobileDetailOpen ?? localOpen;
   const setDetailOpen = (open: boolean) => {
@@ -100,12 +113,18 @@ export function ListInspectorTemplate({
         </section>
       )}
       {(!narrow || detailOpen) && (
-        <section aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
+        <section
+          aria-labelledby={`${inspectorLabelId} ${inspectorHeadingId}`}
+          style={{ ...panelStyle, width: "100%" }}
+        >
           {narrow && (
             <Button variant="secondary" type="button" onClick={() => setDetailOpen(false)}>
               {backLabel}
             </Button>
           )}
+          <span id={inspectorLabelId} style={visuallyHiddenStyle}>
+            {inspectorLabel}
+          </span>
           <h2 id={inspectorHeadingId}>{inspectorTitle}</h2>
           {inspector}
         </section>
@@ -148,6 +167,7 @@ export function DocumentTemplate({
 }: DocumentTemplateProps) {
   const narrow = useNarrowViewport();
   const inspectorHeadingId = `${useId()}-inspector-title`;
+  const inspectorLabelId = `${useId()}-inspector-label`;
   const [localInspectorOpen, setLocalInspectorOpen] = useState(false);
   const inspectorOpen = mobileInspectorOpen ?? localInspectorOpen;
   const setInspectorOpen = (open: boolean) => {
@@ -194,7 +214,13 @@ export function DocumentTemplate({
         {document}
       </section>
       {inspector && (!narrow || inspectorOpen) && (
-        <aside aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
+        <aside
+          aria-labelledby={`${inspectorLabelId} ${inspectorHeadingId}`}
+          style={{ ...panelStyle, width: "100%" }}
+        >
+          <span id={inspectorLabelId} style={visuallyHiddenStyle}>
+            {inspectorLabel}
+          </span>
           <h2 id={inspectorHeadingId}>{inspectorTitle ?? inspectorLabel}</h2>
           {inspector}
         </aside>
@@ -235,6 +261,7 @@ export function BoardTimelineTemplate({
 }: BoardTimelineTemplateProps) {
   const narrow = useNarrowViewport();
   const inspectorHeadingId = `${useId()}-inspector-title`;
+  const inspectorLabelId = `${useId()}-inspector-label`;
   const [inspectorOpen, setInspectorOpen] = useState(false);
 
   return (
@@ -275,7 +302,17 @@ export function BoardTimelineTemplate({
         {board}
       </section>
       {(!narrow || inspectorOpen) && (
-        <aside aria-labelledby={inspectorHeadingId} style={{ ...panelStyle, width: "100%" }}>
+        <aside
+          aria-labelledby={
+            inspectorTitle ? `${inspectorLabelId} ${inspectorHeadingId}` : inspectorHeadingId
+          }
+          style={{ ...panelStyle, width: "100%" }}
+        >
+          {inspectorTitle && (
+            <span id={inspectorLabelId} style={visuallyHiddenStyle}>
+              {inspectorLabel}
+            </span>
+          )}
           <h2 id={inspectorHeadingId}>{inspectorTitle}</h2>
           {inspector}
         </aside>

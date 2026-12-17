@@ -33,9 +33,11 @@ describe("MAATAA work-surface templates", () => {
     );
 
     expect(screen.getByRole("region", { name: "Scene list" })).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Scene 12" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Selected scene Scene 12" })
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open selected scene" }));
-    expect(screen.getByRole("region", { name: "Scene 12" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Selected scene Scene 12" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Scene 12", level: 2 })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Back to scenes" }));
     expect(screen.getByRole("region", { name: "Scene list" })).toBeInTheDocument();
@@ -69,9 +71,13 @@ describe("MAATAA work-surface templates", () => {
     expect(screen.getByRole("region", { name: "Screenplay document" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "Screenplay", level: 2 })).toBeInTheDocument();
-    expect(screen.queryByRole("complementary", { name: "Scene notes" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("complementary", { name: "Screenplay context Scene notes" })
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show scene notes" }));
-    expect(screen.getByRole("complementary", { name: "Scene notes" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("complementary", { name: "Screenplay context Scene notes" })
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "Scene notes", level: 2 })).toBeInTheDocument();
   });
@@ -96,9 +102,13 @@ describe("MAATAA work-surface templates", () => {
     expect(screen.getByRole("region", { name: "Storyboard board" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "Boards", level: 2 })).toBeInTheDocument();
-    expect(screen.queryByRole("complementary", { name: "Shot 4" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("complementary", { name: "Shot inspector Shot 4" })
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show shot details" }));
-    expect(screen.getByRole("complementary", { name: "Shot 4" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("complementary", { name: "Shot inspector Shot 4" })
+    ).toBeInTheDocument();
   });
 
   it("keeps both list and context visible at the desktop breakpoint", () => {
@@ -116,7 +126,7 @@ describe("MAATAA work-surface templates", () => {
       />
     );
     expect(screen.getByRole("region", { name: "People list" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Crew member" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Member context Crew member" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Crew member", level: 2 })).toBeInTheDocument();
   });
 });

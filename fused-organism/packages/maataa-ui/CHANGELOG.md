@@ -1,5 +1,16 @@
 # @maataa/ui
 
+## 1.0.0-alpha.16
+
+### Patch Changes
+
+- Align the shared MAATAA component kit with the TLPS Film OS palette, type, spacing, controls, and status treatment.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.8
+  - @maataa/primitives@0.4.2-alpha.8
+  - @maataa/governance@0.4.2-alpha.8
+  - @maataa/react@0.4.2-alpha.8
+
 ## 1.0.0-alpha.15
 
 ### Patch Changes
