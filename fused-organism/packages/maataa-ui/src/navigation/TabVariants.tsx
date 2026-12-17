@@ -6,6 +6,7 @@
 
 import React, { useId, useRef } from "react";
 import { colorTokens, spacingTokens } from "../tokens";
+import { CONTROL_ATTRIBUTE, controlCss } from "@maataa/primitives/style-engine";
 
 export interface TabItem {
   id: string;
@@ -51,6 +52,7 @@ function useTabs({ tabs, value, onChange }: BaseTabsProps, orientation: "horizon
     type: "button" as const,
     "aria-selected": t.id === value,
     "aria-controls": `${base}-panel-${t.id}`,
+    [CONTROL_ATTRIBUTE]: "",
     tabIndex: t.id === value ? 0 : -1,
     disabled: t.disabled,
     onClick: () => onChange(t.id),
@@ -106,6 +108,7 @@ export function VerticalTabs(props: VerticalTabsProps) {
     <div
       style={{ display: "flex", flexWrap: "wrap", gap: spacingTokens.md, alignItems: "flex-start" }}
     >
+      <style>{controlCss(colorTokens.interactive.primary)}</style>
       <div
         role="tablist"
         aria-label={props.label}
@@ -163,6 +166,7 @@ export function SegmentedTabs(props: SegmentedTabsProps) {
   const { tabProps, panelEl } = useTabs(props, "horizontal");
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.sm }}>
+      <style>{controlCss(colorTokens.interactive.primary)}</style>
       <div
         role="tablist"
         aria-label={props.label}

@@ -446,13 +446,13 @@ export const tlpsV2Theme: MaataaTheme = {
     interactive: {
       primary: "#1A47D1",
       secondary: "#EEF0F4",
-      success: "#197A4B",
+      success: "#1A7F4E",
       warning: "#8A5300",
       error: "#B8361A",
       info: "#1A47D1",
     },
     semantic: {
-      success: { bg: "#E7F5EE", text: "#197A4B" },
+      success: { bg: "#E7F5EE", text: "#1A7F4E" },
       warning: { bg: "#FFF4E0", text: "#8A5300" },
       error: { bg: "#FDECE7", text: "#B8361A" },
       info: { bg: "#EAF0FD", text: "#1A47D1" },

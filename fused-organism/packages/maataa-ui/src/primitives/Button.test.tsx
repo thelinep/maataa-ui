@@ -33,10 +33,11 @@ describe("Button", () => {
     const secondary = screen.getByRole("button", { name: "Secondary" });
     const secondaryStyle = declaredStyle(secondary);
     expect(secondaryStyle.backgroundColor).toBe(colorTokens.background.secondary);
+    expect(secondaryStyle.border).toMatch(/^1px solid var\(--maataa-color-border-primary/);
     rerender(<Button variant="ghost">Ghost</Button>);
     const ghost = declaredStyle(screen.getByRole("button", { name: "Ghost" }));
     expect(ghost.backgroundColor).toBe("transparent");
-    expect(ghost.color).toBe(colorTokens.interactive.primary);
+    expect(ghost.color).toBe(colorTokens.text.secondary);
     for (const variant of ["tertiary", "danger"] as const) {
       rerender(<Button variant={variant}>{`Legacy ${variant}`}</Button>);
       const legacyVariant = screen.getByRole("button", { name: `Legacy ${variant}` });

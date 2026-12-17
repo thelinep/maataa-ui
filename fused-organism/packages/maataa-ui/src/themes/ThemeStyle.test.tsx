@@ -15,6 +15,10 @@ import {
   typographyTokens,
 } from "../tokens";
 import { declaredStyle } from "../test-utils/declaredStyle";
+import { Button, Card, Input } from "../primitives";
+import { SegmentedTabs } from "../navigation/TabVariants";
+import { Checkbox } from "../forms/Checkbox";
+import { controlCss } from "@maataa/primitives/style-engine";
 
 describe("themeable tokens", () => {
   it("are CSS variables that fall back to the default palette", () => {
@@ -82,23 +86,77 @@ describe("ThemeStyle", () => {
     const { container } = render(
       <>
         <ThemeStyle theme={tlpsV2Theme} />
-        <button>Action</button>
-        <input aria-label="Name" />
+        <Button>Action</Button>
+        <Input label="Name" />
         <h1>Page</h1>
         <h2>Section</h2>
-        <h3>Panel</h3>
+        <Card title="Panel">
+          <p>Card content</p>
+        </Card>
+        <SegmentedTabs
+          label="Project sections"
+          value="crew"
+          onChange={() => undefined}
+          tabs={[{ id: "crew", label: "Crew", content: null }]}
+        />
       </>
     );
     const elements = [
       document.body,
       container.querySelector("button"),
       container.querySelector("input"),
-      ...container.querySelectorAll("h1,h2,h3"),
+      ...container.querySelectorAll("h1,h2,h3,label,[role=tab]"),
     ];
     for (const element of elements) {
       expect(getComputedStyle(element as Element).fontFamily).toMatch(/^['\"]?Inter/);
     }
     expect(getComputedStyle(document.body).backgroundColor).toBe("rgb(251, 250, 247)");
+  });
+
+  it("keeps Kit borders neutral and tabs on the shared focus ring", () => {
+    const { container } = render(
+      <>
+        <ThemeStyle theme={tlpsV2Theme} />
+        <Input label="Title" />
+        <Card title="Details" labelledBy="details-title">
+          <p>Content</p>
+        </Card>
+        <SegmentedTabs
+          label="Views"
+          value="list"
+          onChange={() => undefined}
+          tabs={[{ id: "list", label: "List", content: null }]}
+        />
+      </>
+    );
+    const tab = container.querySelector('[role="tab"]');
+    const card = container.querySelector('[aria-labelledby="details-title"]');
+    expect(declaredStyle(container.querySelector("input")).border).toMatch(
+      /^1px solid var\(--maataa-color-border-control/
+    );
+    expect(declaredStyle(container.querySelector("[role=tablist]")).border).toMatch(
+      /^1px solid var\(--maataa-color-border-control/
+    );
+    expect(declaredStyle(card).border).toMatch(/^1px solid var\(--maataa-color-border-primary/);
+    expect(themeToCssVariables(tlpsV2Theme)["--maataa-color-border-primary"]).toBe("#DCDFE6");
+    expect(tab).toHaveAttribute("data-maataa-control", "");
+    expect(controlCss(colorTokens.interactive.primary)).toContain(
+      ":focus-visible{outline:2px solid var(--maataa-color-interactive-primary"
+    );
+  });
+
+  it("uses Film OS action blue for a checked checkbox", () => {
+    const { container } = render(
+      <>
+        <ThemeStyle theme={tlpsV2Theme} />
+        <Checkbox checked label="Send call sheet" />
+      </>
+    );
+    const checkbox = container.querySelector('input[type="checkbox"]');
+    expect(declaredStyle(checkbox?.nextElementSibling).backgroundColor).toBe(
+      colorTokens.interactive.primary
+    );
+    expect(themeToCssVariables(tlpsV2Theme)["--maataa-color-interactive-primary"]).toBe("#1A47D1");
   });
 
   it("writes the theme into a style element", () => {

@@ -148,26 +148,30 @@ export const FilmOsKit: Story = {
         className="film-os-kit"
         style={{
           width: 900,
-          minHeight: 844,
+          height: 844,
           boxSizing: "border-box",
-          padding: 28,
+          padding: 40,
           display: "flex",
           flexDirection: "column",
-          gap: 20,
+          gap: 28,
+          background: tlpsV2BrandTokens.page,
           color: tlpsV2BrandTokens.ink,
           fontFamily: "var(--maataa-font-base)",
         }}
       >
-        <header>
-          <h1 style={{ ...filmOsTypographyTokens.emptyTitle, margin: 0 }}>Shell kit</h1>
+        <header style={{ display: "grid", gap: 8 }}>
+          <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em" }}>
+            Shell kit
+          </h1>
           <p
             style={{
-              ...filmOsTypographyTokens.body,
+              margin: 0,
+              fontSize: 14,
               color: tlpsV2BrandTokens.muted,
-              margin: "8px 0 0",
             }}
           >
-            One palette, three button styles, one radius scale. Everything in the shell uses only these.
+            One palette, three button styles, one radius scale. Everything in the shell uses only
+            these.
           </p>
         </header>
         <section aria-label="Film OS colors and status">
@@ -183,10 +187,13 @@ export const FilmOsKit: Story = {
               ["Muted", tlpsV2BrandTokens.muted],
               ["Line", tlpsV2BrandTokens.line],
             ].map(([label, color]) => (
-              <div key={label} style={{ display: "grid", gap: 8, ...filmOsTypographyTokens.label }}>
+              <div
+                key={label}
+                style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 12 }}
+              >
                 <span
                   style={{
-                    height: 44,
+                    height: 48,
                     border: `1px solid ${tlpsV2BrandTokens.line}`,
                     borderRadius: 8,
                     background: color,
@@ -218,24 +225,36 @@ export const FilmOsKit: Story = {
         <section>
           <h2 style={kitSectionTitle}>BUTTONS — ONLY THREE</h2>
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-            <Button>Primary · one per page</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="ghost">Ghost</Button>
+            <Button size="sm">Primary · one per page</Button>
+            <Button size="sm" variant="secondary">
+              Secondary
+            </Button>
+            <Button size="sm" variant="ghost">
+              Ghost
+            </Button>
             <IconButton icon="⋯" aria-label="More actions, 36px visual in a 44px target" />
             <span style={{ ...filmOsTypographyTokens.body, color: tlpsV2BrandTokens.muted }}>
               Icon buttons: 36 px visual, 44 px touch area
             </span>
           </div>
         </section>
-        <section style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+        <section
+          style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 20 }}
+        >
           <div>
             <h2 style={kitSectionTitle}>TYPE · INTER</h2>
-            <div style={{ display: "grid", gap: 8 }}>
-              <span style={filmOsTypographyTokens.emptyTitle}>Empty-state title 28/800</span>
-              <span style={filmOsTypographyTokens.pageTitle}>Page title 24/700</span>
-              <span style={filmOsTypographyTokens.panelTitle}>Panel title 17/700</span>
-              <span style={filmOsTypographyTokens.body}>Body and table 14/400</span>
-              <span style={filmOsTypographyTokens.label}>LABEL 12/600</span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <span style={{ fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em" }}>
+                Empty-state title 28/800
+              </span>
+              <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.02em" }}>
+                Page title 24/700
+              </span>
+              <span style={{ fontSize: 17, fontWeight: 700 }}>Panel title 17/700</span>
+              <span style={{ fontSize: 14 }}>Body and table 14/400</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: tlpsV2BrandTokens.muted }}>
+                LABEL 12/600
+              </span>
             </div>
           </div>
           <div>
@@ -244,12 +263,18 @@ export const FilmOsKit: Story = {
               style={{
                 margin: 0,
                 paddingLeft: 16,
-                lineHeight: 1.7,
+                fontSize: 14,
+                lineHeight: "24px",
                 color: tlpsV2Theme.colors.text.secondary,
               }}
             >
               <li>Radius 8 controls · 10 cards · 50% avatars</li>
-              <li>Spacing on a 4px grid: {Object.values(filmOsSpacingTokens).map((value) => value.replace("px", "")).join(" · ")}</li>
+              <li>
+                Spacing on a 4px grid:{" "}
+                {Object.values(filmOsSpacingTokens)
+                  .map((value) => value.replace("px", ""))
+                  .join(" · ")}
+              </li>
               <li>Hairline borders, no heavy black outlines</li>
               <li>Top bar 56px · rail 240px or 64px · bottom bar 76px</li>
               <li>Helper panel 340px; desktop content shifts to make room</li>
@@ -258,9 +283,19 @@ export const FilmOsKit: Story = {
         </section>
         <section>
           <h2 style={kitSectionTitle}>SHELL RULES</h2>
-          <ul style={{ margin: 0, paddingLeft: 16, lineHeight: 1.7, color: "#2B3350" }}>
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: 16,
+              fontSize: 14,
+              lineHeight: "24px",
+              color: "#2B3350",
+            }}
+          >
             <li>Top bar right side holds exactly three things: notifications, helper, account.</li>
-            <li>Mobile top bar: menu, production, search, account. Alerts live in the bottom bar.</li>
+            <li>
+              Mobile top bar: menu, production, search, account. Alerts live in the bottom bar.
+            </li>
             <li>Every page has breadcrumb, title, one status chip, context and actions.</li>
             <li>Empty pages explain the next step and offer one primary action.</li>
           </ul>
@@ -271,10 +306,11 @@ export const FilmOsKit: Story = {
 };
 
 const kitSectionTitle: CSSProperties = {
-  ...filmOsTypographyTokens.label,
+  margin: "0 0 12px",
+  fontSize: 12,
+  fontWeight: 700,
   color: "#4A5168",
   letterSpacing: ".04em",
-  margin: "0 0 8px",
 };
 
 export const SideBySide: Story = {

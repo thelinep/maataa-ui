@@ -42,7 +42,7 @@ const variantStyles: Record<ButtonVariant, React.CSSProperties> = {
   },
   ghost: {
     backgroundColor: "transparent",
-    color: colorTokens.interactive.primary,
+    color: colorTokens.text.secondary,
     border: "1px solid transparent",
   },
   danger: {
