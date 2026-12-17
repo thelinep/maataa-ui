@@ -1,5 +1,11 @@
 # @maataa/shell
 
+## 0.1.0-alpha.20
+
+### Patch Changes
+
+- Update the shell peer range for the current MAATAA UI package release.
+
 ## 0.1.0-alpha.19
 
 ### Patch Changes
