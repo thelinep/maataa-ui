@@ -16,6 +16,14 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.9
+
+### Patch Changes
+
+- Use the white surface token for Film OS secondary actions to maintain the shared button contrast contract.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.9
+
 ## 0.4.2-alpha.8
 
 ### Patch Changes

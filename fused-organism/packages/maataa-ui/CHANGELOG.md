@@ -1,5 +1,16 @@
 # @maataa/ui
 
+## 1.0.0-alpha.17
+
+### Patch Changes
+
+- Use the white surface token for Film OS secondary actions to maintain the shared button contrast contract.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.9
+  - @maataa/primitives@0.4.2-alpha.9
+  - @maataa/governance@0.4.2-alpha.9
+  - @maataa/react@0.4.2-alpha.9
+
 ## 1.0.0-alpha.16
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @maataa/ai
 
+## 0.4.2-alpha.9
+
+### Patch Changes
+
+- @maataa/contracts@0.4.2-alpha.9
+  - @maataa/core@0.4.2-alpha.9
+
 ## 0.4.2-alpha.8
 
 ### Patch Changes

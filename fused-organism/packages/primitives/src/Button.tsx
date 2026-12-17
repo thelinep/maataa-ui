@@ -30,19 +30,19 @@ const variantStyles: Record<ButtonVariant, React.CSSProperties> = {
     border: "none",
   },
   secondary: {
-    backgroundColor: colorTokens.background.primary,
+    backgroundColor: colorTokens.background.secondary,
     color: colorTokens.text.primary,
     border: `1px solid ${colorTokens.border.primary}`,
   },
   // Kept as source-compatible names; the Film OS kit renders only the shared
   // primary and secondary visual treatments.
   tertiary: {
-    backgroundColor: colorTokens.background.primary,
+    backgroundColor: colorTokens.background.secondary,
     color: colorTokens.text.primary,
     border: `1px solid ${colorTokens.border.primary}`,
   },
   danger: {
-    backgroundColor: colorTokens.background.primary,
+    backgroundColor: colorTokens.background.secondary,
     color: colorTokens.text.primary,
     border: `1px solid ${colorTokens.border.primary}`,
   },

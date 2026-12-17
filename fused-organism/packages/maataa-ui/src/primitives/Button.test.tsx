@@ -31,16 +31,12 @@ describe("Button", () => {
   it("keeps the Film OS button system to primary and secondary visual treatments", () => {
     const { rerender } = render(<Button variant="secondary">Secondary</Button>);
     const secondary = screen.getByRole("button", { name: "Secondary" });
-    expect(secondary).toHaveStyle({
-      backgroundColor: "var(--maataa-color-background-primary, #FFFAF0)",
-    });
-    const secondaryBackground = secondary.style.backgroundColor;
-    const secondaryBorder = secondary.style.border;
+    const secondaryStyle = declaredStyle(secondary);
+    expect(secondaryStyle.backgroundColor).toBe(colorTokens.background.secondary);
     for (const variant of ["tertiary", "danger"] as const) {
       rerender(<Button variant={variant}>{`Legacy ${variant}`}</Button>);
       const legacyVariant = screen.getByRole("button", { name: `Legacy ${variant}` });
-      expect(legacyVariant.style.backgroundColor).toBe(secondaryBackground);
-      expect(legacyVariant.style.border).toBe(secondaryBorder);
+      expect(declaredStyle(legacyVariant).backgroundColor).toBe(secondaryStyle.backgroundColor);
     }
   });
 

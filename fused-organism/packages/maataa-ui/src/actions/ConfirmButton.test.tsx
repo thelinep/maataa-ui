@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { ConfirmButton } from "./ConfirmButton";
 import { colorTokens } from "../tokens";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("ConfirmButton", () => {
   it("renders its label initially", () => {
@@ -68,9 +69,9 @@ describe("ConfirmButton", () => {
 
   it("uses the shared secondary style while keeping the confirmation guard", () => {
     render(<ConfirmButton onConfirm={() => {}}>Delete</ConfirmButton>);
-    expect(screen.getByRole("button", { name: "Delete" })).toHaveStyle({
-      backgroundColor: colorTokens.background.primary,
-    });
+    expect(declaredStyle(screen.getByRole("button", { name: "Delete" })).backgroundColor).toBe(
+      colorTokens.background.secondary
+    );
   });
 
   it("forwards ref to the underlying button in the initial state", () => {
