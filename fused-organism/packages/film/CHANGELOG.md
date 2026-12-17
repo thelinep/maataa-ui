@@ -1,5 +1,13 @@
 # @maataa/film
 
+## 0.1.0-alpha.9
+
+### Patch Changes
+
+- Align the shared Film OS theme, controls, typography, charts, and finance displays with the approved kit.
+- Updated dependencies
+  - @maataa/ui@1.0.0-alpha.19
+
 ## 0.1.0-alpha.8
 
 ### Patch Changes

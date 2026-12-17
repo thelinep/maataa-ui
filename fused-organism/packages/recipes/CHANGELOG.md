@@ -1,5 +1,16 @@
 # @maataa/recipes
 
+## 0.4.2-alpha.10
+
+### Patch Changes
+
+- @maataa/ai@0.4.2-alpha.10
+  - @maataa/contracts@0.4.2-alpha.10
+  - @maataa/control@0.4.2-alpha.10
+  - @maataa/core@0.4.2-alpha.10
+  - @maataa/governance@0.4.2-alpha.10
+  - @maataa/renderer@0.4.2-alpha.10
+
 ## 0.4.2-alpha.9
 
 ### Patch Changes

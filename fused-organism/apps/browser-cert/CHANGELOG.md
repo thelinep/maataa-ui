@@ -1,5 +1,9 @@
 # @maataa-app/browser-cert
 
+## 0.4.2-alpha.10
+
+No changes in this release.
+
 ## 0.4.2-alpha.9
 
 No changes in this release.
