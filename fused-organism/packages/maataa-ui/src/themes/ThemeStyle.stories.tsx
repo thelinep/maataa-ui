@@ -178,7 +178,7 @@ export const FilmOsKit: Story = {
               ["Blue", tlpsV2BrandTokens.action, "action"],
               ["Navy", tlpsV2BrandTokens.brand, "brand"],
               ["Blue tint", tlpsV2BrandTokens.active, "active"],
-              ["Hero", tlpsV2BrandTokens.hero, "surface"],
+              ["Muted", tlpsV2BrandTokens.muted, "labels"],
               ["Ink", tlpsV2BrandTokens.ink, "text"],
               ["Line", tlpsV2BrandTokens.line, "hairline"],
             ].map(([label, color, role]) => (

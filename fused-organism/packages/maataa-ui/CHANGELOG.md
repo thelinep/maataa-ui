@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.18
+
+### Patch Changes
+
+- Show the muted text token in the Film OS kit palette preview.
+
 ## 1.0.0-alpha.17
 
 ### Patch Changes
