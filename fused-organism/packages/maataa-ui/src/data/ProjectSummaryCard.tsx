@@ -35,6 +35,19 @@ export function ProjectSummaryCard({ project: p, onOpen }: ProjectSummaryCardPro
   const t = useT();
   const pct = p.budgetUsed !== undefined ? Math.round(p.budgetUsed * 100) : undefined;
   const over = pct !== undefined && pct > 100;
+  const variance =
+    pct === undefined
+      ? ""
+      : over
+        ? `↑ ${pct}% · over plan`
+        : pct < 100
+          ? `↓ ${pct}% · under plan`
+          : `= ${pct}% · on plan`;
+  const varianceColor = over
+    ? colorTokens.interactive.error
+    : pct === 100
+      ? colorTokens.text.secondary
+      : colorTokens.interactive.success;
   return (
     <article
       style={{
@@ -86,10 +99,10 @@ export function ProjectSummaryCard({ project: p, onOpen }: ProjectSummaryCardPro
             <span
               style={{
                 fontWeight: 600,
-                color: over ? colorTokens.interactive.error : colorTokens.text.primary,
+                color: varianceColor,
               }}
             >
-              {pct}%{over ? " · over budget" : ""}
+              {variance}
               {p.budgetLabel ? ` of ${p.budgetLabel}` : ""}
             </span>
           </div>
@@ -99,7 +112,7 @@ export function ProjectSummaryCard({ project: p, onOpen }: ProjectSummaryCardPro
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.min(pct, 100)}
-            aria-valuetext={`${pct}%${over ? ", over budget" : ""}`}
+            aria-valuetext={variance.replace(" · ", " ")}
             style={{
               height: 8,
               borderRadius: 99,

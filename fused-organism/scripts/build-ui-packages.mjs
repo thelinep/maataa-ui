@@ -146,6 +146,10 @@ for (const packageDirectory of packages) {
   makeRelativeImportsNodeCompatible(path.join(packageRoot, "dist"));
   if (manifest.name === "@maataa/ui") {
     const dist = path.join(packageRoot, "dist");
+    const themeSource = path.join(packageRoot, "src", "themes");
+    const themeDist = path.join(dist, "themes");
+    fs.copyFileSync(path.join(themeSource, "inter.css"), path.join(themeDist, "inter.css"));
+    fs.cpSync(path.join(themeSource, "files"), path.join(themeDist, "files"), { recursive: true });
     // These categories contain hooks, browser APIs, or event-driven controls.
     // Keep static categories, registry data, tokens, and ThemeStyle server-safe.
     const clientCategories = new Set([

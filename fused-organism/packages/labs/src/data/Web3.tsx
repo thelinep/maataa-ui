@@ -10,6 +10,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "@maataa/ui/tokens";
 import { VisuallyHidden } from "@maataa/ui/primitives";
 import { inrShort } from "./FinanceComposites";
+import { formatINR } from "@maataa/ui/data";
 
 const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const btn = (primary?: boolean): React.CSSProperties => ({
@@ -386,7 +387,6 @@ export interface GasEstimateProps {
 /** Network fee in token and ₹, with a word for how busy the network is. */
 export function GasEstimate({ fee, symbol, feeInr, speed, level = "normal" }: GasEstimateProps) {
   const t = useT();
-  const locale = useLocale();
   const word = {
     low: msg("Network quiet — fee is low"),
     normal: msg("Normal fee"),
@@ -414,7 +414,7 @@ export function GasEstimate({ fee, symbol, feeInr, speed, level = "normal" }: Ga
         {feeInr != null && (
           <span style={{ fontFamily: "inherit", color: colorTokens.text.secondary }}>
             {" "}
-            ≈ ₹{feeInr.toLocaleString(locale)}
+            ≈ {formatINR(feeInr)}
           </span>
         )}
       </dd>

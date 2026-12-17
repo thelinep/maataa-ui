@@ -96,7 +96,7 @@ export function OtpInput({
               letterSpacing: "0.5em",
               padding: "8px 0.5em",
               minHeight: 52,
-              border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+              border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: 8,
               background: colorTokens.background.primary,
               color: colorTokens.text.primary,

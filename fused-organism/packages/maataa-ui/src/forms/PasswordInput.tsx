@@ -99,7 +99,7 @@ export function PasswordInput({
             height: `${CONTROL_HEIGHTS.md}px`,
             boxSizing: "border-box",
             padding: "0 12px",
-            border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+            border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
             borderRadius: radiusTokens.md,
             font: "inherit",
             fontSize: "14px",

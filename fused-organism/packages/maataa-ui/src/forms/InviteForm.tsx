@@ -94,7 +94,7 @@ export function InviteForm({ roles, onInvite, existing = [], busy, max = 20 }: I
           spellCheck={false}
           style={{
             padding: spacingTokens.sm,
-            border: `2px solid ${problems.length ? colorTokens.interactive.error : colorTokens.border.control}`,
+            border: `1px solid ${problems.length ? colorTokens.interactive.error : colorTokens.border.control}`,
             borderRadius: 6,
             font: "inherit",
             background: colorTokens.background.primary,
@@ -126,7 +126,7 @@ export function InviteForm({ roles, onInvite, existing = [], busy, max = 20 }: I
           onChange={(e) => setRole(e.target.value)}
           style={{
             padding: spacingTokens.sm,
-            border: `2px solid ${colorTokens.border.control}`,
+            border: `1px solid ${colorTokens.border.control}`,
             borderRadius: 6,
             font: "inherit",
             fontWeight: 400,
@@ -150,7 +150,7 @@ export function InviteForm({ roles, onInvite, existing = [], busy, max = 20 }: I
           maxLength={280}
           style={{
             padding: spacingTokens.sm,
-            border: `2px solid ${colorTokens.border.control}`,
+            border: `1px solid ${colorTokens.border.control}`,
             borderRadius: 6,
             font: "inherit",
             fontWeight: 400,

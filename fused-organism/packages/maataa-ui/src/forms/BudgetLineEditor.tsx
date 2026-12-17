@@ -7,6 +7,7 @@ import { useLocale, useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { Button } from "../primitives/Button";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "../data/formatINR";
 
 export interface BudgetLine {
   id: string;
@@ -48,11 +49,14 @@ export function BudgetLineEditor({
 }: BudgetLineEditorProps) {
   const t = useT();
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const total = lines.reduce((s, l) => s + l.quantity * l.rate, 0);
   const upd = (id: string, patch: Partial<BudgetLine>) =>
     onChange(lines.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -180,7 +184,7 @@ export function BudgetLineEditor({
               </td>
               <td style={cell}>
                 {readOnly ? (
-                  money.format(l.rate)
+                  money(l.rate)
                 ) : (
                   <input
                     aria-label={t("Rate for {value}", { value: name(l) })}
@@ -194,7 +198,7 @@ export function BudgetLineEditor({
                 )}
               </td>
               <td style={{ ...cell, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                {money.format(l.quantity * l.rate)}
+                {money(l.quantity * l.rate)}
               </td>
               {!readOnly && (
                 <td style={cell}>
@@ -237,7 +241,7 @@ export function BudgetLineEditor({
                 fontVariantNumeric: "tabular-nums",
               }}
             >
-              <output aria-live="polite">{money.format(total)}</output>
+              <output aria-live="polite">{money(total)}</output>
             </td>
             {!readOnly && <td style={{ ...cell, borderBottom: "none" }} />}
           </tr>

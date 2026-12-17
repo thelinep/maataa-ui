@@ -22,17 +22,17 @@ describe("MoreCharts", () => {
           { label: "Camera", value: 12 },
           { label: "Art", value: 30 },
         ]}
-        unit="₹ lakh"
+        unit="₹ L"
         sort
       />
     );
     expect(
-      screen.getByRole("img", { name: "2 bars. Highest is Art at 30 ₹ lakh." })
+      screen.getByRole("img", { name: "2 bars. Highest is Art at 30 ₹ L." })
     ).toBeInTheDocument();
     await user.click(screen.getByText("Show data as a table"));
     const table = screen.getByRole("table");
     expect(within(table).getByRole("rowheader", { name: "Art" })).toBeInTheDocument();
-    expect(within(table).getByRole("columnheader", { name: "Value (₹ lakh)" })).toBeInTheDocument();
+    expect(within(table).getByRole("columnheader", { name: "Value (₹ L)" })).toBeInTheDocument();
   });
 
   it("threshold chart lists the bars over the line", () => {

@@ -270,7 +270,7 @@ export function JsonExplorer({ data, label: labelProp, initialDepth = 1 }: JsonE
             style={{
               minHeight: 40,
               padding: "0 10px",
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               background: colorTokens.background.primary,

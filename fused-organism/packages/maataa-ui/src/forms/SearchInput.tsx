@@ -4,8 +4,9 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React, { useState } from "react";
+import React from "react";
 import { colorTokens, radiusTokens } from "../tokens";
+import { CONTROL_ATTRIBUTE, controlCss } from "@maataa/primitives/style-engine";
 
 export interface SearchInputProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -51,10 +52,9 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
   ) => {
     const t = useT();
     const placeholder = placeholderProp ?? t("Search...");
-    const [focused, setFocused] = useState(false);
-
     return (
       <div style={{ position: "relative", display: "flex", alignItems: "center", width: "100%" }}>
+        <style>{controlCss(colorTokens.interactive.primary)}</style>
         <span
           aria-hidden="true"
           style={{
@@ -78,11 +78,9 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           placeholder={placeholder}
           onChange={(e) => onChange?.(e.target.value)}
           onFocus={(e) => {
-            setFocused(true);
             props.onFocus?.(e);
           }}
           onBlur={(e) => {
-            setFocused(false);
             props.onBlur?.(e);
           }}
           className={className}
@@ -90,7 +88,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             width: "100%",
             padding: value ? "10px 36px 10px 32px" : "10px 10px 10px 32px",
             fontSize: "14px",
-            border: `2px solid ${focused ? colorTokens.interactive.primary : colorTokens.border.control}`,
+            border: `1px solid ${colorTokens.border.control}`,
             borderRadius: radiusTokens.md,
             outline: "none",
             transition: "all 0.2s ease",
@@ -99,6 +97,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             boxSizing: "border-box",
             ...style,
           }}
+          {...{ [CONTROL_ATTRIBUTE]: "" }}
           {...props}
         />
         {value && (

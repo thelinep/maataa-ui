@@ -47,7 +47,7 @@ export function ErrorSummary({ errors, title: titleProp, focusOnShow = true }: E
       role="alert"
       tabIndex={-1}
       style={{
-        border: `2px solid ${colorTokens.interactive.error}`,
+        border: `1px solid ${colorTokens.interactive.error}`,
         borderRadius: 6,
         padding: spacingTokens.md,
         color: colorTokens.text.primary,

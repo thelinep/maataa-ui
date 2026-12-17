@@ -81,7 +81,7 @@ export function MFAChallenge({ onSubmit, error, busy, length = 6, onCancel }: MF
           fontFamily: typographyTokens.fontFamily.mono,
           fontSize: typographyTokens.fontSize["3xl"],
           letterSpacing: kind === "totp" ? "0.3em" : "0.05em",
-          border: `2px solid ${shown ? colorTokens.interactive.error : colorTokens.border.control}`,
+          border: `1px solid ${shown ? colorTokens.interactive.error : colorTokens.border.control}`,
           borderRadius: 6,
           background: colorTokens.background.primary,
           color: colorTokens.text.primary,

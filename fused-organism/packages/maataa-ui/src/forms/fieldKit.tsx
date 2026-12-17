@@ -8,7 +8,7 @@ import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 
 export const controlStyle = (invalid?: boolean): React.CSSProperties => ({
   padding: "10px",
-  border: `2px solid ${invalid ? colorTokens.interactive.error : colorTokens.border.control}`,
+  border: `1px solid ${invalid ? colorTokens.interactive.error : colorTokens.border.control}`,
   borderRadius: 6,
   font: "inherit",
   background: colorTokens.background.primary,

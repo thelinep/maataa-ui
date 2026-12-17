@@ -98,7 +98,7 @@ export function AssumptionEditor({ title, assumptions, onChange }: AssumptionEdi
               onChange={(e) => onChange(a.id, Number(e.target.value))}
               style={{
                 padding: 6,
-                border: `2px solid ${out ? colorTokens.interactive.error : colorTokens.border.control}`,
+                border: `1px solid ${out ? colorTokens.interactive.error : colorTokens.border.control}`,
                 borderRadius: 6,
                 font: "inherit",
                 textAlign: "right",

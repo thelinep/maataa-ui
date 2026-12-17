@@ -25,6 +25,11 @@ describe("MetricCard", () => {
     expect(screen.getByText("$4.2M")).toBeInTheDocument();
   });
 
+  it("formats INR metrics with Indian lakh notation instead of K", () => {
+    render(<MetricCard label="Budget" value={412000} valuePrefix="₹" />);
+    expect(screen.getByText("₹4.12 L")).toBeInTheDocument();
+  });
+
   it("renders a string value verbatim", () => {
     render(<MetricCard label="Status" value="Healthy" />);
     expect(screen.getByText("Healthy")).toBeInTheDocument();

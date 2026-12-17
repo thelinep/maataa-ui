@@ -7,6 +7,7 @@ import { useLocale, useT, msg } from "../i18n/LocaleProvider";
 import React, { useId } from "react";
 import { Badge } from "../primitives/Badge";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "./formatINR";
 
 export interface ReceiptLine {
   label: string;
@@ -72,7 +73,10 @@ export const ReceiptDisplay = React.forwardRef<HTMLElement, ReceiptDisplayProps>
     const t = useT();
     const locale = useLocale(localeProp);
     const id = useId();
-    const money = new Intl.NumberFormat(locale, { style: "currency", currency });
+    const money = (value: number) =>
+      currency === "INR"
+        ? formatINR(value)
+        : new Intl.NumberFormat(locale, { style: "currency", currency }).format(value);
     const total = lines.reduce((sum, l) => sum + l.amount, 0);
     const cell: React.CSSProperties = {
       padding: `${spacingTokens.xs} 0`,
@@ -162,7 +166,7 @@ export const ReceiptDisplay = React.forwardRef<HTMLElement, ReceiptDisplayProps>
             {lines.map((l, i) => (
               <tr key={`${t(l.label)}-${i}`}>
                 <td style={cell}>{t(l.label)}</td>
-                <td style={num}>{money.format(l.amount)}</td>
+                <td style={num}>{money(l.amount)}</td>
               </tr>
             ))}
           </tbody>
@@ -171,9 +175,7 @@ export const ReceiptDisplay = React.forwardRef<HTMLElement, ReceiptDisplayProps>
               <th scope="row" style={{ ...cell, textAlign: "left", borderBottom: "none" }}>
                 {t("Total")}
               </th>
-              <td style={{ ...num, borderBottom: "none", fontWeight: 700 }}>
-                {money.format(total)}
-              </td>
+              <td style={{ ...num, borderBottom: "none", fontWeight: 700 }}>{money(total)}</td>
             </tr>
           </tfoot>
         </table>

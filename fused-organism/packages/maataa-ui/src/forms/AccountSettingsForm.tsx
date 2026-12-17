@@ -158,7 +158,7 @@ export function AccountSettingsForm({
             onChange={(e) => setV({ ...v, timeZone: e.target.value })}
             style={{
               padding: 8,
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               fontWeight: 400,
@@ -195,7 +195,7 @@ export function AccountSettingsForm({
             }
             style={{
               padding: 8,
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               fontWeight: 400,

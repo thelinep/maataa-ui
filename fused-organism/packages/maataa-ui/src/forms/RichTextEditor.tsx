@@ -212,7 +212,7 @@ export function RichTextEditor({
       {(ids) => (
         <div
           style={{
-            border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+            border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
             borderRadius: 8,
             overflow: "hidden",
           }}

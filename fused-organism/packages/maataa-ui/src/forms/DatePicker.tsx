@@ -179,7 +179,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             width: "100%",
             padding: "10px",
             fontSize: typographyTokens.fontSize.md,
-            border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+            border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
             borderRadius: radiusTokens.md,
             backgroundColor: disabled
               ? colorTokens.background.tertiary

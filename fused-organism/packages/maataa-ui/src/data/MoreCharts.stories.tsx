@@ -19,7 +19,7 @@ export const Bars: Story = {
     <div style={{ display: "grid", gap: 28 }}>
       <HorizontalBarChart
         title="Spend by department"
-        unit="₹ lakh"
+        unit="₹ L"
         sort
         data={[
           { label: "Camera", value: 18.5 },
@@ -30,7 +30,7 @@ export const Bars: Story = {
       />
       <GroupedBarChart
         title="Budget vs actual by week"
-        unit="₹ lakh"
+        unit="₹ L"
         categories={["Wk 1", "Wk 2", "Wk 3", "Wk 4"]}
         series={[
           { name: "Budget", values: [12, 14, 14, 10] },
@@ -47,7 +47,7 @@ export const Threshold: Story = {
       title="Daily spend vs cap"
       threshold={4}
       thresholdLabel="Daily cap"
-      unit="₹ lakh"
+      unit="₹ L"
       data={["D1", "D2", "D3", "D4", "D5", "D6"].map((label, i) => ({
         label,
         value: [3.2, 4.6, 3.8, 5.1, 2.9, 3.9][i]!,
@@ -87,7 +87,7 @@ export const Flow: Story = {
   render: () => (
     <WaterfallChart
       title="Cash position this month"
-      unit="₹ lakh"
+      unit="₹ L"
       start={{ label: "Opening", value: 80 }}
       steps={[
         { label: "Grant", value: 25 },

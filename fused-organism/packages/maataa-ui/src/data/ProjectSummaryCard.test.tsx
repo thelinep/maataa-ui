@@ -19,7 +19,7 @@ describe("ProjectSummaryCard", () => {
     expect(screen.getByRole("link", { name: "Monsoon Diaries" })).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "Budget used" })).toHaveAttribute(
       "aria-valuetext",
-      "108%, over budget"
+      "↑ 108% over plan"
     );
     expect(screen.getByText(/2 people/)).toBeInTheDocument();
   });

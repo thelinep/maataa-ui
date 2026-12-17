@@ -8,6 +8,7 @@ import React from "react";
 import { ScrollTable } from "../data/ScrollTable";
 import { StateBadge, approvalStates } from "../status/StateBadge";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "../data/formatINR";
 
 export interface PriceSource {
   id: string;
@@ -42,11 +43,14 @@ export function PricingSourceTable({
 }: PricingSourceTableProps) {
   const t = useT();
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const td: React.CSSProperties = {
     padding: spacingTokens.xs,
     borderBottom: `1px solid ${colorTokens.border.primary}`,
@@ -86,7 +90,7 @@ export function PricingSourceTable({
                   {s.item}
                 </th>
                 <td style={{ ...td, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                  {money.format(s.price)}{" "}
+                  {money(s.price)}{" "}
                   <span style={{ color: colorTokens.text.secondary }}>{s.unit}</span>
                 </td>
                 <td style={td}>
@@ -180,11 +184,14 @@ export function PricingWorksheet({
   const t = useT();
   const baseLabel = baseLabelProp ?? t("Base price");
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const steps = priceSteps(base, lines);
   const total = steps.length ? steps[steps.length - 1].running : base;
   const td: React.CSSProperties = {
@@ -229,7 +236,7 @@ export function PricingWorksheet({
             </th>
             <td style={td} />
             <td style={{ ...td, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-              {money.format(base)}
+              {money(base)}
             </td>
           </tr>
           {lines.map((l, i) => {
@@ -247,7 +254,7 @@ export function PricingWorksheet({
                     }}
                   >
                     {l.kind === "percent"
-                      ? `${l.value}% of ${money.format(before)} = ${money.format(st.amount)}`
+                      ? `${l.value}% of ${money(before)} = ${money(st.amount)}`
                       : "Fixed amount"}
                   </span>
                 </th>
@@ -274,7 +281,7 @@ export function PricingWorksheet({
                   </span>
                 </td>
                 <td style={{ ...td, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                  {money.format(st.amount)}
+                  {money(st.amount)}
                 </td>
               </tr>
             );
@@ -295,7 +302,7 @@ export function PricingWorksheet({
                 fontSize: typographyTokens.fontSize.lg,
               }}
             >
-              <output aria-live="polite">{money.format(total)}</output>
+              <output aria-live="polite">{money(total)}</output>
             </td>
           </tr>
         </tfoot>

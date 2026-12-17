@@ -517,7 +517,7 @@ export function GeoSearchBox({
           boxSizing: "border-box",
           minHeight: 44,
           padding: "0 12px",
-          border: `2px solid ${colorTokens.border.control}`,
+          border: `1px solid ${colorTokens.border.control}`,
           borderRadius: 8,
           font: "inherit",
           background: colorTokens.background.primary,

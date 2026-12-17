@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { SearchInput } from "./SearchInput";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("SearchInput", () => {
   it("renders a search input", () => {
@@ -54,5 +55,12 @@ describe("SearchInput", () => {
 
   it("sets displayName", () => {
     expect(SearchInput.displayName).toBe("SearchInput");
+  });
+
+  it("uses the shared neutral 1px border and keyboard focus ring", () => {
+    render(<SearchInput />);
+    const input = screen.getByRole("searchbox");
+    expect(declaredStyle(input).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    expect(input).toHaveAttribute("data-maataa-control");
   });
 });

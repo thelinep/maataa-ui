@@ -3,7 +3,7 @@
  * A styled native `<select>` that matches `Input`.
  */
 
-import React, { useId, useState } from "react";
+import React, { useId } from "react";
 import { useField } from "../primitives/Input";
 import { colorTokens, radiusTokens, typographyTokens } from "../tokens";
 import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "@maataa/primitives/style-engine";
@@ -71,7 +71,6 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
     },
     ref
   ) => {
-    const [focused, setFocused] = useState(false);
     const field = useField();
     const generatedId = useId();
     const selectId = id ?? field?.id ?? generatedId;
@@ -118,13 +117,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
               fontSize: "14px",
               fontFamily: "inherit",
               lineHeight: 1.4,
-              border: `2px solid ${
-                invalid
-                  ? colorTokens.interactive.error
-                  : focused
-                    ? colorTokens.interactive.primary
-                    : colorTokens.border.control
-              }`,
+              border: `1px solid ${invalid ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: radiusTokens.md,
               outline: "none",
               transition: "all 0.2s ease",
@@ -148,11 +141,9 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
             aria-invalid={invalid || undefined}
             aria-describedby={joinIds(messageId, field?.describedBy, ariaDescribedBy)}
             onFocus={(event) => {
-              setFocused(true);
               onFocus?.(event);
             }}
             onBlur={(event) => {
-              setFocused(false);
               onBlur?.(event);
             }}
           >

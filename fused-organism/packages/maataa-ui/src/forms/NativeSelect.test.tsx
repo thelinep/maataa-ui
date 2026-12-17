@@ -110,6 +110,19 @@ describe("NativeSelect", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
+  it("uses a neutral 1px border while focused and opts into the shared focus ring", () => {
+    render(
+      <NativeSelect label="Status">
+        <option value="planned">Planned</option>
+      </NativeSelect>
+    );
+    const select = screen.getByRole("combobox", { name: "Status" });
+    expect(declaredStyle(select).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    fireEvent.focus(select);
+    expect(declaredStyle(select).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    expect(select).toHaveAttribute("data-maataa-control");
+  });
+
   it("server-renders without inline style attributes", () => {
     const html = renderToString(
       <NativeSelect label="Status" defaultValue="b">

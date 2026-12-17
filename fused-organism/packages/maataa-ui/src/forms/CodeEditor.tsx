@@ -106,7 +106,7 @@ export function CodeEditor({
           <div
             style={{
               display: "flex",
-              border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+              border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: 8,
               overflow: "hidden",
               background: colorTokens.background.primary,

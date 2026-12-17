@@ -252,7 +252,7 @@ export const FrameCanvas = forwardRef<FrameCanvasHandle, FrameCanvasProps>(funct
           width: "100%",
           aspectRatio: String(aspect),
           background: "#fff",
-          border: `2px solid ${colorTokens.border.control}`,
+          border: `1px solid ${colorTokens.border.control}`,
           borderRadius: 6,
           touchAction: "none",
           cursor: tool === "text" ? "text" : "crosshair",
@@ -273,7 +273,7 @@ export const FrameCanvas = forwardRef<FrameCanvasHandle, FrameCanvasProps>(funct
         placeholder={t("e.g. MCU Meera at the window, rain on glass, she turns as the door opens")}
         style={{
           padding: spacingTokens.sm,
-          border: `2px solid ${description.trim() ? colorTokens.border.control : colorTokens.interactive.warning}`,
+          border: `1px solid ${description.trim() ? colorTokens.border.control : colorTokens.interactive.warning}`,
           borderRadius: 6,
           font: "inherit",
           background: colorTokens.background.primary,

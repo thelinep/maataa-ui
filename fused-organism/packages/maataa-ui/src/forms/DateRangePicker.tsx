@@ -180,7 +180,7 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
             width: "100%",
             padding: "10px",
             fontSize: typographyTokens.fontSize.md,
-            border: `2px solid ${error ? colorTokens.interactive.error : colorTokens.interactive.secondary}`,
+            border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.interactive.secondary}`,
             borderRadius: radiusTokens.md,
             backgroundColor: disabled
               ? colorTokens.background.tertiary

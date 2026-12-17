@@ -6,6 +6,7 @@
 import { useLocale, useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { colorTokens, spacingTokens } from "../tokens";
+import { formatINR } from "../data/formatINR";
 
 export interface OverrunAlertProps {
   /** What's over, e.g. "Catering" or "Monsoon Diaries" */
@@ -38,11 +39,14 @@ export function OverrunAlert({
 }: OverrunAlertProps) {
   const t = useT();
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const ratio = budget > 0 ? actual / budget : 0;
   if (ratio < warnAt) return null;
   const over = actual > budget;
@@ -72,13 +76,13 @@ export function OverrunAlert({
         <br />
         {over
           ? t("{actual} spent of {budget} ({overBy} over).", {
-              actual: money.format(actual),
-              budget: money.format(budget),
-              overBy: money.format(actual - budget),
+              actual: money(actual),
+              budget: money(budget),
+              overBy: money(actual - budget),
             })
           : t("{actual} spent of {budget} ({pct}%).", {
-              actual: money.format(actual),
-              budget: money.format(budget),
+              actual: money(actual),
+              budget: money(budget),
               pct: Math.round(ratio * 100),
             })}
       </span>

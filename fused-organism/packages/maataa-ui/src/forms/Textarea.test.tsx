@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { Textarea } from "./Textarea";
+import { declaredStyle } from "../test-utils/declaredStyle";
 
 describe("Textarea", () => {
   it("renders a textarea", () => {
@@ -68,5 +69,15 @@ describe("Textarea", () => {
 
   it("sets displayName", () => {
     expect(Textarea.displayName).toBe("Textarea");
+  });
+
+  it("keeps its 1px neutral border on focus and uses the shared focus ring", async () => {
+    const user = userEvent.setup();
+    render(<Textarea label="Notes" />);
+    const textarea = screen.getByRole("textbox");
+    expect(declaredStyle(textarea).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    await user.click(textarea);
+    expect(declaredStyle(textarea).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    expect(textarea).toHaveAttribute("data-maataa-control");
   });
 });

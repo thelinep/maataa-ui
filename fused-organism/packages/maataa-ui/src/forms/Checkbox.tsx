@@ -181,11 +181,11 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: `2px solid ${error ? colorTokens.interactive.error : checked || indeterminate ? colorTokens.interactive.success : colorTokens.border.control}`,
+                border: `2px solid ${error ? colorTokens.interactive.error : checked || indeterminate ? colorTokens.interactive.primary : colorTokens.border.control}`,
                 borderRadius: radiusTokens.sm,
                 backgroundColor:
                   checked || indeterminate
-                    ? colorTokens.interactive.success
+                    ? colorTokens.interactive.primary
                     : colorTokens.background.primary,
                 color: colorTokens.background.primary,
                 fontWeight: "bold",

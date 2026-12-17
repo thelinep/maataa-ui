@@ -7,7 +7,7 @@ import React from "react";
 import { colorTokens, radiusTokens, spacingTokens, transitionTokens } from "@maataa/tokens";
 import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "./style-engine";
 
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -34,12 +34,16 @@ const variantStyles: Record<ButtonVariant, React.CSSProperties> = {
     color: colorTokens.text.primary,
     border: `1px solid ${colorTokens.border.primary}`,
   },
-  // Kept as source-compatible names; the Film OS kit renders only the shared
-  // primary and secondary visual treatments.
+  // Tertiary remains a compatibility alias; ghost is the third Film OS action.
   tertiary: {
-    backgroundColor: colorTokens.background.secondary,
+    backgroundColor: "transparent",
     color: colorTokens.text.primary,
-    border: `1px solid ${colorTokens.border.primary}`,
+    border: "1px solid transparent",
+  },
+  ghost: {
+    backgroundColor: "transparent",
+    color: colorTokens.interactive.primary,
+    border: "1px solid transparent",
   },
   danger: {
     backgroundColor: colorTokens.background.secondary,

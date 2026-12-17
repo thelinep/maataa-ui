@@ -16,6 +16,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState
 import { Portal } from "../primitives/Portal";
 import { useField } from "../primitives/Input";
 import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
+import { CONTROL_ATTRIBUTE, controlCss } from "@maataa/primitives/style-engine";
 
 export interface SelectOption {
   value: string;
@@ -151,7 +152,6 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [focused, setFocused] = useState(false);
   const [position, setPosition] = useState<React.CSSProperties>({});
 
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -345,7 +345,6 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
   // --- open/close side effects ------------------------------------------------
   // Close when focus leaves the control (options never take focus).
   const onControlBlur = () => {
-    setFocused(false);
     close();
   };
 
@@ -477,11 +476,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
   const visualSize = { compact: 16, list: 20, thumbnail: 40, grid: 72 }[view];
 
   const sizeStyle = sizeMap[size];
-  const borderColor = invalid
-    ? colorTokens.interactive.error
-    : focused || isOpen
-      ? colorTokens.interactive.primary
-      : colorTokens.border.control;
+  const borderColor = invalid ? colorTokens.interactive.error : colorTokens.border.control;
 
   const comboboxProps = {
     id: controlId,
@@ -498,12 +493,12 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
     "aria-required": required,
     "aria-activedescendant": isOpen && activeIndex >= 0 ? optionId(activeIndex) : undefined,
     onKeyDown,
-    onFocus: () => setFocused(true),
     onBlur: onControlBlur,
   };
 
   return (
     <div ref={setRefs} {...props} style={{ width: "100%", ...style }}>
+      <style>{controlCss(colorTokens.interactive.primary)}</style>
       {label && (
         <label
           id={labelId}
@@ -566,7 +561,6 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
           ...sizeStyle,
           border: `1px solid ${borderColor}`,
           outline: "none",
-          boxShadow: focused || isOpen ? "0 0 0 3px rgba(26, 71, 209, 0.16)" : "none",
           borderRadius: radiusTokens.md,
           backgroundColor: disabled
             ? colorTokens.background.tertiary
@@ -581,6 +575,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
         {searchable ? (
           <input
             {...comboboxProps}
+            {...{ [CONTROL_ATTRIBUTE]: "" }}
             ref={(node) => {
               controlRef.current = node;
             }}
@@ -608,6 +603,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
         ) : (
           <div
             {...comboboxProps}
+            {...{ [CONTROL_ATTRIBUTE]: "" }}
             ref={(node) => {
               controlRef.current = node;
             }}

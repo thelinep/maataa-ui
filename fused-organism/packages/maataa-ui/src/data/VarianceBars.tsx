@@ -7,6 +7,7 @@ import { useLocale, useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { ScrollTable } from "./ScrollTable";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "./formatINR";
 
 export interface VarianceRow {
   category: string;
@@ -38,11 +39,14 @@ export function VarianceBars({
   const t = useT();
   const title = titleProp ?? t("Actuals vs budget");
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const max = Math.max(1, ...rows.map((r) => Math.max(r.budget, r.actual)));
   const td: React.CSSProperties = {
     padding: spacingTokens.sm,
@@ -93,8 +97,8 @@ export function VarianceBars({
                 <th scope="row" style={{ ...td, textAlign: "left", fontWeight: 500 }}>
                   {r.category}
                 </th>
-                <td style={{ ...td, textAlign: "right" }}>{money.format(r.budget)}</td>
-                <td style={{ ...td, textAlign: "right" }}>{money.format(r.actual)}</td>
+                <td style={{ ...td, textAlign: "right" }}>{money(r.budget)}</td>
+                <td style={{ ...td, textAlign: "right" }}>{money(r.actual)}</td>
                 <td
                   style={{
                     ...td,
@@ -104,8 +108,8 @@ export function VarianceBars({
                   }}
                 >
                   {diff === 0
-                    ? "On budget"
-                    : `${money.format(Math.abs(diff))} ${over ? "over" : "under"}`}
+                    ? "On plan"
+                    : `${over ? "↑" : "↓"} ${money(Math.abs(diff))} ${over ? "over plan" : "under plan"}`}
                 </td>
                 <td style={td} aria-hidden="true">
                   <div style={{ position: "relative", height: 14 }}>
@@ -125,9 +129,7 @@ export function VarianceBars({
                         top: 8,
                         height: 6,
                         width: `${(r.actual / max) * 100}%`,
-                        background: over
-                          ? colorTokens.interactive.error
-                          : colorTokens.interactive.primary,
+                        background: colorTokens.interactive.primary,
                         borderRadius: 3,
                       }}
                     />

@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Checkbox } from "./Checkbox";
+import { colorTokens } from "../tokens";
 
 describe("Checkbox", () => {
   it("renders checkbox input", () => {
@@ -14,6 +15,9 @@ describe("Checkbox", () => {
     const { container } = render(<Checkbox checked={true} onChange={() => {}} />);
     const checkbox = container.querySelector('input[type="checkbox"]') as HTMLInputElement;
     expect(checkbox.checked).toBe(true);
+    expect(container.querySelector('[aria-hidden="true"]')).toHaveStyle({
+      backgroundColor: colorTokens.interactive.primary,
+    });
   });
 
   it("calls onChange when clicked", async () => {

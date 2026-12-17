@@ -52,7 +52,7 @@ export function IncidentForm({ onSubmit, busy }: IncidentFormProps) {
     setV((s) => ({ ...s, [k]: val }));
   const inp: React.CSSProperties = {
     padding: 8,
-    border: `2px solid ${colorTokens.border.control}`,
+    border: `1px solid ${colorTokens.border.control}`,
     borderRadius: 6,
     font: "inherit",
     fontWeight: 400,
@@ -97,7 +97,7 @@ export function IncidentForm({ onSubmit, busy }: IncidentFormProps) {
         style={{
           margin: 0,
           padding: spacingTokens.sm,
-          border: `2px solid ${colorTokens.interactive.error}`,
+          border: `1px solid ${colorTokens.interactive.error}`,
           borderRadius: 6,
           fontWeight: 600,
         }}

@@ -3,7 +3,7 @@
  * Core input field primitive component
  */
 
-import React, { useContext, useId, useState } from "react";
+import React, { useContext, useId } from "react";
 import { colorTokens, radiusTokens } from "@maataa/tokens";
 import { CONTROL_ATTRIBUTE, CONTROL_HEIGHTS, controlCss } from "./style-engine";
 
@@ -72,7 +72,6 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
-    const [focused, setFocused] = useState(false);
     const field = useField();
     const generatedId = useId();
     const inputId = id ?? field?.id ?? generatedId;
@@ -115,16 +114,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               padding: icon ? "0 12px 0 36px" : "0 12px",
               fontSize: "14px",
               fontFamily: "inherit",
-              border: `1px solid ${
-                invalid
-                  ? colorTokens.interactive.error
-                  : focused
-                    ? colorTokens.interactive.primary
-                    : colorTokens.border.control
-              }`,
+              border: `1px solid ${invalid ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: radiusTokens.md,
               outline: "none",
-              boxShadow: focused && !invalid ? "0 0 0 3px rgba(26, 71, 209, 0.16)" : "none",
               transition: "all 0.2s ease",
               backgroundColor: colorTokens.background.primary,
               color: colorTokens.text.primary,
@@ -139,13 +131,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={invalid || undefined}
             aria-describedby={joinIds(messageId, field?.describedBy, ariaDescribedBy)}
             // After the spread so callers' handlers (e.g. react-hook-form's
-            // onBlur) are chained rather than replacing the focus styling.
+            // onBlur) are chained without changing the neutral control border.
             onFocus={(e) => {
-              setFocused(true);
               onFocus?.(e);
             }}
             onBlur={(e) => {
-              setFocused(false);
               onBlur?.(e);
             }}
           />

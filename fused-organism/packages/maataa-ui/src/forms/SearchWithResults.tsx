@@ -143,7 +143,7 @@ export function SearchWithResults({
         onKeyDown={onKeyDown}
         style={{
           padding: spacingTokens.sm,
-          border: `2px solid ${colorTokens.border.control}`,
+          border: `1px solid ${colorTokens.border.control}`,
           borderRadius: 6,
           font: "inherit",
           background: colorTokens.background.primary,

@@ -7,6 +7,7 @@ import { englishT, useLocale, useT, type TranslateFn } from "../i18n/LocaleProvi
 import React, { useId } from "react";
 import { Button } from "../primitives/Button";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "../data/formatINR";
 
 export interface RewardTier {
   id: string;
@@ -77,11 +78,14 @@ export function CrowdfundingCampaignBuilder({
   const tx = useT();
   const locale = useLocale(localeProp);
   const id = useId();
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   const problems = campaignProblems(c, tx);
   const set = <K extends keyof CampaignDraft>(k: K, v: CampaignDraft[K]) =>
     onChange({ ...c, [k]: v });
@@ -92,7 +96,7 @@ export function CrowdfundingCampaignBuilder({
     );
   const inp: React.CSSProperties = {
     padding: 8,
-    border: `2px solid ${colorTokens.border.control}`,
+    border: `1px solid ${colorTokens.border.control}`,
     borderRadius: 6,
     font: "inherit",
     fontWeight: 400,
@@ -214,7 +218,7 @@ export function CrowdfundingCampaignBuilder({
           >
             <legend style={{ fontSize: typographyTokens.fontSize.sm, fontWeight: 600 }}>
               {t.amount > 0
-                ? tx("Tier {n} · {amount}", { n: i + 1, amount: money.format(t.amount) })
+                ? tx("Tier {n} · {amount}", { n: i + 1, amount: money(t.amount) })
                 : tx("Tier {n}", { n: i + 1 })}
             </legend>
             <label style={{ ...lab, fontSize: typographyTokens.fontSize.sm }}>

@@ -7,6 +7,7 @@ import { useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
 import { formatCompactNumber } from "./chartUtils";
+import { formatINR } from "./formatINR";
 import { Sparkline } from "./Sparkline";
 
 export interface MetricCardProps {
@@ -71,7 +72,11 @@ export const MetricCard = React.forwardRef<HTMLDivElement, MetricCardProps>(
   ) => {
     const t = useT();
     const displayValue =
-      typeof value === "number" ? formatCompactNumber(value, valuePrefix) : value;
+      typeof value === "number"
+        ? valuePrefix === "₹"
+          ? formatINR(value, { compact: true })
+          : formatCompactNumber(value, valuePrefix)
+        : value;
 
     const isGoodDelta = delta !== undefined && delta >= 0 === positiveIsGood;
     const deltaColor =

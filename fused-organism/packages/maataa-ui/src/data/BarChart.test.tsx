@@ -42,6 +42,15 @@ describe("BarChart", () => {
     expect(screen.getByText("Q3")).toBeInTheDocument();
   });
 
+  it("renders a title and unit on the vertical axis", () => {
+    render(
+      <BarChart title="Department spend" unit="₹ L" categories={categories} series={series} />
+    );
+    expect(screen.getByRole("heading", { name: "Department spend" })).toBeInTheDocument();
+    expect(screen.getByText("₹ L")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Vertical axis unit: ₹ L/ })).toBeInTheDocument();
+  });
+
   it("renders a legend for multiple series only", () => {
     const { queryByText: notFound } = render(<BarChart categories={categories} series={series} />);
     expect(notFound("Revenue")).not.toBeInTheDocument();

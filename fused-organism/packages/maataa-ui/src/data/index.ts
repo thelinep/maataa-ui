@@ -21,6 +21,7 @@ export {
 } from "./RecordPrimitives";
 export { Sparkline, type SparklineProps } from "./Sparkline";
 export { MetricCard, type MetricCardProps } from "./MetricCard";
+export { formatINR, type FormatINROptions } from "./formatINR";
 export { LineChart, type LineChartProps, type ChartSeries } from "./LineChart";
 export { BarChart, type BarChartProps } from "./BarChart";
 export { AreaChart, type AreaChartProps } from "./AreaChart";

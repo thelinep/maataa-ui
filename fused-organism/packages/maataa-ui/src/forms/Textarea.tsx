@@ -3,7 +3,7 @@
  * Multi-line text input with label, error, and helper text support
  */
 
-import React, { useId, useState } from "react";
+import React, { useId } from "react";
 import { colorTokens, radiusTokens } from "../tokens";
 import { FieldShell } from "./FieldShell";
 import { CONTROL_ATTRIBUTE, controlCss } from "@maataa/primitives/style-engine";
@@ -39,7 +39,6 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ) => {
     const generatedId = useId();
     const textareaId = id ?? generatedId;
-    const [focused, setFocused] = useState(false);
 
     return (
       <FieldShell
@@ -62,16 +61,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             minHeight: "88px",
             fontSize: "14px",
             fontFamily: "inherit",
-            border: `1px solid ${
-              error
-                ? colorTokens.interactive.error
-                : focused
-                  ? colorTokens.interactive.primary
-                  : colorTokens.border.control
-            }`,
+            border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
             borderRadius: radiusTokens.md,
             outline: "none",
-            boxShadow: focused && !error ? "0 0 0 3px rgba(26, 71, 209, 0.16)" : "none",
             transition: "all 0.2s ease",
             backgroundColor: colorTokens.background.primary,
             color: colorTokens.text.primary,
@@ -80,11 +72,9 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             ...style,
           }}
           onFocus={(e) => {
-            setFocused(true);
             props.onFocus?.(e);
           }}
           onBlur={(e) => {
-            setFocused(false);
             props.onBlur?.(e);
           }}
           {...props}

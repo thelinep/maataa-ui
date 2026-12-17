@@ -12,6 +12,7 @@ import { VisuallyHidden } from "@maataa/ui/primitives";
 import { ChartFigure, LegendList, chartColor } from "@maataa/ui/data";
 import { ScrollTable } from "@maataa/ui/data";
 import { SignaturePad, type SignatureValue } from "@maataa/ui/forms";
+import { formatINR } from "@maataa/ui/data";
 
 const card: React.CSSProperties = {
   border: `1px solid ${colorTokens.border.primary}`,
@@ -32,7 +33,7 @@ const pill = (bg: string, fg: string): React.CSSProperties => ({
   fontSize: 12,
   fontWeight: 700,
 });
-const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const inr = (n: number) => formatINR(n);
 
 /* ───────────────────────── ScriptAnalysisChart ───────────────────────── */
 

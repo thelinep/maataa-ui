@@ -10,6 +10,7 @@ import { StateBadge, publicationStates } from "../status/StateBadge";
 import { FilterBar } from "../forms/FilterBar";
 import { AssetGrid, type Asset } from "./AssetPreview";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "./formatINR";
 
 export interface MarketingCampaign {
   id: string;
@@ -44,12 +45,15 @@ export function MarketingCampaignCard({
 }: MarketingCampaignCardProps) {
   const t = useT();
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-    notation: "compact",
-  });
+  const money =
+    currency === "INR"
+      ? formatINR
+      : (value: number) =>
+          new Intl.NumberFormat(locale, {
+            style: "currency",
+            currency,
+            maximumFractionDigits: 0,
+          }).format(value);
   const d = (x: Date) => x.toLocaleDateString(locale, { day: "numeric", month: "short" });
   return (
     <article
@@ -108,9 +112,13 @@ export function MarketingCampaignCard({
       </div>
       {c.budget !== undefined && (
         <div style={{ fontSize: typographyTokens.fontSize.sm }}>
-          Spent {money.format(c.spent ?? 0)} of {money.format(c.budget)}
-          {(c.spent ?? 0) > c.budget && (
-            <strong style={{ color: colorTokens.interactive.error }}> {t("· over budget")}</strong>
+          Spent {money(c.spent ?? 0)} of {money(c.budget)}
+          {(c.spent ?? 0) > c.budget ? (
+            <strong style={{ color: colorTokens.interactive.error }}> · ↑ over plan</strong>
+          ) : (c.spent ?? 0) < c.budget ? (
+            <strong style={{ color: colorTokens.interactive.success }}> · ↓ under plan</strong>
+          ) : (
+            <strong style={{ color: colorTokens.text.secondary }}> · = on plan</strong>
           )}
         </div>
       )}

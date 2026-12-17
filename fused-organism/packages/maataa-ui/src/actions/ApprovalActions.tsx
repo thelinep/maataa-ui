@@ -95,7 +95,7 @@ export function ApprovalActions({
             aria-describedby={`${id}-h${err ? ` ${id}-e` : ""}`}
             style={{
               padding: spacingTokens.sm,
-              border: `2px solid ${err ? colorTokens.interactive.error : colorTokens.border.control}`,
+              border: `1px solid ${err ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               background: colorTokens.background.primary,

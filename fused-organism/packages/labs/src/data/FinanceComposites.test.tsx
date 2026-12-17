@@ -19,9 +19,9 @@ import {
 } from "./FinanceComposites";
 
 describe("FinanceComposites", () => {
-  it("formats rupees in lakh and crore", () => {
-    expect(inrShort(250000)).toBe("₹2.5 lakh");
-    expect(inrShort(32000000)).toBe("₹3.2 crore");
+  it("formats rupees in Indian compact units", () => {
+    expect(inrShort(250000)).toBe("₹2.5 L");
+    expect(inrShort(32000000)).toBe("₹3.2 Cr");
     expect(inrShort(9500)).toBe("₹9,500");
     expect(daysUntil(new Date(2026, 11, 1), new Date(2026, 10, 21))).toBe(10);
   });
@@ -51,7 +51,7 @@ describe("FinanceComposites", () => {
         <H />
       </>,
     );
-    expect(screen.getByText("up ₹2 lakh")).toBeInTheDocument();
+    expect(screen.getByText("up ₹2 L")).toBeInTheDocument();
     screen.getByRole("radio", { name: /Base/ }).focus();
     await userEvent.keyboard("{ArrowLeft}");
     expect(screen.getByRole("radio", { name: /Low/ })).toHaveAttribute("aria-checked", "true");
@@ -120,10 +120,10 @@ describe("FinanceComposites", () => {
         <AudienceRecommendationMeter recommend={70} neutral={20} notRecommend={10} />
       </>,
     );
-    expect(screen.getByText("Committed so far:")).toHaveTextContent("₹50 lakh");
+    expect(screen.getByText("Committed so far:")).toHaveTextContent("₹50 L");
     expect(screen.getByRole("progressbar", { name: "Funding" })).toHaveAttribute(
       "aria-valuetext",
-      "₹7.5 lakh of ₹10 lakh, 75%",
+      "₹7.5 L of ₹10 L, 75%",
     );
     expect(screen.getByRole("button", { name: "All claimed: Premiere ticket" })).toBeDisabled();
     expect(screen.getByText(/Net score/)).toHaveTextContent(

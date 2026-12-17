@@ -53,7 +53,7 @@ const shellStyles = `
 .maataa-app-shell__topnav{flex:1;min-width:0}
 .maataa-app-shell__toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0 8px;border:1px solid ${colorTokens.border.primary};border-radius:6px;color:${colorTokens.text.primary};background:${colorTokens.background.primary};cursor:pointer}
 .maataa-app-shell__toggle:hover{background:${colorTokens.background.tertiary}}
-.maataa-app-shell__toggle:focus-visible,.maataa-app-shell__skip:focus-visible{outline:3px solid ${colorTokens.interactive.primary};outline-offset:2px}
+.maataa-app-shell__toggle:focus-visible,.maataa-app-shell__skip:focus-visible{outline:2px solid ${colorTokens.interactive.primary};outline-offset:2px}
 .maataa-app-shell__toggle svg{width:18px;height:18px}
 .maataa-app-shell__desktop-toggle{display:inline-flex}
 .maataa-app-shell__mobile-toggle{display:none}

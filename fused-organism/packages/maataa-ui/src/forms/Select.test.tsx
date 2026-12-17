@@ -68,6 +68,14 @@ describe("Select basics", () => {
       unmount();
     }
   });
+
+  it("keeps a 1px neutral control border and marks the keyboard-focusable combobox", () => {
+    render(<Select label="Fruit" options={options} />);
+    const box = combobox();
+    const frame = box.parentElement;
+    expect(frame && declaredStyle(frame).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    expect(box).toHaveAttribute("data-maataa-control");
+  });
 });
 
 describe("Select accessibility", () => {

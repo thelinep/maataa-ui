@@ -55,7 +55,7 @@ export function WrapForm({ shootDay, initial = {}, onSubmit, busy }: WrapFormPro
     setV((s) => ({ ...s, [k]: val }));
   const inp: React.CSSProperties = {
     padding: 8,
-    border: `2px solid ${colorTokens.border.control}`,
+    border: `1px solid ${colorTokens.border.control}`,
     borderRadius: 6,
     font: "inherit",
     fontWeight: 400,

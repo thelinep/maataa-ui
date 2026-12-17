@@ -100,7 +100,7 @@ export function ScreeningFeedbackForm({
   const [err, setErr] = useState("");
   const ta: React.CSSProperties = {
     padding: spacingTokens.sm,
-    border: `2px solid ${colorTokens.border.control}`,
+    border: `1px solid ${colorTokens.border.control}`,
     borderRadius: 6,
     font: "inherit",
     fontWeight: 400,

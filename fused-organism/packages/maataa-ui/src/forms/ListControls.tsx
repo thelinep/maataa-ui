@@ -198,7 +198,7 @@ export function SortSelector({ fields, value, onChange, label: labelProp }: Sort
         style={{
           minHeight: 40,
           padding: "0 8px",
-          border: `2px solid ${colorTokens.border.control}`,
+          border: `1px solid ${colorTokens.border.control}`,
           borderRadius: 6,
           background: colorTokens.background.primary,
           color: colorTokens.text.primary,

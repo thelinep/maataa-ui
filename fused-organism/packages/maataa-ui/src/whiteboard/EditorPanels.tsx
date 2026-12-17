@@ -412,7 +412,7 @@ export function EffectsLibrary({
             style={{
               minHeight: 40,
               padding: "0 10px",
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               background: colorTokens.background.primary,
@@ -435,7 +435,7 @@ export function EffectsLibrary({
             style={{
               minHeight: 40,
               padding: "0 8px",
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               background: colorTokens.background.primary,
@@ -714,7 +714,7 @@ export function LiveDrawingOverlay({
             style={{
               minHeight: 44,
               padding: "0 10px",
-              border: `2px solid ${err ? colorTokens.interactive.error : colorTokens.border.control}`,
+              border: `1px solid ${err ? colorTokens.interactive.error : colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
               background: colorTokens.background.primary,

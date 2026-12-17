@@ -93,7 +93,7 @@ export const Chain: Story = {
       />
       <GovernanceVoteCard
         title="Fund a second shoot week?"
-        description="Adds ₹18 lakh to the budget from the reserve."
+        description="Adds ₹18 L to the budget from the reserve."
         options={[
           { id: "y", label: "Yes", votes: 312 },
           { id: "n", label: "No", votes: 104 },

@@ -21,7 +21,7 @@ interface CommonProps {
   /** Overrides the generated summary */
   summary?: string;
   format?: (n: number) => string;
-  /** Unit for the table header, e.g. "₹ lakh" */
+  /** Unit for the table header, e.g. "₹ L" */
   unit?: string;
 }
 

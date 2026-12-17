@@ -4,6 +4,7 @@
  */
 
 import React from "react";
+import "./inter.css";
 import { themeToCss, type MaataaTheme } from "../tokens";
 
 export interface ThemeStyleProps {
@@ -30,9 +31,13 @@ export interface ThemeStyleProps {
  * ```
  */
 export function ThemeStyle({ theme, selector = ":root", nonce }: ThemeStyleProps) {
+  const backgroundRule =
+    selector === ":root"
+      ? `:root body{background-color:${theme.colors.background.primary} !important;}`
+      : "";
   return (
     <style data-maataa-theme-style={theme.name} nonce={nonce}>
-      {themeToCss(theme, selector)}
+      {`${themeToCss(theme, selector)}${selector}{font-family:'Inter Variable',Inter,var(--maataa-font-base),ui-sans-serif,system-ui,sans-serif;}${selector} :is(button,input,select,textarea,h1,h2,h3){font-family:inherit;}${backgroundRule}`}
     </style>
   );
 }

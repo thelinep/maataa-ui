@@ -7,6 +7,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 import { chartColor, defaultFormat } from "./chartKit";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
+import { formatINR } from "./formatINR";
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -118,8 +119,7 @@ export function StackedProgressBar({
 }: StackedProgressBarProps) {
   const sum = segments.reduce((s, x) => s + x.value, 0);
   const cap = total ?? sum;
-  const u = (n: number) =>
-    unit === "₹" ? `₹${format(n)}` : `${format(n)}${unit ? ` ${unit}` : ""}`;
+  const u = (n: number) => (unit === "₹" ? formatINR(n) : `${format(n)}${unit ? ` ${unit}` : ""}`);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>

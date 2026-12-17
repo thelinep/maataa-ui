@@ -321,7 +321,7 @@ export const transitionTokens = {
 // trend) use `chartTokens.single` instead — the system's own brand color —
 // since there's nothing for a single series to be confused with.
 export const chartTokens = {
-  single: "var(--maataa-chart-single, #8B6F47)",
+  single: "var(--maataa-chart-single, #1A47D1)",
   categorical: [
     "#2a78d6", // 1 blue
     "#eb6834", // 2 orange
@@ -441,7 +441,7 @@ export const tlpsV2Theme: MaataaTheme = {
       primary: "#DCDFE6",
       secondary: "#E8EAF0",
       tertiary: "#F0F1F5",
-      control: "#747C90",
+      control: "#DCDFE6",
     },
     interactive: {
       primary: "#1A47D1",
@@ -466,7 +466,7 @@ export const tlpsV2Theme: MaataaTheme = {
   },
   radius: { sm: "4px", md: "8px", lg: "10px", xl: "14px", "2xl": "20px" },
   fontFamily: {
-    base: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    base: "'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     mono: "ui-monospace, SFMono-Regular, Menlo, monospace",
   },
   chartSingle: "#1A47D1",

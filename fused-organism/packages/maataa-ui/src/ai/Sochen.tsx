@@ -73,7 +73,7 @@ export function ThoughtInput({
         aria-describedby={`${id}-h`}
         style={{
           padding: spacingTokens.sm,
-          border: `2px solid ${colorTokens.border.control}`,
+          border: `1px solid ${colorTokens.border.control}`,
           borderRadius: 8,
           font: "inherit",
           background: disabledReason

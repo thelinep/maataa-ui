@@ -7,6 +7,7 @@ import { useLocale, useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { Badge } from "../primitives/Badge";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "./formatINR";
 
 export interface EquipmentItem {
   id: string;
@@ -36,11 +37,15 @@ export function EquipmentCatalog({
 }: EquipmentCatalogProps) {
   const t = useT();
   const locale = useLocale(localeProp);
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money =
+    currency === "INR"
+      ? formatINR
+      : (value: number) =>
+          new Intl.NumberFormat(locale, {
+            style: "currency",
+            currency,
+            maximumFractionDigits: 0,
+          }).format(value);
   const cats = Array.from(new Set(items.map((i) => i.category)));
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.lg }}>
@@ -81,9 +86,7 @@ export function EquipmentCatalog({
                       color: colorTokens.text.secondary,
                     }}
                   >
-                    {i.dayRate !== undefined
-                      ? `${money.format(i.dayRate)} / day`
-                      : "Rate on request"}
+                    {i.dayRate !== undefined ? `${money(i.dayRate)} / day` : "Rate on request"}
                   </span>
                   <span>
                     <Badge

@@ -20,7 +20,7 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["primary", "secondary", "tertiary", "danger"] as const)(
+  it.each(["primary", "secondary", "tertiary", "ghost", "danger"] as const)(
     "renders the %s variant without throwing",
     (variant) => {
       render(<Button variant={variant}>{variant}</Button>);
@@ -28,15 +28,21 @@ describe("Button", () => {
     }
   );
 
-  it("keeps the Film OS button system to primary and secondary visual treatments", () => {
+  it("supports primary, secondary, and ghost Film OS action treatments", () => {
     const { rerender } = render(<Button variant="secondary">Secondary</Button>);
     const secondary = screen.getByRole("button", { name: "Secondary" });
     const secondaryStyle = declaredStyle(secondary);
     expect(secondaryStyle.backgroundColor).toBe(colorTokens.background.secondary);
+    rerender(<Button variant="ghost">Ghost</Button>);
+    const ghost = declaredStyle(screen.getByRole("button", { name: "Ghost" }));
+    expect(ghost.backgroundColor).toBe("transparent");
+    expect(ghost.color).toBe(colorTokens.interactive.primary);
     for (const variant of ["tertiary", "danger"] as const) {
       rerender(<Button variant={variant}>{`Legacy ${variant}`}</Button>);
       const legacyVariant = screen.getByRole("button", { name: `Legacy ${variant}` });
-      expect(declaredStyle(legacyVariant).backgroundColor).toBe(secondaryStyle.backgroundColor);
+      expect(declaredStyle(legacyVariant).backgroundColor).toBe(
+        variant === "tertiary" ? "transparent" : secondaryStyle.backgroundColor
+      );
     }
   });
 

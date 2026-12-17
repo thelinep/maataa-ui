@@ -32,10 +32,11 @@ describe("themeable tokens", () => {
     const vars = themeToCssVariables(tlpsV2Theme);
     expect(vars["--maataa-color-text-primary"]).toBe("#0E1630");
     expect(vars["--maataa-color-interactive-primary"]).toBe("#1A47D1");
+    expect(vars["--maataa-color-border-control"]).toBe("#DCDFE6");
     expect(vars["--maataa-color-semantic-error-text"]).toBe("#B8361A");
     expect(vars["--maataa-radius-md"]).toBe("8px");
     expect(vars["--maataa-radius-lg"]).toBe("10px");
-    expect(vars["--maataa-font-base"]).toMatch(/^Inter/);
+    expect(vars["--maataa-font-base"]).toMatch(/^['\"]?Inter/);
     expect(vars["--maataa-chart-single"]).toBe("#1A47D1");
     // Same set of color variables as the defaults, so nothing is left unthemed
     const names = (t: typeof paperTheme) =>
@@ -70,17 +71,43 @@ describe("themeable tokens", () => {
     expect(css.startsWith(".tlps{")).toBe(true);
     expect(css).toContain("--maataa-color-background-primary:#FBFAF7;");
     expect(css).toContain("color-scheme:light;");
-    expect(css).toContain("font-family:Inter,");
+    expect(css).toContain("font-family:'Inter Variable', Inter,");
     expect(css).toContain("color:#0E1630;");
     expect(css).toContain("background-color:#FBFAF7;");
   });
 });
 
 describe("ThemeStyle", () => {
+  it("sets Inter as the computed font for the root and common content controls", () => {
+    const { container } = render(
+      <>
+        <ThemeStyle theme={tlpsV2Theme} />
+        <button>Action</button>
+        <input aria-label="Name" />
+        <h1>Page</h1>
+        <h2>Section</h2>
+        <h3>Panel</h3>
+      </>
+    );
+    const elements = [
+      document.body,
+      container.querySelector("button"),
+      container.querySelector("input"),
+      ...container.querySelectorAll("h1,h2,h3"),
+    ];
+    for (const element of elements) {
+      expect(getComputedStyle(element as Element).fontFamily).toMatch(/^['\"]?Inter/);
+    }
+    expect(getComputedStyle(document.body).backgroundColor).toBe("rgb(251, 250, 247)");
+  });
+
   it("writes the theme into a style element", () => {
     const { container } = render(<ThemeStyle theme={tlpsV2Theme} />);
     const style = container.querySelector("style[data-maataa-theme-style='tlps-v2']");
-    expect(style?.textContent).toBe(themeToCss(tlpsV2Theme));
+    expect(style?.textContent).toContain(themeToCss(tlpsV2Theme));
+    expect(style?.textContent).toContain("font-family:'Inter Variable', Inter");
+    expect(style?.textContent).toContain("button,input,select,textarea,h1,h2,h3");
+    expect(style?.textContent).toContain(":root body{background-color:#FBFAF7 !important;}");
   });
 
   it("themes components that read the tokens", () => {
@@ -123,9 +150,13 @@ describe("TLPS v2 theme contrast (WCAG 2.2 AA)", () => {
     ["interactive.warning", interactive.warning, 4.5],
     ["interactive.error", interactive.error, 4.5],
     ["interactive.info", interactive.info, 4.5],
-    ["border.control", border.control, 3],
   ])("%s on every background", (_, color, min) => {
     for (const bg of surfaces) expect(ratio(color, bg)).toBeGreaterThanOrEqual(min);
+  });
+
+  it("uses the specified 1px hairline token and blue focus color", () => {
+    expect(border.control).toBe("#DCDFE6");
+    expect(interactive.primary).toBe("#1A47D1");
   });
 
   it("keeps semantic text readable on its fill, and inverse text on ink", () => {

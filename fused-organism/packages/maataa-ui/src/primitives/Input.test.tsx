@@ -93,17 +93,19 @@ describe("Input accessibility and form-library wiring", () => {
     );
   });
 
-  it("chains onBlur/onFocus instead of replacing its own handlers", () => {
+  it("keeps a neutral 1px border on focus and chains caller handlers", () => {
     const onBlur = vi.fn();
     const onFocus = vi.fn();
     render(<Input label="Email" onBlur={onBlur} onFocus={onFocus} />);
     const input = screen.getByRole("textbox", { name: "Email" });
     fireEvent.focus(input);
-    const focusedBorder = declaredStyle(input).border;
+    expect(declaredStyle(input).border).toMatch(/^1px solid var\(--maataa-color-border-control/);
+    const restingBorder = declaredStyle(input).border;
     fireEvent.blur(input);
     expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
-    // Own focus styling still toggles back after blur.
-    expect(declaredStyle(input).border).not.toBe(focusedBorder);
+    expect(declaredStyle(input).border).toBe(restingBorder);
+    expect(declaredStyle(input).boxShadow).toBe("");
+    expect(input).toHaveAttribute("data-maataa-control");
   });
 });

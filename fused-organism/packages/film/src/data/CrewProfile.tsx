@@ -16,6 +16,7 @@ import { CrewMemberAvatar, type CrewHealthMark } from "./CrewMemberAvatar";
 import { CrewIdCard, departmentColor, type CrewPerson, type EmergencyContact } from "./CrewIdCard";
 import { PRODUCTION_DEPARTMENTS } from "./departments";
 import { StarRating } from "@maataa/ui/data";
+import { formatINR } from "@maataa/ui/data";
 
 export interface CrewCredit {
   title: string;
@@ -163,11 +164,13 @@ export function CrewProfile({
   });
   const date = (d: Date) => d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const money = (r: CrewRate) =>
-    new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: r.currency ?? "INR",
-      maximumFractionDigits: 0,
-    }).format(r.amount);
+    r.currency === "INR" || !r.currency
+      ? formatINR(r.amount)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency: r.currency ?? "INR",
+          maximumFractionDigits: 0,
+        }).format(r.amount);
   const dept = (PRODUCTION_DEPARTMENTS as readonly string[]).includes(person.department)
     ? t(person.department)
     : person.department;

@@ -18,6 +18,11 @@ export interface BarChartProps {
   /** X-axis category labels, same length as each series' `data`. */
   categories: string[];
 
+  /** Visible chart title. */
+  title?: string;
+  /** Unit printed on the vertical axis, such as `₹ L`. */
+  unit?: string;
+
   width?: number;
   height?: number;
 
@@ -54,6 +59,8 @@ export const BarChart = React.forwardRef<SVGSVGElement, BarChartProps>(
     {
       series,
       categories,
+      title,
+      unit,
       width = 480,
       height = 240,
       valueFormatter = String,
@@ -106,18 +113,34 @@ export const BarChart = React.forwardRef<SVGSVGElement, BarChartProps>(
     };
 
     return (
-      <div className={className} style={style}>
+      <div className={className} style={{ display: "grid", gap: 8, ...style }}>
+        {title && <h3 style={{ margin: 0, color: colorTokens.text.primary }}>{title}</h3>}
         <svg
           ref={ref}
           width={width}
           height={height}
           viewBox={`0 0 ${width} ${height}`}
           role="img"
-          aria-label={t("Bar chart with {count} series over {count2} categories", {
-            count: series.length,
-            count2: categories.length,
-          })}
+          aria-label={`${title ? `${title}. ` : ""}${t(
+            "Bar chart with {count} series over {count2} categories",
+            {
+              count: series.length,
+              count2: categories.length,
+            }
+          )}${unit ? `. ${t("Vertical axis unit")}: ${unit}.` : ""}`}
         >
+          {unit && (
+            <text
+              x={12}
+              y={height / 2}
+              transform={`rotate(-90 12 ${height / 2})`}
+              textAnchor="middle"
+              fontSize={typographyTokens.fontSize.xs}
+              fill={colorTokens.text.secondary}
+            >
+              {unit}
+            </text>
+          )}
           {ticks.map((tick) => {
             const y = yFor(tick);
             return (

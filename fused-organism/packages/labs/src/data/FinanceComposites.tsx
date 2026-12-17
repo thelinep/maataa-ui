@@ -6,11 +6,11 @@
  * RewardTierCard and AudienceRecommendationMeter
  */
 
-import { englishT, useLocale, useT, type TranslateFn } from "@maataa/ui/i18n";
+import { useLocale, useT, type TranslateFn } from "@maataa/ui/i18n";
 import React, { useRef } from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "@maataa/ui/tokens";
 import { VisuallyHidden } from "@maataa/ui/primitives";
-import { chartColor } from "@maataa/ui/data";
+import { chartColor, formatINR } from "@maataa/ui/data";
 
 const card: React.CSSProperties = {
   border: `1px solid ${colorTokens.border.primary}`,
@@ -22,16 +22,11 @@ const card: React.CSSProperties = {
   gap: spacingTokens.xs,
   minWidth: 0,
 };
-const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
-/** ₹ in lakh/crore words for large numbers */
-export function inrShort(n: number, t: TranslateFn = englishT): string {
-  const a = Math.abs(n);
-  if (a >= 1e7)
-    return t("₹{amount} crore", {
-      amount: (n / 1e7).toFixed(a >= 1e8 ? 0 : 2).replace(/\.?0+$/, ""),
-    });
-  if (a >= 1e5) return t("₹{amount} lakh", { amount: (n / 1e5).toFixed(1).replace(/\.0$/, "") });
-  return inr(n);
+const inr = (n: number) => formatINR(n);
+/** Compatibility name for existing labs consumers; all formatting is shared. */
+export function inrShort(n: number, _t?: TranslateFn): string {
+  void _t;
+  return formatINR(n, { compact: true });
 }
 
 /* ───────────────────────── CostDriverRow ───────────────────────── */
@@ -49,7 +44,7 @@ export interface CostDriver {
 /**
  * CostDriverRow
  * Ranked list of what drives the budget, each with its share as a bar and
- * the change since the last version in words ("up ₹2 lakh").
+ * the change since the last version in words ("↑ ₹2 L over plan").
  */
 export function CostDriverRow({
   drivers,
@@ -718,7 +713,7 @@ export interface Investor {
   nextStep?: string;
 }
 
-/** Investor pipeline as a table: stage in words, ticket in ₹ lakh/crore. */
+/** Investor pipeline as a table: stage in words, ticket in compact INR units. */
 export function InvestorRow({ investors, label: labelProp }: { investors: Investor[]; label?: string }) {
   const t = useT();
   const label = labelProp ?? t("Investors");

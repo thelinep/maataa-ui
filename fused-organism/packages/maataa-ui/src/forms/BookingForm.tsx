@@ -8,6 +8,7 @@ import React, { useId, useState } from "react";
 import { Button } from "../primitives/Button";
 import { AvailabilityCalendar, type DateRangeValue } from "./AvailabilityCalendar";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { formatINR } from "../data/formatINR";
 
 export interface BookingValues {
   start: Date;
@@ -66,11 +67,14 @@ export function BookingForm({
   const days = range.start
     ? Math.round(((range.end ?? range.start).getTime() - range.start.getTime()) / 86_400_000) + 1
     : 0;
-  const money = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = (value: number) =>
+    currency.toUpperCase() === "INR"
+      ? formatINR(value)
+      : new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency,
+          maximumFractionDigits: 0,
+        }).format(value);
   return (
     <form
       noValidate
@@ -114,7 +118,7 @@ export function BookingForm({
             style={{
               width: 100,
               padding: 8,
-              border: `2px solid ${colorTokens.border.control}`,
+              border: `1px solid ${colorTokens.border.control}`,
               borderRadius: 6,
               font: "inherit",
             }}
@@ -129,7 +133,7 @@ export function BookingForm({
           aria-describedby={error ? `${id}-e` : undefined}
           style={{
             padding: 8,
-            border: `2px solid ${colorTokens.border.control}`,
+            border: `1px solid ${colorTokens.border.control}`,
             borderRadius: 6,
             font: "inherit",
             fontWeight: 400,
@@ -144,7 +148,7 @@ export function BookingForm({
           placeholder="e.g. 12, 14A"
           style={{
             padding: 8,
-            border: `2px solid ${colorTokens.border.control}`,
+            border: `1px solid ${colorTokens.border.control}`,
             borderRadius: 6,
             font: "inherit",
             fontWeight: 400,
@@ -158,9 +162,9 @@ export function BookingForm({
                 days,
                 "Estimate: {count} day × {qty} × {rate} = {total}",
                 "Estimate: {count} days × {qty} × {rate} = {total}",
-                { qty, rate: money.format(dayRate), total: money.format(days * qty * dayRate) }
+                { qty, rate: money(dayRate), total: money(days * qty * dayRate) }
               )
-            : t("Day rate {rate}", { rate: money.format(dayRate) })}
+            : t("Day rate {rate}", { rate: money(dayRate) })}
         </div>
       )}
       {error && (

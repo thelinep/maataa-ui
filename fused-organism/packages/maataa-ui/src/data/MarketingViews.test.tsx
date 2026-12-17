@@ -22,7 +22,7 @@ describe("MarketingCampaignCard", () => {
       />
     );
     expect(screen.getByRole("article", { name: "Trailer launch" })).toHaveTextContent(
-      "over budget"
+      "↑ over plan"
     );
     expect(screen.getByText("1.2 M")).toBeInTheDocument();
   });
