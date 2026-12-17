@@ -1,21 +1,17 @@
 .maataa-shell {
-  --shell-ink: #17201f;
-  --shell-muted: #586362;
+  --shell-ink: #0e1630;
+  --shell-muted: #4a5168;
   --shell-paper: #fff;
-  --shell-page: #f6f7f4;
-  --shell-border: #d8ded9;
-  --shell-green: #0d5b50;
-  --shell-focus: #0969da;
+  --shell-page: #fbfaf7;
+  --shell-border: #dcdfE6;
+  --shell-blue: #1a47d1;
+  --shell-focus: #1a47d1;
   /* Where the person is: the current rail item and its area heading. */
-  --shell-current-bg: color-mix(in srgb, var(--shell-ink) 8%, transparent);
-  --shell-current-mark: var(--shell-green);
+  --shell-current-bg: #eaf0fd;
+  --shell-current-mark: var(--shell-blue);
   color: var(--shell-ink);
   background: var(--shell-page);
-  font:
-    14px/1.45 system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
+  font: 14px/1.45 var(--maataa-font-base, Inter, ui-sans-serif, system-ui, sans-serif);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -61,14 +57,15 @@
   align-items: center;
   gap: 12px;
   padding: 0 16px;
-  background: #202326;
-  color: #fff;
+  background: var(--shell-paper);
+  color: var(--shell-ink);
   border-bottom: 1px solid var(--shell-border);
   position: relative;
   z-index: 5;
 }
 .maataa-shell__brand {
   font-weight: 750;
+  color: var(--shell-ink);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -81,7 +78,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #fff;
+  color: var(--shell-muted);
   font-size: 12px;
 }
 .maataa-shell__switchers select {
@@ -101,8 +98,8 @@
 .maataa-shell__top-actions > button {
   min-height: 44px;
   border: 1px solid var(--shell-border);
-  background: #202326;
-  color: #fff;
+  background: var(--shell-paper);
+  color: var(--shell-ink);
   border-radius: 5px;
   padding: 5px 10px;
   white-space: nowrap;
@@ -113,8 +110,8 @@
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--shell-border);
-  background: #202326;
-  color: #fff;
+  background: var(--shell-paper);
+  color: var(--shell-ink);
   border-radius: 5px;
   padding: 5px 10px;
   white-space: nowrap;
@@ -151,13 +148,13 @@
   min-width: 0;
 }
 .maataa-shell__rail {
-  width: 232px;
-  flex: 0 0 232px;
+  width: 240px;
+  flex: 0 0 240px;
   display: flex;
   flex-direction: column;
   background: var(--shell-paper);
   border-right: 1px solid var(--shell-border);
-  min-height: calc(100dvh - 48px);
+  min-height: calc(100dvh - 56px);
 }
 .maataa-shell__rail.is-compact,
 .maataa-shell__rail.is-collapsed {
@@ -173,8 +170,8 @@
 .maataa-shell__nav {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 12px;
+  gap: 8px;
+  padding: 12px 10px;
   min-width: 0;
 }
 .maataa-shell__nav-area h2 {
@@ -186,7 +183,32 @@
 }
 .maataa-shell__nav-group {
   display: grid;
-  gap: 3px;
+  gap: 2px;
+}
+.maataa-shell__nav-group-toggle {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.maataa-shell__nav-group-toggle:hover,
+.maataa-shell__nav-group-toggle[aria-expanded="true"] {
+  color: var(--shell-ink);
+}
+.maataa-shell__nav-group-items {
+  display: grid;
+  gap: 2px;
 }
 .maataa-shell__nav-group h3 {
   font-size: 12px;
@@ -200,19 +222,20 @@
   align-items: center;
   gap: 10px;
   padding: 6px 9px;
-  border-radius: 5px;
+  border-radius: 8px;
   text-decoration: none;
   white-space: nowrap;
 }
 .maataa-shell__nav-link:hover,
 .maataa-shell__nav-link:focus-visible {
-  background: #edf3f0;
+  background: #f2f4f9;
 }
 .maataa-shell__nav-link[aria-current="page"] {
   background: var(--shell-current-bg);
   box-shadow: inset 3px 0 0 var(--shell-current-mark);
   color: var(--shell-ink);
-  font-weight: 600;
+  color: var(--shell-blue);
+  font-weight: 650;
 }
 .maataa-shell__nav-area[data-current="true"] > h2 {
   background: var(--shell-current-bg);
@@ -233,7 +256,7 @@
 .maataa-shell__badge {
   margin-left: auto;
   background: #e7f2ef;
-  color: var(--shell-green);
+  color: var(--shell-blue);
   padding: 0 6px;
   border-radius: 10px;
   font-size: 12px;
@@ -244,8 +267,8 @@
 }
 .maataa-shell__rail.is-compact .maataa-shell__nav-area h2,
 .maataa-shell__rail.is-collapsed .maataa-shell__nav-area h2,
-.maataa-shell__rail.is-compact .maataa-shell__nav-group h3,
-.maataa-shell__rail.is-collapsed .maataa-shell__nav-group h3,
+.maataa-shell__rail.is-compact .maataa-shell__nav-group-toggle,
+.maataa-shell__rail.is-collapsed .maataa-shell__nav-group-toggle,
 .maataa-shell__rail.is-compact .maataa-shell__nav-label,
 .maataa-shell__rail.is-collapsed .maataa-shell__nav-label,
 .maataa-shell__rail.is-compact .maataa-shell__badge,
@@ -329,8 +352,8 @@
   padding: 5px 10px;
 }
 .maataa-shell__page-actions button[data-primary="true"] {
-  background: var(--shell-ink);
-  border-color: var(--shell-ink);
+  background: var(--shell-blue);
+  border-color: var(--shell-blue);
   color: white;
 }
 .maataa-shell__main {
@@ -443,7 +466,7 @@
   font-size: 13px;
 }
 .maataa-shell__production-menu-panel a:hover {
-  background: #edf3f0;
+  background: #f2f4f9;
 }
 .maataa-shell__topstrip > .maataa-shell__pagebar-slot {
   flex: 1 1 auto;
@@ -538,10 +561,108 @@
   text-underline-offset: 6px;
 }
 .maataa-shell--top .maataa-shell__workspace {
-  min-height: calc(100dvh - 92px);
+  min-height: calc(100dvh - 100px);
 }
 .maataa-shell__bottom {
   display: none;
+}
+.maataa-shell__bottom button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.maataa-shell__bottom button span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.maataa-shell__bottom :is(a, button)[aria-current="page"] {
+  color: var(--shell-blue);
+  font-weight: 700;
+}
+.maataa-shell__mobile-more-scrim {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: #0e163066;
+}
+.maataa-shell__mobile-more {
+  width: 100%;
+  max-height: min(82dvh, 720px);
+  overflow: auto;
+  border-radius: 16px 16px 0 0;
+  background: var(--shell-paper);
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 36px #0e163033;
+}
+.maataa-shell__mobile-more-grip {
+  width: 36px;
+  height: 4px;
+  margin: 2px auto 12px;
+  border-radius: 4px;
+  background: var(--shell-border);
+}
+.maataa-shell__mobile-more > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 8px;
+}
+.maataa-shell__mobile-more h2,
+.maataa-shell__mobile-more h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.maataa-shell__mobile-more > header button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 24px;
+}
+.maataa-shell__mobile-more nav section {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--shell-border);
+}
+.maataa-shell__mobile-more nav h3 {
+  padding: 4px 8px;
+  color: var(--shell-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.maataa-shell__mobile-more nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.maataa-shell__mobile-more nav a > span:first-child {
+  width: 24px;
+  color: var(--shell-muted);
+}
+.maataa-shell__mobile-more nav a[aria-current="page"] {
+  color: var(--shell-blue);
+  background: var(--shell-current-bg);
+  font-weight: 650;
 }
 .maataa-shell__mobile-toggle,
 .maataa-shell__mobile-panel {
@@ -586,7 +707,7 @@
 }
 .maataa-shell__palette [role="option"]:hover,
 .maataa-shell__palette [role="option"]:focus {
-  background: #edf3f0;
+  background: #f2f4f9;
 }
 .maataa-shell__intro-open {
   min-height: 44px;
@@ -610,7 +731,7 @@
 .maataa-shell__intro p:first-child {
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--shell-green);
+  color: var(--shell-blue);
 }
 @media (max-width: 767px) {
   .maataa-shell {
@@ -702,11 +823,12 @@
   .maataa-shell__bottom {
     position: fixed;
     z-index: 35;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    min-width: 0;
     box-sizing: border-box;
-    width: auto;
-    max-width: 100%;
+    inline-size: 100dvw;
+    max-inline-size: 100dvw;
     bottom: 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -718,7 +840,7 @@
   .maataa-shell__bottom[hidden] {
     display: none;
   }
-  .maataa-shell__bottom a {
+  .maataa-shell__bottom :is(a, button) {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -730,7 +852,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .maataa-shell__bottom a span:last-child {
+  .maataa-shell__bottom :is(a, button) span:last-child {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -769,7 +891,7 @@
     display: block;
     position: fixed;
     z-index: 45;
-    inset: 48px 0 0;
+    inset: 56px 0 0;
     background: var(--shell-paper);
     overflow: auto;
   }

@@ -1,5 +1,17 @@
 # @maataa/shell
 
+## 0.1.0-alpha.22
+
+### Patch Changes
+
+- Size the mobile bottom bar to the dynamic viewport so wide route content cannot widen the fixed navigation.
+
+## 0.1.0-alpha.21
+
+### Patch Changes
+
+- Keep the mobile bottom navigation constrained to the viewport when its shell contains wider work surfaces.
+
 ## 0.1.0-alpha.20
 
 ### Patch Changes

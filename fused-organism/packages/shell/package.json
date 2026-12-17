@@ -1,6 +1,6 @@
 {
   "name": "@maataa/shell",
-  "version": "0.1.0-alpha.20",
+  "version": "0.1.0-alpha.22",
   "description": "Product-neutral responsive application shell for MAATAA products",
   "license": "Apache-2.0",
   "type": "module",

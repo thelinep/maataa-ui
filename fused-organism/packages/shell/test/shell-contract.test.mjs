@@ -106,6 +106,14 @@ test("production strip never clips its open group menus", async () => {
   assert.match(css, /\.maataa-shell__production-menu-panel \{[^}]*position: absolute/);
 });
 
+test("mobile bottom navigation can shrink below its min-content width", async () => {
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const mobile = /@media \(max-width: 767px\) \{([\s\S]*?)\.maataa-shell__bottom \{([^}]*)\}/.exec(css)?.[2] ?? "";
+  assert.match(mobile, /min-width:\s*0\s*;/);
+  assert.match(mobile, /inline-size:\s*100dvw\s*;/);
+  assert.match(mobile, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+});
+
 test("shell link colour never outranks a product link-button class", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");

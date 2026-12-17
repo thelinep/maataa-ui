@@ -18,6 +18,8 @@ export interface NavItem {
   badge?: string | number;
   requiredRole?: string;
   current?: boolean;
+  /** Action item (for example the mobile More button) instead of a navigation link. */
+  onSelect?: () => void;
   children?: NavItem[];
 }
 export interface NavGroup {
@@ -108,6 +110,8 @@ export interface ShellLabels {
   morePageActions: string;
   helperPanel: string;
   mobileNavigation: string;
+  more: string;
+  moreNavigation: string;
   commandPaletteTitle: string;
   searchCommands: string;
   commands: string;
@@ -141,6 +145,8 @@ export const DEFAULT_SHELL_LABELS: ShellLabels = {
   morePageActions: "More page actions",
   helperPanel: "Helper panel",
   mobileNavigation: "Mobile navigation",
+  more: "More",
+  moreNavigation: "More navigation",
   commandPaletteTitle: "Go to or do…",
   searchCommands: "Search commands",
   commands: "Commands",
@@ -245,8 +251,10 @@ export function ShellFrame({
     setHelperOpen(preferences.helperOpen);
   }, [preferences.helperOpen]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
+  const mobileMoreTrigger = useRef<HTMLButtonElement>(null);
   const paletteTrigger = useRef<HTMLButtonElement>(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   useEffect(() => {
@@ -290,14 +298,25 @@ export function ShellFrame({
         setMenuOpen(false);
         menuButton.current?.focus();
       }
+      if (event.key === "Escape" && mobileMoreOpen) {
+        setMobileMoreOpen(false);
+        mobileMoreTrigger.current?.focus();
+      }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [menuOpen, mobileOpen]);
+  }, [menuOpen, mobileOpen, mobileMoreOpen]);
   const visibleActions = actions;
   const allItems = navModel.areas.flatMap((area) => area.groups.flatMap((group) => group.items));
   const activeItems = mobileItems ?? allItems.slice(0, 5);
   const mode = preferences.mode;
+  const currentGroupId = navModel.areas
+    .flatMap((area) => area.groups)
+    .find((group) => group.items.some((item) => item.current))?.id;
+  const [openNavGroupId, setOpenNavGroupId] = useState<string | undefined>(currentGroupId);
+  useEffect(() => {
+    if (currentGroupId) setOpenNavGroupId(currentGroupId);
+  }, [currentGroupId]);
   const nav = (
     <nav className={`maataa-shell__nav maataa-shell__nav--${mode}`} aria-label={labels.primaryNavigation}>
       {navModel.areas.map((area) => (
@@ -308,27 +327,51 @@ export function ShellFrame({
           data-current={areaIsCurrent(area) ? "true" : undefined}
         >
           <h2>{area.label}</h2>
-          {area.groups.map((group) => (
-            <div className="maataa-shell__nav-group" key={group.id}>
-              {group.label && <h3>{group.label}</h3>}
-              {group.items.map((item) => (
-                <a
-                  className="maataa-shell__nav-link"
-                  href={item.href}
-                  key={item.id}
-                  aria-label={item.label}
-                  aria-current={item.current ? "page" : undefined}
-                  title={mode === "compact" ? item.label : undefined}
-                >
-                  <span className="maataa-shell__nav-icon" aria-hidden="true">
-                    {item.icon ?? "•"}
-                  </span>
-                  <span className="maataa-shell__nav-label">{item.label}</span>
-                  {item.badge != null && <span className="maataa-shell__badge">{item.badge}</span>}
-                </a>
-              ))}
-            </div>
-          ))}
+          {area.groups.map((group) => {
+            const groupLabel = group.label ?? ((area.key ?? area.label) === "Production" ? group.key : undefined);
+            const expanded = groupLabel ? openNavGroupId === group.id : true;
+            const itemsVisible = mode === "compact" || expanded;
+            return (
+              <div className="maataa-shell__nav-group" key={group.id}>
+                {groupLabel && (
+                  <button
+                    className="maataa-shell__nav-group-toggle"
+                    type="button"
+                    aria-expanded={mode === "compact" ? undefined : expanded}
+                    aria-controls={`shell-nav-group-${group.id}`}
+                    aria-label={groupLabel}
+                    title={mode === "compact" ? groupLabel : undefined}
+                    onClick={() => {
+                      if (mode !== "compact") setOpenNavGroupId((current) => (current === group.id ? undefined : group.id));
+                    }}
+                  >
+                    <span>{groupLabel}</span>
+                    {mode !== "compact" && <span aria-hidden="true">{expanded ? "⌃" : "⌄"}</span>}
+                  </button>
+                )}
+                {itemsVisible && (
+                  <div id={`shell-nav-group-${group.id}`} className="maataa-shell__nav-group-items">
+                    {group.items.map((item) => (
+                      <a
+                        className="maataa-shell__nav-link"
+                        href={item.href}
+                        key={item.id}
+                        aria-label={item.label}
+                        aria-current={item.current ? "page" : undefined}
+                        title={mode === "compact" ? item.label : undefined}
+                      >
+                        <span className="maataa-shell__nav-icon" aria-hidden="true">
+                          {item.icon ?? "•"}
+                        </span>
+                        <span className="maataa-shell__nav-label">{item.label}</span>
+                        {item.badge != null && <span className="maataa-shell__badge">{item.badge}</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </section>
       ))}
     </nav>
@@ -474,7 +517,21 @@ export function ShellFrame({
         </div>
         <ShellHelperPanel open={helperOpen}>{helper ?? <p>{labels.helpForThisPage}</p>}</ShellHelperPanel>
       </div>
-      <ShellBottomBar items={activeItems} hidden={keyboardOpen} />
+      <ShellBottomBar
+        items={activeItems.map((item) =>
+          item.id === "more" && !item.onSelect ? { ...item, onSelect: () => setMobileMoreOpen(true) } : item,
+        )}
+        hidden={keyboardOpen}
+        moreTriggerRef={mobileMoreTrigger}
+      />
+      <ShellMobileMore
+        open={mobileMoreOpen}
+        areas={navModel.areas}
+        onClose={() => {
+          setMobileMoreOpen(false);
+          mobileMoreTrigger.current?.focus();
+        }}
+      />
       <ShellCommandPalette
         open={paletteOpen}
         onClose={() => {
@@ -810,17 +867,84 @@ export function ShellHelperPanel({ open, children }: { open: boolean; children?:
     </aside>
   );
 }
-export function ShellBottomBar({ items, hidden = false }: { items: NavItem[]; hidden?: boolean }) {
+export function ShellBottomBar({
+  items,
+  hidden = false,
+  moreTriggerRef,
+}: {
+  items: NavItem[];
+  hidden?: boolean;
+  moreTriggerRef?: React.RefObject<HTMLButtonElement>;
+}) {
   const labels = useShellLabels();
   return (
     <nav className="maataa-shell__bottom" aria-label={labels.mobileNavigation} hidden={hidden}>
-      {items.slice(0, 5).map((item) => (
-        <a href={item.href} key={item.id}>
-          <span aria-hidden="true">{item.icon ?? "•"}</span>
-          <span>{item.label}</span>
-        </a>
-      ))}
+      {items.slice(0, 5).map((item) =>
+        item.onSelect ? (
+          <button
+            ref={item.id === "more" ? moreTriggerRef : undefined}
+            type="button"
+            key={item.id}
+            aria-haspopup={item.id === "more" ? "dialog" : undefined}
+            onClick={item.onSelect}
+          >
+            <span aria-hidden="true">{item.icon ?? "•"}</span>
+            <span>{item.label}</span>
+          </button>
+        ) : (
+          <a href={item.href} key={item.id} aria-current={item.current ? "page" : undefined}>
+            <span aria-hidden="true">{item.icon ?? "•"}</span>
+            <span>{item.label}</span>
+          </a>
+        ),
+      )}
     </nav>
+  );
+}
+
+function ShellMobileMore({
+  open,
+  areas,
+  onClose,
+}: {
+  open: boolean;
+  areas: NavArea[];
+  onClose: () => void;
+}) {
+  const labels = useShellLabels();
+  if (!open) return null;
+  return (
+    <div className="maataa-shell__mobile-more-scrim" role="presentation" onMouseDown={onClose}>
+      <section
+        className="maataa-shell__mobile-more"
+        role="dialog"
+        aria-modal="true"
+        aria-label={labels.moreNavigation}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="maataa-shell__mobile-more-grip" aria-hidden="true" />
+        <header>
+          <h2>{labels.more}</h2>
+          <button type="button" onClick={onClose} aria-label={labels.close}>
+            ×
+          </button>
+        </header>
+        <nav aria-label={labels.moreNavigation}>
+          {areas.map((area) => (
+            <section key={area.id} aria-label={area.label}>
+              <h3>{area.label}</h3>
+              {area.groups.flatMap((group) => group.items).map((item) => (
+                <a href={item.href} key={item.id} aria-current={item.current ? "page" : undefined} onClick={onClose}>
+                  <span aria-hidden="true">{item.icon ?? "•"}</span>
+                  <span>{item.label}</span>
+                  {item.badge != null && <span className="maataa-shell__badge">{item.badge}</span>}
+                </a>
+              ))}
+            </section>
+          ))}
+        </nav>
+      </section>
+    </div>
   );
 }
 export function ShellCommandPalette({

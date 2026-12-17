@@ -142,13 +142,13 @@ for (const product of products)
                   ? 0
                   : 64
                 : mode === "rail"
-                  ? 232
+                  ? 240
                   : mode === "compact"
                     ? 64
                     : 0;
           assert.ok(
             pageFacts.mainContentWidth >= viewport.width - railWidth - 48,
-            "main content keeps the viewport width after the rail and page padding",
+            `main content keeps the viewport width after the rail and page padding (content=${pageFacts.mainContentWidth}, viewport=${viewport.width}, rail=${railWidth})`,
           );
           assert.ok(pageFacts.noActionOverlap, "page actions do not overlap");
           pageFacts.csp = (await response?.headerValue("content-security-policy")) ?? "";
