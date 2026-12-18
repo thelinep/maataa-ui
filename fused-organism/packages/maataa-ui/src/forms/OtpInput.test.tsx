@@ -5,7 +5,7 @@ import { useState } from "react";
 import { OtpInput } from "./OtpInput";
 
 describe("OtpInput", () => {
-  it("is one field with one-time-code autofill, strips separators and completes", async () => {
+  it("keeps one accessible autofill field while showing one cell per digit", async () => {
     const user = userEvent.setup();
     const done = vi.fn();
     function H() {
@@ -15,9 +15,13 @@ describe("OtpInput", () => {
     render(<H />);
     const input = screen.getByLabelText("Verification code");
     expect(input).toHaveAttribute("autocomplete", "one-time-code");
+    expect(document.querySelectorAll(".maataa-otp-cell")).toHaveLength(6);
     await user.click(input);
     await user.paste("123-4");
     expect(input).toHaveAccessibleDescription(/4 of 6 digits/);
+    expect(document.querySelectorAll(".maataa-otp-cell")).toHaveLength(6);
+    expect(document.querySelectorAll(".maataa-otp-cell")[0]).toHaveTextContent("1");
+    expect(document.querySelectorAll(".maataa-otp-cell")[3]).toHaveTextContent("4");
     await user.type(input, "56");
     expect(done).toHaveBeenCalledWith("123456");
   });

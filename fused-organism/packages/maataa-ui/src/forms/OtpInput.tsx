@@ -1,7 +1,7 @@
 /**
  * @maataa/ui/forms/OtpInput
- * One-time code entry as ONE field (not one box per digit), so paste, SMS
- * autofill and screen readers all work
+ * One-time code entry with a single accessible input under a six-cell visual
+ * presentation, so paste, SMS autofill and screen readers all work.
  */
 
 import { useT } from "../i18n/LocaleProvider";
@@ -48,6 +48,7 @@ export function OtpInput({
   const t = useT();
   const label = labelProp ?? t("Verification code");
   const [wait, setWait] = useState(onResend ? resendAfterSeconds : 0);
+  const [focused, setFocused] = useState(false);
   useEffect(() => {
     if (wait <= 0) return undefined;
     const t = setTimeout(() => setWait((w) => w - 1), 1000);
@@ -73,36 +74,77 @@ export function OtpInput({
     >
       {(ids) => (
         <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
-          <input
-            id={ids.id}
-            value={value}
-            onChange={(e) => {
-              const v = clean(e.target.value);
-              onChange(v);
-              if (v.length === length) onComplete?.(v);
-            }}
-            inputMode={alphanumeric ? "text" : "numeric"}
-            autoComplete="one-time-code"
-            autoCapitalize="characters"
-            spellCheck={false}
-            maxLength={length + 8}
-            autoFocus={autoFocus}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={[ids.describedBy, `${ids.id}-count`].filter(Boolean).join(" ")}
+          <div
+            className="maataa-otp-cells"
+            data-invalid={error ? "true" : undefined}
             style={{
-              width: `${length * 1.1 + 1}em`,
-              fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-              fontSize: typographyTokens.fontSize.xl,
-              letterSpacing: "0.5em",
-              padding: "8px 0.5em",
-              minHeight: 52,
-              border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+              position: "relative",
+              display: "grid",
+              gridTemplateColumns: `repeat(${length}, minmax(0, 1fr))`,
+              gap: spacingTokens.sm,
+              maxWidth: `${length * 3.25 + (length - 1) * 0.5}rem`,
               borderRadius: 8,
-              background: colorTokens.background.primary,
-              color: colorTokens.text.primary,
-              boxSizing: "content-box",
+              outline: focused ? `2px solid ${colorTokens.interactive.primary}` : undefined,
+              outlineOffset: focused ? 2 : undefined,
             }}
-          />
+          >
+            {Array.from({ length }, (_, index) => (
+              <span
+                className="maataa-otp-cell"
+                aria-hidden="true"
+                key={index}
+                style={{
+                  display: "grid",
+                  placeItems: "center",
+                  minWidth: 0,
+                  height: 52,
+                  border: `1px solid ${error ? colorTokens.interactive.error : colorTokens.border.control}`,
+                  borderRadius: 8,
+                  background: colorTokens.background.primary,
+                  color: colorTokens.text.primary,
+                  fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                  fontSize: typographyTokens.fontSize.xl,
+                  lineHeight: 1,
+                }}
+              >
+                {value[index] ?? ""}
+              </span>
+            ))}
+            <input
+              id={ids.id}
+              value={value}
+              onChange={(e) => {
+                const v = clean(e.target.value);
+                onChange(v);
+                if (v.length === length) onComplete?.(v);
+              }}
+              inputMode={alphanumeric ? "text" : "numeric"}
+              autoComplete="one-time-code"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={length + 8}
+              autoFocus={autoFocus}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={[ids.describedBy, `${ids.id}-count`].filter(Boolean).join(" ")}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: 1,
+                width: "100%",
+                height: "100%",
+                padding: 0,
+                border: 0,
+                opacity: 0.01,
+                cursor: "text",
+                background: "transparent",
+                color: "transparent",
+                caretColor: "transparent",
+                boxSizing: "border-box",
+              }}
+            />
+          </div>
           <span
             id={`${ids.id}-count`}
             style={{ fontSize: typographyTokens.fontSize.xs, color: colorTokens.text.secondary }}
