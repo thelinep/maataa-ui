@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.20
+
+### Patch Changes
+
+- 6c041d8: Render OTP values in six visual digit cells while preserving one accessible input for paste and one-time-code autofill.
+
 ## 1.0.0-alpha.19
 
 ### Minor Changes
