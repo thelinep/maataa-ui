@@ -1,5 +1,29 @@
 # @maataa/shell
 
+## 0.1.0-alpha.33
+
+### Patch Changes
+
+- Keep the production page bar within the 1024px top strip and render the tablet search as a single named icon control.
+
+## 0.1.0-alpha.32
+
+### Patch Changes
+
+- Hide the tablet Ask label while keeping its accessible name, and refine responsive page controls.
+
+## 0.1.0-alpha.31
+
+### Patch Changes
+
+- Hide the embedded search icon trigger on wide screens so only the full desktop search field is shown.
+
+## 0.1.0-alpha.30
+
+### Patch Changes
+
+- Collapse embedded search and Ask controls to named icons at tablet widths, while keeping workspace and production switchers readable with tooltips.
+
 ## 0.1.0-alpha.29
 
 ### Patch Changes

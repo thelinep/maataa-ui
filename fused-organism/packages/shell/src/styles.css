@@ -1006,10 +1006,11 @@
     padding-inline: 8px;
   }
   .maataa-shell__topstrip .maataa-shell__production-context {
-    flex-basis: 112px;
-    min-width: 72px;
+    flex-basis: 80px;
+    min-width: 64px;
   }
   .maataa-shell__production-groups {
+    flex: 1 1 0;
     gap: 0;
   }
   .maataa-shell__production-menu > button {
@@ -1017,8 +1018,8 @@
     font-size: 11px;
   }
   .maataa-shell__topstrip > .maataa-shell__pagebar-slot {
-    flex: 0 1 286px;
-    flex-basis: 285px;
+    flex: 0 1 360px;
+    flex-basis: 360px;
     width: auto;
     min-width: 0;
   }
@@ -1038,7 +1039,7 @@
     gap: 3px;
   }
   .maataa-shell__topstrip > .maataa-shell__pagebar-slot .page-bar-primary > button {
-    max-width: 130px;
+    max-width: 140px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1062,6 +1063,126 @@
     background: var(--shell-paper);
   }
 }
+@media (min-width: 900px) and (max-width: 1279px) {
+  .maataa-shell__topstrip > .maataa-shell__pagebar-slot {
+    flex: 0 1 405px;
+    flex-basis: 405px;
+  }
+}
+/* Embedded product top bars retain their own controls while yielding width on tablets. */
+@media (min-width: 1200px) {
+  .maataa-shell .app-topbar--embedded .atb-search-mobile-trigger {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .maataa-shell .app-topbar--embedded .atb-search {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search-icon {
+    display: none;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search > div {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    flex: none;
+    border: 0;
+    background: transparent;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search-mobile-trigger {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search-mobile-open .atb-search-mobile-trigger {
+    display: none;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search input[data-maataa-control] {
+    box-sizing: border-box;
+    visibility: hidden;
+    pointer-events: none;
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    opacity: 0;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search-mobile-open input[data-maataa-control] {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+  .maataa-shell .app-topbar--embedded .atb-search:focus-within {
+    position: absolute;
+    z-index: 60;
+    inset: 4px 8px auto;
+    display: flex;
+    width: auto;
+    max-width: none;
+    height: 40px;
+    padding: 0 8px;
+    background: var(--ink);
+  }
+  .maataa-shell .app-topbar--embedded .atb-search:focus-within input[data-maataa-control] {
+    visibility: visible;
+    pointer-events: auto;
+    width: 100%;
+    height: 40px;
+    padding-inline: 8px;
+    opacity: 1;
+  }
+  .maataa-shell .app-topbar--embedded .atb-ask {
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .maataa-shell .app-topbar--embedded .atb-ask-label {
+    display: none;
+  }
+  .maataa-shell .app-topbar--embedded .atb-ask svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+  }
+  .maataa-shell .app-topbar--embedded .atb-switch {
+    flex: 0 1 auto;
+    min-width: 44px;
+    max-width: min(220px, 22vw);
+  }
+  .maataa-shell .app-topbar--embedded .atb-switch-text {
+    display: block;
+    min-width: 0;
+    max-width: min(190px, 19vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .maataa-shell * {
     scroll-behavior: auto !important;

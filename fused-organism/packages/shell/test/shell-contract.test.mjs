@@ -189,6 +189,23 @@ test("mobile bottom navigation can shrink below its min-content width", async ()
   assert.match(mobile, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
 });
 
+test("embedded topbar collapses search and Ask to named icon controls on tablets", async () => {
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const desktop = /@media \(min-width: 1200px\) \{([^}]*(?:\n[^}]*)?)\}/.exec(css)?.[1] ?? "";
+  assert.match(desktop, /\.atb-search-mobile-trigger[\s\S]*?display:\s*none/);
+  const responsive =
+    /@media \(min-width: 768px\) and \(max-width: 1199px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
+  assert.ok(responsive, "tablet rules are scoped to the embedded product top bar");
+  assert.match(responsive, /\.atb-search-mobile-trigger[\s\S]*?width:\s*44px/);
+  assert.match(responsive, /\.atb-search-icon[\s\S]*?display:\s*none/);
+  assert.match(responsive, /\.atb-search > div[\s\S]*?background:\s*transparent/);
+  assert.match(responsive, /\.atb-search input\[data-maataa-control\][\s\S]*?visibility:\s*hidden/);
+  assert.match(responsive, /\.atb-search-mobile-open input\[data-maataa-control\][\s\S]*?visibility:\s*visible/);
+  assert.match(responsive, /\.atb-ask[\s\S]*?width:\s*44px/);
+  assert.match(responsive, /\.atb-ask-label[\s\S]*?display:\s*none/);
+  assert.match(responsive, /\.atb-switch-text[\s\S]*?text-overflow:\s*ellipsis[\s\S]*?white-space:\s*nowrap/);
+});
+
 test("mobile More navigation exposes the helper without adding it to the top bar", async () => {
   const source = await readFile(new URL("../src/index.tsx", import.meta.url), "utf8");
   assert.match(source, /className="maataa-shell__mobile-helper-toggle"[\s\S]*?aria-pressed=\{helperOpen\}[\s\S]*?labels\.toggleHelperPanel/);
