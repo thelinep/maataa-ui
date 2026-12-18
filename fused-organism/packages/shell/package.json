@@ -27,7 +27,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "peerDependencies": {
-    "@maataa/ui": "^1.0.0-alpha.20",
+    "@maataa/ui": "^1.0.0-alpha.21",
     "react": ">=18.2.0 <20",
     "react-dom": ">=18.2.0 <20"
   },

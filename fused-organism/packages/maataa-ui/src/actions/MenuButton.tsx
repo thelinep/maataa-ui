@@ -191,6 +191,8 @@ export interface MenuButtonProps {
   menuLabel?: string;
   align?: "start" | "end";
   buttonStyle?: React.CSSProperties;
+  /** Hide the default down chevron when the trigger itself communicates a menu, e.g. ⋯. */
+  showChevron?: boolean;
 }
 
 /**
@@ -204,6 +206,7 @@ export function MenuButton({
   menuLabel,
   align = "start",
   buttonStyle,
+  showChevron = true,
 }: MenuButtonProps) {
   const id = useId();
   const [open, setOpen] = useState<false | "first" | "last">(false);
@@ -233,7 +236,7 @@ export function MenuButton({
         style={{ ...baseBtn, borderRadius: 8, ...buttonStyle }}
       >
         {label}
-        <span aria-hidden="true">▾</span>
+        {showChevron && <span aria-hidden="true">▾</span>}
       </button>
       {open && (
         <MenuPopup

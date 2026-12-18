@@ -1,5 +1,15 @@
 # @maataa/testing
 
+## 0.4.2-alpha.11
+
+### Patch Changes
+
+- @maataa/adapter-sdk@0.4.2-alpha.11
+  - @maataa/contracts@0.4.2-alpha.11
+  - @maataa/control@0.4.2-alpha.11
+  - @maataa/registry@0.4.2-alpha.11
+  - @maataa/renderer@0.4.2-alpha.11
+
 ## 0.4.2-alpha.10
 
 ### Patch Changes

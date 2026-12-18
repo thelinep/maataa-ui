@@ -146,6 +146,10 @@ export interface DocumentTemplateProps extends Omit<React.HTMLAttributes<HTMLDiv
   /** A parent can open the context panel when a document selection changes. */
   mobileInspectorOpen?: boolean;
   onMobileInspectorOpenChange?: (open: boolean) => void;
+  /** Remove the document panel frame on narrow screens when the document itself is the canvas. */
+  mobileEdgeToEdge?: boolean;
+  /** Hide the template title on narrow screens when the app page bar already names the document. */
+  mobileHideDocumentHeader?: boolean;
 }
 
 /** Document-first work surface with an optional, closable context panel. */
@@ -161,11 +165,14 @@ export function DocumentTemplate({
   actions,
   mobileInspectorOpen,
   onMobileInspectorOpenChange,
+  mobileEdgeToEdge = false,
+  mobileHideDocumentHeader = false,
   className,
   style,
   ...props
 }: DocumentTemplateProps) {
   const narrow = useNarrowViewport();
+  const edgeToEdge = narrow && mobileEdgeToEdge;
   const inspectorHeadingId = `${useId()}-inspector-title`;
   const inspectorLabelId = `${useId()}-inspector-label`;
   const [localInspectorOpen, setLocalInspectorOpen] = useState(false);
@@ -180,17 +187,28 @@ export function DocumentTemplate({
       {...props}
       className={className}
       data-work-surface="document"
+      data-mobile-edge-to-edge={edgeToEdge ? "true" : undefined}
       style={{
         ...frameStyle,
+        gap: edgeToEdge ? 0 : frameStyle.gap,
         gridTemplateColumns:
           narrow || !inspector ? "minmax(0, 1fr)" : "minmax(0, 1fr) minmax(280px, 340px)",
         ...style,
       }}
     >
-      <section aria-label={documentLabel} style={{ ...panelStyle, width: "100%" }}>
+      <section
+        aria-label={documentLabel}
+        data-mobile-edge-to-edge={edgeToEdge ? "true" : undefined}
+        style={{
+          ...panelStyle,
+          ...(edgeToEdge ? { padding: 0, border: 0, background: "transparent" } : {}),
+          width: "100%",
+        }}
+      >
         <header
+          data-mobile-hidden={narrow && mobileHideDocumentHeader ? "true" : undefined}
           style={{
-            display: "flex",
+            display: narrow && mobileHideDocumentHeader ? "none" : "flex",
             justifyContent: "space-between",
             alignItems: "center",
             gap: spacingTokens.md,

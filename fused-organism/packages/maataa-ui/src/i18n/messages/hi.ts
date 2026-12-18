@@ -541,11 +541,11 @@ export const hi: Readonly<Record<string, string>> = {
   "Enter the person's name": "व्यक्ति का नाम डालें",
   "Enter the role title": "भूमिका का नाम डालें",
   "Enter the wrap time": "रैप टाइम डालें",
-  "Enter the {length}-character code we sent you.":
-    "हमने जो {length} अक्षरों का कोड भेजा है, उसे डालें।",
   "Enter the {length}-digit code from your authenticator app":
     "अपने ऑथेंटिकेटर ऐप से {length} अंकों का कोड डालें",
-  "Enter the {length}-digit code we sent you.": "हमने जो {length} अंकों का कोड भेजा है, उसे डालें।",
+  "Enter the {length}-digit authenticator code.": "{length} अंकों का ऑथेंटिकेटर कोड डालें।",
+  "Enter the {length}-character authenticator recovery code.":
+    "{length} अक्षरों और अंकों का ऑथेंटिकेटर रिकवरी कोड डालें।",
   "Enter their role, like Editor or Gaffer": "उनकी भूमिका डालें, जैसे एडिटर या गैफ़र",
   "Enter when it happened": "कब हुआ, यह डालें",
   "Enter your email address, like name@example.com": "अपना ईमेल पता डालें, जैसे name@example.com",
@@ -880,6 +880,9 @@ export const hi: Readonly<Record<string, string>> = {
   "Move scene {n} down": "सीन {n} नीचे ले जाएँ",
   "Move scene {n} up": "सीन {n} ऊपर ले जाएँ",
   "Move to {stage}": "{stage} में ले जाएँ",
+  "Actions for {title}": "{title} के लिए कार्रवाइयाँ",
+  "Status: {stage}": "स्थिति: {stage}",
+  "Move {title}": "{title} का चरण बदलें",
   "Move up": "ऊपर खिसकाएँ",
   "Move {name} down": "{name} नीचे ले जाएँ",
   "Move {name} up": "{name} ऊपर ले जाएँ",
@@ -1854,6 +1857,7 @@ export const hi: Readonly<Record<string, string>> = {
   "Zoom {zoom} times; centred.": "ज़ूम {zoom} गुना; बीच में।",
   "Zoom {zoom} times; moved {x} {horizontal}, {y} {vertical}.":
     "ज़ूम {zoom} गुना; {x} {horizontal}, {y} {vertical} खिसकाया।",
+  "Vertical axis unit": "ऊर्ध्वाधर अक्ष की इकाई",
   "{actual} spent of {budget} ({overBy} over).":
     "{budget} में से {actual} खर्च ({overBy} ज़्यादा)।",
   "{actual} spent of {budget} ({pct}%).": "{budget} में से {actual} खर्च ({pct}%)।",

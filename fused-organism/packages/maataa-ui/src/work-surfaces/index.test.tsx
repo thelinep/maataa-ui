@@ -82,6 +82,27 @@ describe("MAATAA work-surface templates", () => {
     expect(screen.getByRole("heading", { name: "Scene notes", level: 2 })).toBeInTheDocument();
   });
 
+  it("allows a document canvas to remove the mobile panel frame", () => {
+    setViewport(true);
+    render(
+      <DocumentTemplate
+        document={<p>Screenplay pages</p>}
+        title="Screenplay"
+        documentLabel="Screenplay document"
+        inspectorLabel="Screenplay context"
+        mobileEdgeToEdge
+        mobileHideDocumentHeader
+      />
+    );
+    const surface = screen.getByRole("region", { name: "Screenplay document" });
+    expect(surface.closest('[data-work-surface="document"]')).toHaveAttribute(
+      "data-mobile-edge-to-edge",
+      "true"
+    );
+    expect(surface).toHaveAttribute("data-mobile-edge-to-edge", "true");
+    expect(surface.querySelector("header")).toHaveAttribute("data-mobile-hidden", "true");
+  });
+
   it("keeps the board primary and allows its inspector to open on narrow screens", () => {
     setViewport(true);
     render(

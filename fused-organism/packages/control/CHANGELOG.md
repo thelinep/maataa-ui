@@ -1,5 +1,14 @@
 # @maataa/control
 
+## 0.4.2-alpha.11
+
+### Patch Changes
+
+- @maataa/adapter-sdk@0.4.2-alpha.11
+  - @maataa/contracts@0.4.2-alpha.11
+  - @maataa/core@0.4.2-alpha.11
+  - @maataa/governance@0.4.2-alpha.11
+
 ## 0.4.2-alpha.10
 
 ### Patch Changes

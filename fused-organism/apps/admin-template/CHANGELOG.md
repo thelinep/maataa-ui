@@ -1,5 +1,12 @@
 # @maataa-app/admin-template
 
+## 0.4.2-alpha.11
+
+### Patch Changes
+
+- Updated dependencies
+  - @maataa/ui@1.0.0-alpha.21
+
 ## 0.4.2-alpha.10
 
 ### Patch Changes

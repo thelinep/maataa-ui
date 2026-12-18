@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.11
+
+### Patch Changes
+
+- Increase TLPS success text contrast and let document canvases drop the panel frame on mobile. Improve pipeline card status and keyboard move actions, and let OTP fields omit redundant helper copy.
+
 ## 0.4.2-alpha.10
 
 No changes in this release.

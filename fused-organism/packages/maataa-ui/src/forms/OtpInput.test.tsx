@@ -35,4 +35,10 @@ describe("OtpInput", () => {
     expect(screen.getByRole("button", { name: "Send a new code" })).toBeEnabled();
     vi.useRealTimers();
   });
+
+  it("can suppress helper copy when the parent already gives the instruction", () => {
+    render(<OtpInput label="6-digit code" value="" onChange={() => {}} hint={false} />);
+    expect(screen.getByLabelText("6-digit code")).toBeInTheDocument();
+    expect(screen.queryByText(/authenticator code/i)).not.toBeInTheDocument();
+  });
 });

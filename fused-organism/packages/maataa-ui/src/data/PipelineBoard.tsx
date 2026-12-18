@@ -8,6 +8,7 @@ import React, { useState } from "react";
 import { Avatar } from "./Avatar";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { MenuButton } from "../actions/MenuButton";
 
 export interface PipelineStage {
   id: string;
@@ -19,6 +20,8 @@ export interface PipelineCard {
   title: string;
   subtitle?: string;
   stage: string;
+  /** Optional permitted move targets; also constrains drag-and-drop transitions. */
+  moveTargets?: string[];
   /** Shown as an avatar when it's a person */
   person?: boolean;
 }
@@ -34,8 +37,8 @@ export interface PipelineBoardProps {
 
 /**
  * PipelineBoard
- * Columns are labelled lists with counts. Each card has a "Move to" select,
- * so moving never needs a mouse drag; drag and drop also works. The move is
+ * Columns are labelled lists with counts. Each card has an accessible
+ * "Move to" menu, so moving never needs a mouse drag; drag and drop also works. The move is
  * announced ("Asha Rao moved to Callbacks").
  */
 export function PipelineBoard({
@@ -49,8 +52,10 @@ export function PipelineBoard({
   const label = labelProp ?? t("Pipeline");
   const [msg, setMsg] = useState("");
   const [dragging, setDragging] = useState<string | null>(null);
+  const canMove = (c: PipelineCard, to: string) =>
+    c.moveTargets ? c.moveTargets.includes(to) : c.stage !== to;
   const move = (c: PipelineCard, to: string) => {
-    if (to === c.stage) return;
+    if (!canMove(c, to)) return;
     onMove(c.id, to);
     setMsg(
       t("{title} moved to {stage}", {
@@ -167,26 +172,55 @@ export function PipelineBoard({
                         )}
                       </div>
                     </div>
-                    <select
-                      aria-label={t("Move {title} to", { title: c.title })}
-                      value={c.stage}
-                      onChange={(e) => move(c, e.target.value)}
+                    <div
                       style={{
-                        fontSize: typographyTokens.fontSize.xs,
-                        padding: 2,
-                        border: `1px solid ${colorTokens.border.control}`,
-                        borderRadius: 4,
-                        background: colorTokens.background.primary,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: spacingTokens.xs,
                       }}
                     >
-                      {stages.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.id === c.stage
-                            ? t("In {stage}", { stage: s.label })
-                            : t("Move to {stage}", { stage: s.label })}
-                        </option>
-                      ))}
-                    </select>
+                      <span
+                        aria-label={t("Status: {stage}", { stage: st.label })}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          minHeight: 24,
+                          padding: `0 ${spacingTokens.xs}`,
+                          borderRadius: 999,
+                          background: colorTokens.background.tertiary,
+                          color: colorTokens.text.secondary,
+                          fontSize: typographyTokens.fontSize.xs,
+                          fontWeight: 600,
+                        }}
+                      >
+                        {st.label}
+                      </span>
+                      {stages.length > 1 && (
+                        <MenuButton
+                          label="⋯"
+                          ariaLabel={t("Actions for {title}", { title: c.title })}
+                          menuLabel={t("Move {title}", { title: c.title })}
+                          align="end"
+                          showChevron={false}
+                          buttonStyle={{
+                            minWidth: 44,
+                            minHeight: 44,
+                            padding: 0,
+                            border: `1px solid ${colorTokens.border.control}`,
+                            background: colorTokens.background.primary,
+                            color: colorTokens.text.primary,
+                          }}
+                          items={stages
+                            .filter((s) => canMove(c, s.id))
+                            .map((s) => ({
+                              id: s.id,
+                              label: t("Move to {stage}", { stage: s.label }),
+                              onSelect: () => move(c, s.id),
+                            }))}
+                        />
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

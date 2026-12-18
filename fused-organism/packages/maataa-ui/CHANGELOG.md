@@ -1,5 +1,16 @@
 # @maataa/ui
 
+## 1.0.0-alpha.21
+
+### Patch Changes
+
+- Increase TLPS success text contrast and let document canvases drop the panel frame on mobile. Improve pipeline card status and keyboard move actions, and let OTP fields omit redundant helper copy.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.11
+  - @maataa/primitives@0.4.2-alpha.11
+  - @maataa/governance@0.4.2-alpha.11
+  - @maataa/react@0.4.2-alpha.11
+
 ## 1.0.0-alpha.20
 
 ### Patch Changes

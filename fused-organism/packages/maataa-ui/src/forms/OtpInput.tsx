@@ -19,7 +19,7 @@ export interface OtpInputProps {
   length?: number;
   /** Allow letters as well as digits @default false */
   alphanumeric?: boolean;
-  hint?: React.ReactNode;
+  hint?: React.ReactNode | false;
   error?: string;
   /** Show a "Send a new code" button with this cooldown in seconds */
   onResend?: () => void;
@@ -61,17 +61,18 @@ export function OtpInput({
       length
     );
 
+  const resolvedHint = (() => {
+    if (hint === false) return undefined;
+    return (
+      hint ??
+      (alphanumeric
+        ? t("Enter the {length}-character authenticator recovery code.", { length })
+        : t("Enter the {length}-digit authenticator code.", { length }))
+    );
+  })();
+
   return (
-    <FieldFrame
-      label={label}
-      hint={
-        hint ??
-        (alphanumeric
-          ? t("Enter the {length}-character code we sent you.", { length })
-          : t("Enter the {length}-digit code we sent you.", { length }))
-      }
-      error={error}
-    >
+    <FieldFrame label={label} hint={resolvedHint} error={error}>
       {(ids) => (
         <div style={{ display: "flex", flexDirection: "column", gap: spacingTokens.xs }}>
           <div

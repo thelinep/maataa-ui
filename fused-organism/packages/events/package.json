@@ -21,7 +21,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@maataa/ui": "^1.0.0-alpha.20"
+    "@maataa/ui": "^1.0.0-alpha.21"
   },
   "peerDependencies": {
     "react": ">=18.2.0 <20",
