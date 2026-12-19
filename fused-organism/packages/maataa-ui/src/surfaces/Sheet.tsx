@@ -119,12 +119,15 @@ export const Sheet: React.FC<SheetProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    if (!document.querySelector("style[data-maataa-sheet-styles]")) {
-      const style = document.createElement("style");
+    let style = document.querySelector<HTMLStyleElement>("style[data-maataa-sheet-styles]");
+    if (!style) {
+      style = document.createElement("style");
       style.dataset.maataaSheetStyles = "";
       style.textContent = SHEET_RESPONSIVE_CSS;
       document.head.appendChild(style);
     }
+    const nonce = document.querySelector("script[nonce]")?.getAttribute("nonce");
+    if (nonce) style.setAttribute("nonce", nonce);
 
     document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {

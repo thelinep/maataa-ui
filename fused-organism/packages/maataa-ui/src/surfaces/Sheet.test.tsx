@@ -52,11 +52,26 @@ describe("Sheet", () => {
       .map((style) => style.textContent ?? "")
       .join("\n");
     expect(dialog).toHaveAttribute("data-maataa-sheet");
+    expect(document.querySelector("style[data-maataa-sheet-styles]")).not.toBeNull();
     expect(sheetStyles).toContain("@media (min-width: 768px)");
     expect(sheetStyles).toContain("width: 480px");
     expect(sheetStyles).toContain("justify-content: flex-end");
     expect(sheetStyles).toContain("@media (max-width: 767px)");
     expect(sheetStyles).toContain("align-items: flex-end");
+  });
+
+  it("copies the active document nonce to its responsive stylesheet", () => {
+    const script = document.createElement("script");
+    script.setAttribute("nonce", "test-nonce");
+    document.head.append(script);
+    const { unmount } = render(
+      <Sheet isOpen onClose={() => {}}>
+        Content
+      </Sheet>
+    );
+    expect(document.querySelector("style[data-maataa-sheet-styles]")).toHaveAttribute("nonce", "test-nonce");
+    unmount();
+    script.remove();
   });
 
   it("calls onClose when the backdrop is clicked", async () => {
