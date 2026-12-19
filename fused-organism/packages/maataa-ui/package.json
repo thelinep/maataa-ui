@@ -1,6 +1,6 @@
 {
   "name": "@maataa/ui",
-  "version": "1.0.0-alpha.22",
+  "version": "1.0.0-alpha.23",
   "maataaPolicy": {
     "versioning": "independent",
     "apiManifest": "separate-typescript-package",

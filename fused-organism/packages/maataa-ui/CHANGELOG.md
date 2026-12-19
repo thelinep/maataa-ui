@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.23
+
+### Patch Changes
+
+- Apply the active document CSP nonce to the responsive sheet stylesheet.
+
 ## 1.0.0-alpha.22
 
 ### Patch Changes
