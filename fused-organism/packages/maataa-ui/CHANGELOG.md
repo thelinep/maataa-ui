@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.22
+
+### Patch Changes
+
+- Make shared sheets open as right-side panels on tablet and desktop widths.
+
 ## 1.0.0-alpha.21
 
 ### Patch Changes
