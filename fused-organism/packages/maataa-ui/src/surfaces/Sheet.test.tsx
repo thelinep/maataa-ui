@@ -41,6 +41,24 @@ describe("Sheet", () => {
     expect(screen.getByRole("dialog", { name: "Share" })).toBeInTheDocument();
   });
 
+  it("uses a right-side 480px panel at tablet and desktop widths, and a bottom sheet on phones", () => {
+    render(
+      <Sheet isOpen onClose={() => {}} title="Share">
+        Content
+      </Sheet>
+    );
+    const dialog = screen.getByRole("dialog");
+    const sheetStyles = Array.from(document.querySelectorAll("style"))
+      .map((style) => style.textContent ?? "")
+      .join("\n");
+    expect(dialog).toHaveAttribute("data-maataa-sheet");
+    expect(sheetStyles).toContain("@media (min-width: 768px)");
+    expect(sheetStyles).toContain("width: 480px");
+    expect(sheetStyles).toContain("justify-content: flex-end");
+    expect(sheetStyles).toContain("@media (max-width: 767px)");
+    expect(sheetStyles).toContain("align-items: flex-end");
+  });
+
   it("calls onClose when the backdrop is clicked", async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();

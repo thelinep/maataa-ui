@@ -39,6 +39,62 @@ const heightByToken = {
   full: "100vh",
 };
 
+const SHEET_RESPONSIVE_CSS = `
+  @keyframes maataa-sheet-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes maataa-sheet-slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes maataa-sheet-slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  .maataa-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(61, 40, 23, 0.4);
+    animation: maataa-sheet-fade-in 0.2s ease;
+  }
+  [data-maataa-sheet] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 640px;
+    background: ${colorTokens.background.primary};
+    border-radius: ${radiusTokens.xl} ${radiusTokens.xl} 0 0;
+    box-shadow: ${colorTokens.shadow.xl};
+    animation: maataa-sheet-slide-up 0.25s ease;
+  }
+  @media (min-width: 768px) {
+    .maataa-sheet-backdrop {
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    [data-maataa-sheet] {
+      width: 480px;
+      max-width: min(480px, 100vw);
+      height: 100dvh;
+      max-height: 100dvh !important;
+      border-radius: 0;
+      border-left: 1px solid ${colorTokens.border.secondary};
+      animation: maataa-sheet-slide-in-right 0.25s ease;
+    }
+  }
+  @media (max-width: 767px) {
+    [data-maataa-sheet] {
+      width: 100%;
+      max-width: 640px;
+    }
+  }
+`;
+
 /**
  * Sheet
  * A panel that slides up from the bottom of the screen, with a drag
@@ -63,6 +119,13 @@ export const Sheet: React.FC<SheetProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
+    if (!document.querySelector("style[data-maataa-sheet-styles]")) {
+      const style = document.createElement("style");
+      style.dataset.maataaSheetStyles = "";
+      style.textContent = SHEET_RESPONSIVE_CSS;
+      document.head.appendChild(style);
+    }
+
     document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -79,38 +142,15 @@ export const Sheet: React.FC<SheetProps> = ({
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: "rgba(61, 40, 23, 0.4)",
-        zIndex: 1000,
-        display: "flex",
-        alignItems: "flex-end",
-        justifyContent: "center",
-        animation: "maataa-sheet-fade-in 0.2s ease",
-      }}
-      onClick={onClose}
-    >
+    <div className="maataa-sheet-backdrop" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        data-maataa-sheet=""
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: "100%",
-          maxWidth: "640px",
           maxHeight: heightByToken[height],
-          display: "flex",
-          flexDirection: "column",
-          backgroundColor: colorTokens.background.primary,
-          borderTopLeftRadius: radiusTokens.xl,
-          borderTopRightRadius: radiusTokens.xl,
-          boxShadow: colorTokens.shadow.xl,
-          animation: "maataa-sheet-slide-up 0.25s ease",
         }}
       >
         <div
@@ -147,18 +187,6 @@ export const Sheet: React.FC<SheetProps> = ({
         )}
         <div style={{ flex: 1, overflowY: "auto", padding: spacingTokens.md }}>{children}</div>
       </div>
-      <style>
-        {`
-          @keyframes maataa-sheet-fade-in {
-            from { opacity: 0; }
-            to { opacity: 1; }
-          }
-          @keyframes maataa-sheet-slide-up {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-          }
-        `}
-      </style>
     </div>,
     document.body
   );
