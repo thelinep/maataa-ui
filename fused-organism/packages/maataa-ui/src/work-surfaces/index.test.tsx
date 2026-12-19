@@ -43,6 +43,26 @@ describe("MAATAA work-surface templates", () => {
     expect(screen.getByRole("region", { name: "Scene list" })).toBeInTheDocument();
   });
 
+  it("can omit the mobile open-inspector button when list rows open details", () => {
+    setViewport(true);
+    render(
+      <ListInspectorTemplate
+        list={<p>Task rows open the selected details.</p>}
+        inspector={<p>Task facts</p>}
+        listTitle="Tasks"
+        inspectorTitle="Selected task"
+        listLabel="Task list"
+        inspectorLabel="Task details"
+        openInspectorLabel="Open task details"
+        backLabel="Back to tasks"
+        showOpenInspectorButton={false}
+      />
+    );
+
+    expect(screen.getByRole("region", { name: "Task list" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open task details" })).not.toBeInTheDocument();
+  });
+
   it("keeps document content primary and exposes its context on narrow screens", () => {
     setViewport(true);
     function ControlledDocument() {

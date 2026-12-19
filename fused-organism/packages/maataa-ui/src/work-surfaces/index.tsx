@@ -59,6 +59,8 @@ export interface ListInspectorTemplateProps extends Omit<
   inspectorLabel: string;
   openInspectorLabel: string;
   backLabel: string;
+  /** Hide the default narrow-screen open-inspector action when list rows open details directly. */
+  showOpenInspectorButton?: boolean;
   /** Pass true after the parent selects a record to show its details on narrow screens. */
   mobileDetailOpen?: boolean;
   onMobileDetailOpenChange?: (open: boolean) => void;
@@ -74,6 +76,7 @@ export function ListInspectorTemplate({
   inspectorLabel,
   openInspectorLabel,
   backLabel,
+  showOpenInspectorButton = true,
   mobileDetailOpen,
   onMobileDetailOpenChange,
   className,
@@ -105,7 +108,7 @@ export function ListInspectorTemplate({
         <section aria-label={listLabel} style={{ ...panelStyle, width: "100%" }}>
           <h2>{listTitle}</h2>
           {list}
-          {narrow && !detailOpen && (
+          {narrow && !detailOpen && showOpenInspectorButton && (
             <Button variant="secondary" type="button" onClick={() => setDetailOpen(true)}>
               {openInspectorLabel}
             </Button>

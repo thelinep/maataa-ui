@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.24
+
+### Patch Changes
+
+- Allow list-inspector consumers to hide the default narrow-screen open action when list rows open details directly.
+
 ## 1.0.0-alpha.23
 
 ### Patch Changes
