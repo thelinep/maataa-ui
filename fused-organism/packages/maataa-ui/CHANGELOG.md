@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.25
+
+### Patch Changes
+
+- Keep mobile sheets above fixed application navigation so sheet actions remain reachable.
+
 ## 1.0.0-alpha.24
 
 ### Patch Changes

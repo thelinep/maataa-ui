@@ -8,7 +8,7 @@
     "build": "vite build --config vite.config.mjs"
   },
   "dependencies": {
-    "@maataa/ui": "^1.0.0-alpha.24",
+    "@maataa/ui": "^1.0.0-alpha.25",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

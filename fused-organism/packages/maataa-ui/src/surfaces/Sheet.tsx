@@ -3,7 +3,7 @@
  * Bottom sheet overlay — the mobile-friendly counterpart to Modal/Drawer
  */
 
-import React, { useEffect } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { colorTokens, radiusTokens, spacingTokens } from "../tokens";
 
@@ -39,61 +39,20 @@ const heightByToken = {
   full: "100vh",
 };
 
-const SHEET_RESPONSIVE_CSS = `
-  @keyframes maataa-sheet-fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes maataa-sheet-slide-up {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-  @keyframes maataa-sheet-slide-in-right {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
-  }
-  .maataa-sheet-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    background: rgba(61, 40, 23, 0.4);
-    animation: maataa-sheet-fade-in 0.2s ease;
-  }
-  [data-maataa-sheet] {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 640px;
-    background: ${colorTokens.background.primary};
-    border-radius: ${radiusTokens.xl} ${radiusTokens.xl} 0 0;
-    box-shadow: ${colorTokens.shadow.xl};
-    animation: maataa-sheet-slide-up 0.25s ease;
-  }
-  @media (min-width: 768px) {
-    .maataa-sheet-backdrop {
-      align-items: stretch;
-      justify-content: flex-end;
-    }
-    [data-maataa-sheet] {
-      width: 480px;
-      max-width: min(480px, 100vw);
-      height: 100dvh;
-      max-height: 100dvh !important;
-      border-radius: 0;
-      border-left: 1px solid ${colorTokens.border.secondary};
-      animation: maataa-sheet-slide-in-right 0.25s ease;
-    }
-  }
-  @media (max-width: 767px) {
-    [data-maataa-sheet] {
-      width: 100%;
-      max-width: 640px;
-    }
-  }
-`;
+const SHEET_DESKTOP_QUERY = "(min-width: 768px)";
+
+function subscribeToDesktopViewport(onChange: () => void) {
+  if (typeof window === "undefined" || !window.matchMedia) return () => undefined;
+  const query = window.matchMedia(SHEET_DESKTOP_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getDesktopViewportSnapshot() {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia(SHEET_DESKTOP_QUERY).matches
+    : false;
+}
 
 /**
  * Sheet
@@ -116,18 +75,14 @@ export const Sheet: React.FC<SheetProps> = ({
   height = "md",
   children,
 }) => {
+  const desktopViewport = useSyncExternalStore(
+    subscribeToDesktopViewport,
+    getDesktopViewportSnapshot,
+    () => false
+  );
+
   useEffect(() => {
     if (!isOpen) return;
-
-    let style = document.querySelector<HTMLStyleElement>("style[data-maataa-sheet-styles]");
-    if (!style) {
-      style = document.createElement("style");
-      style.dataset.maataaSheetStyles = "";
-      style.textContent = SHEET_RESPONSIVE_CSS;
-      document.head.appendChild(style);
-    }
-    const nonce = document.querySelector("script[nonce]")?.getAttribute("nonce");
-    if (nonce) style.setAttribute("nonce", nonce);
 
     document.body.style.overflow = "hidden";
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -145,7 +100,19 @@ export const Sheet: React.FC<SheetProps> = ({
   if (typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="maataa-sheet-backdrop" onClick={onClose}>
+    <div
+      className="maataa-sheet-backdrop"
+      onClick={onClose}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 11000,
+        display: "flex",
+        alignItems: desktopViewport ? "stretch" : "flex-end",
+        justifyContent: desktopViewport ? "flex-end" : "center",
+        background: "rgba(61, 40, 23, 0.4)",
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -153,7 +120,16 @@ export const Sheet: React.FC<SheetProps> = ({
         data-maataa-sheet=""
         onClick={(e) => e.stopPropagation()}
         style={{
-          maxHeight: heightByToken[height],
+          display: "flex",
+          flexDirection: "column",
+          width: desktopViewport ? "480px" : "100%",
+          maxWidth: desktopViewport ? "min(480px, 100vw)" : "640px",
+          height: desktopViewport ? "100dvh" : undefined,
+          maxHeight: desktopViewport ? "100dvh" : heightByToken[height],
+          background: colorTokens.background.primary,
+          borderRadius: desktopViewport ? 0 : `${radiusTokens.xl} ${radiusTokens.xl} 0 0`,
+          borderLeft: desktopViewport ? `1px solid ${colorTokens.border.secondary}` : undefined,
+          boxShadow: colorTokens.shadow.xl,
         }}
       >
         <div

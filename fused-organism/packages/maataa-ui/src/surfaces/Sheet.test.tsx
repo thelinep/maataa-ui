@@ -41,37 +41,47 @@ describe("Sheet", () => {
     expect(screen.getByRole("dialog", { name: "Share" })).toBeInTheDocument();
   });
 
-  it("uses a right-side 480px panel at tablet and desktop widths, and a bottom sheet on phones", () => {
+  it("uses a fixed bottom sheet above mobile navigation without injecting a runtime stylesheet", () => {
     render(
       <Sheet isOpen onClose={() => {}} title="Share">
         Content
       </Sheet>
     );
     const dialog = screen.getByRole("dialog");
-    const sheetStyles = Array.from(document.querySelectorAll("style"))
-      .map((style) => style.textContent ?? "")
-      .join("\n");
+    const backdrop = dialog.parentElement as HTMLDivElement;
+    const backdropStyle = declaredStyle(backdrop);
+    const dialogStyle = declaredStyle(dialog);
     expect(dialog).toHaveAttribute("data-maataa-sheet");
-    expect(document.querySelector("style[data-maataa-sheet-styles]")).not.toBeNull();
-    expect(sheetStyles).toContain("@media (min-width: 768px)");
-    expect(sheetStyles).toContain("width: 480px");
-    expect(sheetStyles).toContain("justify-content: flex-end");
-    expect(sheetStyles).toContain("@media (max-width: 767px)");
-    expect(sheetStyles).toContain("align-items: flex-end");
+    expect(backdropStyle.position).toBe("fixed");
+    expect(backdropStyle.zIndex).toBe("11000");
+    expect(backdropStyle.alignItems).toBe("flex-end");
+    expect(dialogStyle.width).toBe("100%");
+    expect(document.querySelector("style[data-maataa-sheet-styles]")).toBeNull();
   });
 
-  it("copies the active document nonce to its responsive stylesheet", () => {
-    const script = document.createElement("script");
-    script.setAttribute("nonce", "test-nonce");
-    document.head.append(script);
-    const { unmount } = render(
-      <Sheet isOpen onClose={() => {}}>
-        Content
-      </Sheet>
-    );
-    expect(document.querySelector("style[data-maataa-sheet-styles]")).toHaveAttribute("nonce", "test-nonce");
-    unmount();
-    script.remove();
+  it("uses a right-side 480px panel at desktop widths", () => {
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+    });
+    try {
+      render(
+        <Sheet isOpen onClose={() => {}} title="Share">
+          Content
+        </Sheet>
+      );
+      const dialog = screen.getByRole("dialog");
+      const backdrop = dialog.parentElement as HTMLDivElement;
+      const backdropStyle = declaredStyle(backdrop);
+      const dialogStyle = declaredStyle(dialog);
+      expect(backdropStyle.alignItems).toBe("stretch");
+      expect(backdropStyle.justifyContent).toBe("flex-end");
+      expect(dialogStyle.width).toBe("480px");
+      expect(dialogStyle.height).toBe("100dvh");
+    } finally {
+      Object.defineProperty(window, "matchMedia", { configurable: true, value: originalMatchMedia });
+    }
   });
 
   it("calls onClose when the backdrop is clicked", async () => {
