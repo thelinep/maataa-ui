@@ -6,6 +6,7 @@ import { Select, type SelectProps } from "./Select";
 import { FieldShell } from "./FieldShell";
 import { Modal } from "../surfaces/Modal";
 import { declaredStyle } from "../test-utils/declaredStyle";
+import { selectListboxPlacement } from "./Select";
 
 const options = [
   { value: "apple", label: "Apple" },
@@ -251,6 +252,29 @@ describe("Select keyboard", () => {
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "Edit" })).toBeInTheDocument();
+  });
+});
+
+describe("multi-select listbox placement with selected chips", () => {
+  it("places the listbox above the control when there is room above the chips", () => {
+    expect(selectListboxPlacement({ top: 368, bottom: 410 }, 844, { top: 430, bottom: 470 })).toEqual({
+      bottom: 480,
+      maxHeight: 300,
+    });
+  });
+
+  it("opens below the chips when there is not enough room above the control", () => {
+    expect(selectListboxPlacement({ top: 100, bottom: 142 }, 844, { top: 162, bottom: 202 })).toEqual({
+      top: 206,
+      maxHeight: 300,
+    });
+  });
+
+  it("keeps the normal placement when no chips are present", () => {
+    expect(selectListboxPlacement({ top: 100, bottom: 142 }, 844)).toEqual({
+      top: 146,
+      maxHeight: 300,
+    });
   });
 });
 

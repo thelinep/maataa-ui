@@ -42,6 +42,23 @@ export interface SelectOption {
  */
 export type SelectView = "list" | "compact" | "thumbnail" | "grid";
 
+export function selectListboxPlacement(
+  control: Pick<DOMRect, "top" | "bottom">,
+  viewportHeight: number,
+  chips?: Pick<DOMRect, "top" | "bottom">,
+  maxHeight = 300,
+): Pick<React.CSSProperties, "top" | "bottom" | "maxHeight"> {
+  const gap = 4;
+  const showAboveControl = Boolean(chips) && control.top - gap >= 120;
+  const anchor = showAboveControl ? control : (chips ?? control);
+  const spaceBelow = viewportHeight - anchor.bottom;
+  const above = showAboveControl || (spaceBelow < 220 && anchor.top > spaceBelow);
+  return {
+    ...(above ? { bottom: viewportHeight - anchor.top + gap } : { top: anchor.bottom + gap }),
+    maxHeight: Math.max(120, Math.min(maxHeight, (above ? anchor.top : spaceBelow) - gap * 2)),
+  };
+}
+
 export interface SelectOptionState {
   selected: boolean;
   active: boolean;
@@ -157,6 +174,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
   const rootRef = useRef<HTMLDivElement | null>(null);
   const controlRef = useRef<HTMLDivElement | HTMLInputElement | null>(null);
   const anchorRef = useRef<HTMLDivElement | null>(null);
+  const chipsRef = useRef<HTMLUListElement | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);
   const typeahead = useRef({ text: "", timer: 0 as ReturnType<typeof setTimeout> | 0 });
 
@@ -376,9 +394,10 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       const anchor = anchorRef.current;
       if (!anchor) return;
       const rect = anchor.getBoundingClientRect();
-      const gap = 4;
-      const spaceBelow = window.innerHeight - rect.bottom;
-      const above = spaceBelow < 220 && rect.top > spaceBelow;
+      const chips = multiSelect && selectedDisplay === "chips" && selected.length > 0
+        ? chipsRef.current?.getBoundingClientRect()
+        : undefined;
+      const placement = selectListboxPlacement(rect, window.innerHeight, chips, isGrid ? 420 : 300);
       // The listbox is portalled to <body>, so it would not inherit the app's
       // font; copy it from the control.
       const font = window.getComputedStyle(anchor);
@@ -392,11 +411,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
         fontSize: font.fontSize,
         left,
         width,
-        ...(above ? { bottom: window.innerHeight - rect.top + gap } : { top: rect.bottom + gap }),
-        maxHeight: Math.max(
-          120,
-          Math.min(isGrid ? 420 : 300, (above ? rect.top : spaceBelow) - gap * 2)
-        ),
+        ...placement,
       });
     };
     place();
@@ -406,7 +421,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
     };
-  }, [isOpen, isGrid, gridColumns]);
+  }, [isOpen, isGrid, gridColumns, multiSelect, selectedDisplay, selected.length]);
 
   // Keep the active option valid as the search narrows the list.
   useEffect(() => {
@@ -654,6 +669,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       )}
       {showChips && selectedOptions.length > 0 && (
         <ul
+          ref={chipsRef}
           // "Selected <field label>", whether the label is our own or a FieldShell's.
           aria-labelledby={chipsLabelTarget ? `${uid}-chips-prefix ${chipsLabelTarget}` : undefined}
           aria-label={chipsLabelTarget ? undefined : "Selected options"}

@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.26
+
+### Patch Changes
+
+- Position multi-select menus relative to their selected chips so the options remain usable without host-side repositioning.
+
 ## 1.0.0-alpha.25
 
 ### Patch Changes
