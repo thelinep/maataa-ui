@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from "react";
-import { colorTokens, typographyTokens } from "../tokens";
+import { chartTokens, colorTokens, typographyTokens } from "../tokens";
 
 export type AvatarSize = "sm" | "md" | "lg" | "xl";
 export type PresenceStatus = "online" | "busy" | "away" | "offline";
@@ -36,8 +36,10 @@ export function initialsOf(name: string): string {
   return (first + last).toUpperCase();
 }
 
-// Fills from the paper palette; the dark text on each is 6:1 or more.
-const fills = ["#E8D9C8", "#D9E5D2", "#D6E2EF", "#EBDDE6", "#F1E3BE", "#DCE4E2"];
+// Low-intensity categorical tints identify people without resembling status.
+const fills = chartTokens.categorical.map(
+  (color) => `color-mix(in srgb, ${color} 12%, ${colorTokens.background.primary})`
+);
 const fillFor = (name: string) => {
   let h = 0;
   for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;

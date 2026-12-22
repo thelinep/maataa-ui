@@ -179,7 +179,7 @@ export function CameraPreview({
               padding: "2px 8px",
               borderRadius: 999,
               background: colorTokens.interactive.error,
-              color: "#FFFFFF",
+              color: colorTokens.text.inverse,
               fontSize: 12,
               fontWeight: 700,
             }}
@@ -312,7 +312,10 @@ export function ScreenRecordingBar({ onRecorded, withMicrophone }: ScreenRecordi
                 width: 10,
                 height: 10,
                 borderRadius: 999,
-                background: state === "recording" ? "#F5B5A6" : "#F5D547",
+                background:
+                  state === "recording"
+                    ? colorTokens.semantic.error.bg
+                    : colorTokens.semantic.warning.bg,
               }}
             />
             {state === "recording" ? t("Recording") : t("Paused")}
@@ -411,7 +414,7 @@ export function ScreenshotButton({ capture, onCaptured, label: labelProp }: Scre
           style={{
             position: "fixed",
             inset: 0,
-            background: "#FFFFFF",
+            background: colorTokens.text.inverse,
             opacity: 0.6,
             pointerEvents: "none",
             zIndex: 2000,
@@ -839,8 +842,10 @@ export function VideoCallTile({
         aspectRatio: "16 / 9",
         borderRadius: 12,
         overflow: "hidden",
-        background: "#2B1F14",
-        outline: speaking ? `4px solid #F5D547` : `1px solid ${colorTokens.border.primary}`,
+        background: colorTokens.background.inverse,
+        outline: speaking
+          ? `4px solid ${colorTokens.semantic.warning.bg}`
+          : `1px solid ${colorTokens.border.primary}`,
         outlineOffset: speaking ? -4 : -1,
       }}
     >
@@ -870,7 +875,7 @@ export function VideoCallTile({
               display: "grid",
               placeItems: "center",
               background: colorTokens.interactive.primary,
-              color: "#FFFFFF",
+              color: colorTokens.text.inverse,
               fontSize: 28,
               fontWeight: 700,
             }}
@@ -897,8 +902,8 @@ export function VideoCallTile({
           gap: 6,
           padding: "4px 8px",
           borderRadius: 6,
-          background: "rgba(20, 14, 8, 0.75)",
-          color: "#FFFFFF",
+          background: `color-mix(in srgb, ${colorTokens.background.inverse} 75%, transparent)`,
+          color: colorTokens.text.inverse,
           fontSize: 13,
         }}
       >

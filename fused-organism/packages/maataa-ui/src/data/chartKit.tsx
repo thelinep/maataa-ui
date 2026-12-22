@@ -6,20 +6,11 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useId } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { chartTokens, colorTokens, spacingTokens, typographyTokens } from "../tokens";
 import { ScrollTable } from "./ScrollTable";
 
 /** Categorical colours, each ≥ 3:1 against the page background (WCAG 1.4.11) */
-export const CHART_COLORS = [
-  "#806641",
-  "#1E3A5F",
-  "#2D6A3E",
-  "#8B3A2B",
-  "#5B4B8A",
-  "#7A6100",
-  "#2F6F73",
-  "#9A4A6B",
-];
+export const CHART_COLORS = chartTokens.categorical;
 
 export const chartColor = (i: number) => CHART_COLORS[i % CHART_COLORS.length]!;
 

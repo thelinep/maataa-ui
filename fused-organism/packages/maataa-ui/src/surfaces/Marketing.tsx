@@ -17,14 +17,20 @@ const btn = (primary: boolean, onDark = false): React.CSSProperties => ({
   minHeight: 48,
   padding: "0 22px",
   borderRadius: 10,
-  border: primary ? 0 : `2px solid ${onDark ? "#FFFFFF" : colorTokens.interactive.primary}`,
-  background: primary ? (onDark ? "#F5D547" : colorTokens.interactive.primary) : "transparent",
+  border: primary
+    ? 0
+    : `2px solid ${onDark ? colorTokens.text.inverse : colorTokens.interactive.primary}`,
+  background: primary
+    ? onDark
+      ? colorTokens.interactive.warning
+      : colorTokens.interactive.primary
+    : "transparent",
   color: primary
     ? onDark
       ? colorTokens.text.primary
       : colorTokens.text.inverse
     : onDark
-      ? "#FFFFFF"
+      ? colorTokens.text.inverse
       : colorTokens.interactive.primary,
   fontWeight: 700,
   textDecoration: "none",
@@ -99,7 +105,7 @@ export function Hero({
             fontWeight: 700,
             letterSpacing: 2,
             textTransform: "uppercase",
-            color: full ? "#F5D547" : colorTokens.interactive.primary,
+            color: full ? colorTokens.interactive.warning : colorTokens.interactive.primary,
           }}
         >
           {eyebrow}
@@ -110,7 +116,7 @@ export function Hero({
           margin: 0,
           fontSize: "clamp(2rem, 5vw, 3.5rem)",
           lineHeight: 1.1,
-          color: full ? "#FFFFFF" : colorTokens.text.primary,
+          color: full ? colorTokens.text.inverse : colorTokens.text.primary,
         }}
       >
         {title}
@@ -119,7 +125,7 @@ export function Hero({
         <div
           style={{
             fontSize: typographyTokens.fontSize.lg,
-            color: full ? "rgba(255,255,255,0.92)" : colorTokens.text.secondary,
+            color: full ? colorTokens.text.inverse : colorTokens.text.secondary,
           }}
         >
           {subtitle}
@@ -182,7 +188,7 @@ export function Hero({
         borderRadius: full ? 16 : 0,
         overflow: "hidden",
         background: full
-          ? `#2B1F14 ${imageSrc ? `center / cover url(${imageSrc})` : ""}`
+          ? `${colorTokens.background.inverse} ${imageSrc ? `center / cover url(${imageSrc})` : ""}`
           : undefined,
       }}
     >
@@ -192,8 +198,7 @@ export function Hero({
           style={{
             position: "absolute",
             inset: 0,
-            background:
-              "linear-gradient(to top, rgba(20,14,8,0.88) 10%, rgba(20,14,8,0.55) 55%, rgba(20,14,8,0.25))",
+            background: `linear-gradient(to top, color-mix(in srgb, ${colorTokens.background.inverse} 88%, transparent) 10%, color-mix(in srgb, ${colorTokens.background.inverse} 55%, transparent) 55%, color-mix(in srgb, ${colorTokens.background.inverse} 25%, transparent))`,
           }}
         />
       )}
@@ -378,7 +383,7 @@ export function TestimonialCard({ quote, name, role, photoSrc, rating }: Testimo
       }}
     >
       {rating != null && (
-        <span style={{ color: "#C9A100", letterSpacing: 2 }}>
+        <span style={{ color: colorTokens.interactive.warning, letterSpacing: 2 }}>
           <span aria-hidden="true">
             {"★".repeat(rating)}
             {"☆".repeat(5 - rating)}
@@ -620,7 +625,7 @@ export function StatsStrip({
                 margin: 0,
                 fontSize: typographyTokens.fontSize["3xl"],
                 fontWeight: 800,
-                color: "#F5D547",
+                color: colorTokens.interactive.warning,
               }}
             >
               {s.value}
@@ -846,7 +851,9 @@ export function PricingTable({ plans, rows, caption = "Compare plans" }: Pricing
                       style={{
                         ...th,
                         textAlign: "center",
-                        background: plans[i]?.highlighted ? "rgba(245,237,228,0.5)" : undefined,
+                        background: plans[i]?.highlighted
+                          ? `color-mix(in srgb, ${colorTokens.background.tertiary} 50%, transparent)`
+                          : undefined,
                       }}
                     >
                       {v === true ? (

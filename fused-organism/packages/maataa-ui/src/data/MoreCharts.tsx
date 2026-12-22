@@ -395,7 +395,7 @@ export function PieChart({
                   x={C + lr * Math.cos(mid)}
                   y={C + lr * Math.sin(mid) + 4}
                   textAnchor="middle"
-                  style={{ fontSize: 12, fontWeight: 700, fill: "#FFFFFF" }}
+                  style={{ fontSize: 12, fontWeight: 700, fill: colorTokens.text.inverse }}
                 >
                   {pct(d.value)}%
                 </text>
@@ -710,9 +710,7 @@ export interface HeatmapProps extends CommonProps {
 }
 
 function mix(a: string, b: string, t: number) {
-  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i]! - v) * t)).join(",")})`;
+  return `color-mix(in srgb, ${a} ${(1 - t) * 100}%, ${b} ${t * 100}%)`;
 }
 
 /**
@@ -726,7 +724,7 @@ export function Heatmap({
   columns,
   values,
   showValues = true,
-  scale = ["#F5EDE4", "#5C3D1E"],
+  scale = [colorTokens.background.tertiary, colorTokens.interactive.primary],
   format = defaultFormat,
 }: HeatmapProps) {
   const t = useT();
@@ -811,7 +809,10 @@ export function Heatmap({
                       x={lw + ci * cw + cw / 2}
                       y={24 + ri * ch + ch / 2 + 4}
                       textAnchor="middle"
-                      style={{ fontSize: 11, fill: t > 0.5 ? "#FFFFFF" : colorTokens.text.primary }}
+                      style={{
+                        fontSize: 11,
+                        fill: t > 0.5 ? colorTokens.text.inverse : colorTokens.text.primary,
+                      }}
                     >
                       {format(v)}
                     </text>

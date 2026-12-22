@@ -70,7 +70,7 @@ export function ActionSheet({ open, onClose, title, message, actions }: ActionSh
         position: "fixed",
         inset: 0,
         zIndex: 1400,
-        background: "rgba(20,14,8,0.5)",
+        background: `color-mix(in srgb, ${colorTokens.background.inverse} 50%, transparent)`,
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
@@ -361,7 +361,7 @@ export function BackgroundSyncToast({
           borderRadius: 999,
           display: "grid",
           placeItems: "center",
-          background: "rgba(255,255,255,0.6)",
+          background: `color-mix(in srgb, ${colorTokens.text.inverse} 60%, transparent)`,
           fontWeight: 800,
         }}
       >
@@ -590,7 +590,7 @@ export function BiometricUnlock({
           display: "grid",
           placeItems: "center",
           fontSize: 44,
-          border: `3px solid ${fails ? "#F5B5A6" : "#F5D547"}`,
+          border: `3px solid ${fails ? colorTokens.semantic.error.bg : colorTokens.semantic.warning.bg}`,
         }}
       >
         {method === "face" ? "🙂" : "☝"}
@@ -601,7 +601,7 @@ export function BiometricUnlock({
         disabled={busy || fails >= max}
         style={{
           ...big(true),
-          background: "#F5D547",
+          background: colorTokens.semantic.warning.bg,
           color: colorTokens.text.primary,
           opacity: fails >= max ? 0.5 : 1,
         }}
@@ -619,7 +619,7 @@ export function BiometricUnlock({
           ...big(),
           background: "transparent",
           color: colorTokens.text.inverse,
-          border: "1px solid rgba(255,255,255,0.5)",
+          border: `1px solid color-mix(in srgb, ${colorTokens.text.inverse} 50%, transparent)`,
         }}
       >
         {t("Use passcode")}
@@ -630,7 +630,7 @@ export function BiometricUnlock({
           margin: 0,
           minHeight: 20,
           fontSize: typographyTokens.fontSize.sm,
-          color: fails ? "#F5B5A6" : "rgba(255,255,255,0.85)",
+          color: fails ? colorTokens.semantic.error.bg : colorTokens.text.inverse,
         }}
       >
         {msg}

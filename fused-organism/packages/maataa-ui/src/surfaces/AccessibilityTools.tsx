@@ -345,7 +345,7 @@ export function EyeGazeCalibration({
         position: "relative",
         width: "100%",
         aspectRatio: "16 / 9",
-        background: "#141414",
+        background: colorTokens.background.inverse,
         borderRadius: 12,
         overflow: "hidden",
         outline: "none",
@@ -360,7 +360,7 @@ export function EyeGazeCalibration({
           right: 0,
           margin: 0,
           textAlign: "center",
-          color: "#FFFFFF",
+          color: colorTokens.text.inverse,
           fontSize: typographyTokens.fontSize.md,
         }}
       >
@@ -390,19 +390,26 @@ export function EyeGazeCalibration({
           }}
         >
           <svg width="72" height="72" aria-hidden="true">
-            <circle cx="36" cy="36" r={r} fill="none" stroke="#5C5C5C" strokeWidth="6" />
             <circle
               cx="36"
               cy="36"
               r={r}
               fill="none"
-              stroke="#F5D547"
+              stroke={colorTokens.border.control}
+              strokeWidth="6"
+            />
+            <circle
+              cx="36"
+              cy="36"
+              r={r}
+              fill="none"
+              stroke={colorTokens.semantic.warning.bg}
               strokeWidth="6"
               strokeDasharray={c}
               strokeDashoffset={c * (1 - fill)}
               transform="rotate(-90 36 36)"
             />
-            <circle cx="36" cy="36" r="8" fill="#FFFFFF" />
+            <circle cx="36" cy="36" r="8" fill={colorTokens.text.inverse} />
           </svg>
           <VisuallyHidden>{t("Confirm point {value}", { value: i + 1 })}</VisuallyHidden>
         </button>
@@ -418,9 +425,9 @@ export function EyeGazeCalibration({
             minHeight: 40,
             padding: "0 14px",
             borderRadius: 8,
-            border: "1px solid #FFFFFF",
+            border: `1px solid ${colorTokens.text.inverse}`,
             background: "transparent",
-            color: "#FFFFFF",
+            color: colorTokens.text.inverse,
             font: "inherit",
             cursor: "pointer",
           }}

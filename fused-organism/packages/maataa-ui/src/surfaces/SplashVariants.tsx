@@ -10,6 +10,15 @@ import React, { useEffect, useRef } from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 import { BrandLogo } from "./BrandLogo";
 
+function resolveCanvasColor(canvas: HTMLCanvasElement, token: string): string {
+  const probe = document.createElement("span");
+  probe.style.color = token;
+  canvas.parentElement?.appendChild(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved;
+}
+
 const prefersReduced = () =>
   typeof window !== "undefined" &&
   !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -98,9 +107,9 @@ function SplashFrame({
           minHeight: 40,
           padding: `0 ${spacingTokens.md}`,
           borderRadius: 999,
-          border: "1px solid rgba(255,255,255,.6)",
-          background: "rgba(0,0,0,0.25)",
-          color: "#fff",
+          border: `1px solid ${colorTokens.text.inverse}`,
+          background: `color-mix(in srgb, ${colorTokens.background.inverse} 25%, transparent)`,
+          color: colorTokens.text.inverse,
           font: "inherit",
           cursor: "pointer",
         }}
@@ -128,6 +137,7 @@ export function ParticleSplash(props: SplashVariantProps) {
     if (!c || !ctx) return undefined;
     const W = (c.width = c.offsetWidth || 800);
     const H = (c.height = c.offsetHeight || 450);
+    const warningColor = resolveCanvasColor(c, colorTokens.semantic.warning.bg);
     const parts = Array.from({ length: 140 }, (_, i) => ({
       x: Math.random() * W,
       y: Math.random() * H,
@@ -140,21 +150,25 @@ export function ParticleSplash(props: SplashVariantProps) {
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
       const g = ctx.createLinearGradient(0, H / 2, W, H / 2);
-      g.addColorStop(0, "rgba(245,213,71,0.18)");
-      g.addColorStop(1, "rgba(245,213,71,0)");
+      g.addColorStop(0, warningColor);
+      g.addColorStop(1, warningColor);
       ctx.fillStyle = g;
+      ctx.globalAlpha = 0.18;
       ctx.beginPath();
       ctx.moveTo(0, H / 2 - 20);
       ctx.lineTo(W, 0);
       ctx.lineTo(W, H);
       ctx.lineTo(0, H / 2 + 20);
       ctx.fill();
+      ctx.globalAlpha = 1;
       for (const p of parts) {
-        ctx.fillStyle = `rgba(255,240,200,${p.a})`;
+        ctx.fillStyle = warningColor;
+        ctx.globalAlpha = p.a;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
     };
     if (still) {
       draw();
@@ -177,7 +191,7 @@ export function ParticleSplash(props: SplashVariantProps) {
     <SplashFrame
       {...props}
       label={t("maataa is starting")}
-      background="radial-gradient(ellipse at 20% 50%, #3A2A1A, #0E0A06 70%)"
+      background={`radial-gradient(ellipse at 20% 50%, ${colorTokens.background.tertiary}, ${colorTokens.background.inverse} 70%)`}
     >
       <canvas
         ref={canvas}
@@ -200,14 +214,18 @@ export function GlassSplash(props: SplashVariantProps) {
   const still = props.reducedMotion ?? prefersReduced();
   const dur = props.duration ?? 2800;
   return (
-    <SplashFrame {...props} label={t("maataa is starting")} background="#120E0A">
+    <SplashFrame
+      {...props}
+      label={t("maataa is starting")}
+      background={colorTokens.background.inverse}
+    >
       <style>{`@keyframes maataa-glass { from { transform: translateX(-30%) rotate(-8deg); } to { transform: translateX(30%) rotate(8deg); } } @keyframes maataa-glow { 0%,100% { opacity: .55 } 50% { opacity: .95 } }`}</style>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
         {[
-          ["#F5D547", "25%", "30%", 220],
-          ["#806641", "65%", "60%", 280],
-          ["#1E3A5F", "45%", "75%", 200],
-          ["#9A4A6B", "70%", "25%", 160],
+          [colorTokens.semantic.warning.bg, "25%", "30%", 220],
+          [colorTokens.interactive.primary, "65%", "60%", 280],
+          [colorTokens.semantic.info.bg, "45%", "75%", 200],
+          [colorTokens.semantic.error.bg, "70%", "25%", 160],
         ].map(([c, l, t, s], i) => (
           <span
             key={i}
@@ -239,11 +257,11 @@ export function GlassSplash(props: SplashVariantProps) {
             marginLeft: -180,
             marginTop: -180,
             borderRadius: 48,
-            background: "rgba(255,255,255,0.08)",
+            background: `color-mix(in srgb, ${colorTokens.text.inverse} 8%, transparent)`,
             backdropFilter: "blur(18px) saturate(1.6)",
             WebkitBackdropFilter: "blur(18px) saturate(1.6)",
-            border: "1px solid rgba(255,255,255,0.3)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.4), 0 30px 80px rgba(0,0,0,0.5)",
+            border: `1px solid color-mix(in srgb, ${colorTokens.text.inverse} 30%, transparent)`,
+            boxShadow: `inset 0 1px 0 color-mix(in srgb, ${colorTokens.text.inverse} 40%, transparent), 0 30px 80px color-mix(in srgb, ${colorTokens.background.inverse} 50%, transparent)`,
             animation: still ? undefined : `maataa-glass ${dur}ms cubic-bezier(.4,0,.2,1) both`,
           }}
         />
@@ -265,7 +283,11 @@ export function CameraScienceSplash(props: SplashVariantProps) {
   const dur = props.duration ?? 2800;
   const blades = 9;
   return (
-    <SplashFrame {...props} label={t("maataa is starting")} background="#0B0B0D">
+    <SplashFrame
+      {...props}
+      label={t("maataa is starting")}
+      background={colorTokens.background.inverse}
+    >
       <style>{`@keyframes maataa-iris { from { transform: rotate(0deg) scale(1); } to { transform: rotate(38deg) scale(1.9); } } @keyframes maataa-ring { from { transform: rotate(-60deg); } to { transform: rotate(0deg); } } @keyframes maataa-fade { from { opacity: 1 } to { opacity: 0 } }`}</style>
       <svg
         aria-hidden="true"
@@ -283,7 +305,7 @@ export function CameraScienceSplash(props: SplashVariantProps) {
             animation: still ? undefined : `maataa-ring ${dur * 0.8}ms ease-out both`,
           }}
         >
-          <circle r="190" fill="none" stroke="#3A3A40" strokeWidth="14" />
+          <circle r="190" fill="none" stroke={colorTokens.border.control} strokeWidth="14" />
           {["1.4", "2", "2.8", "4", "5.6", "8", "11", "16", "22"].map((f, i) => {
             const a = (-120 + i * 30) * (Math.PI / 180);
             return (
@@ -294,7 +316,7 @@ export function CameraScienceSplash(props: SplashVariantProps) {
                 textAnchor="middle"
                 style={{
                   fontSize: 11,
-                  fill: "#C9C9CF",
+                  fill: colorTokens.text.inverse,
                   fontFamily: "ui-monospace, Menlo, monospace",
                 }}
               >
@@ -302,7 +324,13 @@ export function CameraScienceSplash(props: SplashVariantProps) {
               </text>
             );
           })}
-          <circle r="150" fill="none" stroke="#2A2A2F" strokeWidth="6" strokeDasharray="2 6" />
+          <circle
+            r="150"
+            fill="none"
+            stroke={colorTokens.border.secondary}
+            strokeWidth="6"
+            strokeDasharray="2 6"
+          />
         </g>
         <g
           style={{
@@ -326,8 +354,8 @@ export function CameraScienceSplash(props: SplashVariantProps) {
                 key={i}
                 d="M0 0 L140 -30 A140 140 0 0 1 120 70 Z"
                 transform={`rotate(${(360 / blades) * i})`}
-                fill="#1C1C21"
-                stroke="#4A4A52"
+                fill={colorTokens.background.tertiary}
+                stroke={colorTokens.border.control}
                 strokeWidth="1.5"
               />
             ))}
