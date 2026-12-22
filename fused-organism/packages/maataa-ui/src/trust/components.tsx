@@ -6,6 +6,7 @@
 import { useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { colorTokens } from "../tokens";
+import type { DataPrivacyRequest } from "./types";
 
 // =============================================================================
 // Component Props Types
@@ -34,7 +35,9 @@ export interface ComplianceStatusDashboardProps {
 
 export interface PrivacyRequestManagerProps {
   userId: string;
+  requests?: DataPrivacyRequest[];
   onRequestSubmit?: (type: string) => void;
+  onRequestAction?: (requestId: string, action: "open") => void;
 }
 
 export interface SessionManagerProps {
@@ -56,7 +59,13 @@ export const RoleManagementPanel: React.FC<RoleManagementPanelProps> = ({
 }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Role Management")}</h3>
       <p>{t("User: {userId}", { userId })}</p>
       <div>
@@ -81,7 +90,13 @@ export const RoleManagementPanel: React.FC<RoleManagementPanelProps> = ({
 export const MFASetupPanel: React.FC<MFASetupPanelProps> = ({ userId }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("MFA Setup")}</h3>
       <p>{t("User: {userId}", { userId })}</p>
       <p>
@@ -107,8 +122,8 @@ export const AuditLogViewer: React.FC<AuditLogViewerProps> = ({ events, isLoadin
       <div
         style={{
           padding: "16px",
-          backgroundColor: "#fee",
-          border: "1px solid #f99",
+          backgroundColor: colorTokens.semantic.error.bg,
+          border: `1px solid ${colorTokens.semantic.error.text}`,
           borderRadius: "4px",
         }}
       >
@@ -118,11 +133,17 @@ export const AuditLogViewer: React.FC<AuditLogViewerProps> = ({ events, isLoadin
   }
 
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Audit Log")}</h3>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
         <thead>
-          <tr style={{ borderBottom: "2px solid #ddd" }}>
+          <tr style={{ borderBottom: `2px solid ${colorTokens.border.primary}` }}>
             <th style={{ padding: "8px", textAlign: "left" }}>{t("Timestamp")}</th>
             <th style={{ padding: "8px", textAlign: "left" }}>{t("Action")}</th>
             <th style={{ padding: "8px", textAlign: "left" }}>{t("Status")}</th>
@@ -130,13 +151,19 @@ export const AuditLogViewer: React.FC<AuditLogViewerProps> = ({ events, isLoadin
         </thead>
         <tbody>
           {events.slice(0, 10).map((event) => (
-            <tr key={event.id} style={{ borderBottom: "1px solid #eee" }}>
+            <tr
+              key={event.id}
+              style={{ borderBottom: `1px solid ${colorTokens.border.secondary}` }}
+            >
               <td style={{ padding: "8px" }}>{event.timestamp.toLocaleString()}</td>
               <td style={{ padding: "8px" }}>{event.action}</td>
               <td
                 style={{
                   padding: "8px",
-                  color: event.status === "success" ? "#0a0" : "#f00",
+                  color:
+                    event.status === "success"
+                      ? colorTokens.semantic.success.text
+                      : colorTokens.semantic.error.text,
                 }}
               >
                 {event.status}
@@ -166,7 +193,7 @@ export const ComplianceStatusDashboard: React.FC<ComplianceStatusDashboardProps>
     <div
       style={{
         padding: "16px",
-        border: "1px solid #ddd",
+        border: `1px solid ${colorTokens.border.primary}`,
         borderRadius: "8px",
       }}
     >
@@ -188,7 +215,7 @@ export const ComplianceStatusDashboard: React.FC<ComplianceStatusDashboardProps>
               alignItems: "center",
               paddingBottom: "8px",
               marginBottom: "8px",
-              borderBottom: "1px solid #eee",
+              borderBottom: `1px solid ${colorTokens.border.secondary}`,
             }}
           >
             <span>{framework}</span>
@@ -199,9 +226,9 @@ export const ComplianceStatusDashboard: React.FC<ComplianceStatusDashboardProps>
                 fontSize: "12px",
                 color:
                   status === "reported-compliant"
-                    ? "#176b37"
+                    ? colorTokens.semantic.success.text
                     : status === "attention-needed"
-                      ? "#9b2c2c"
+                      ? colorTokens.semantic.error.text
                       : colorTokens.text.secondary,
               }}
             >
@@ -225,29 +252,88 @@ export const ComplianceStatusDashboard: React.FC<ComplianceStatusDashboardProps>
  */
 export const PrivacyRequestManager: React.FC<PrivacyRequestManagerProps> = ({
   userId,
+  requests = [],
   onRequestSubmit,
+  onRequestAction,
 }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <section
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Privacy Requests")}</h3>
       <p>{t("User: {userId}", { userId })}</p>
-      <p>{t("Request types:")}</p>
-      <ul>
-        <li>
-          <button onClick={() => onRequestSubmit?.("access")}>{t("Access")}</button>
-        </li>
-        <li>
-          <button onClick={() => onRequestSubmit?.("delete")}>{t("Deletion")}</button>
-        </li>
-        <li>
-          <button onClick={() => onRequestSubmit?.("portability")}>{t("Portability")}</button>
-        </li>
-      </ul>
-      <p style={{ fontSize: "12px", color: colorTokens.text.tertiary }}>
-        {t("TODO: Implement privacy request workflow")}
-      </p>
-    </div>
+      <div
+        aria-label={t("Privacy request actions")}
+        style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}
+      >
+        {(["access", "deletion", "portability"] as const).map((type) => (
+          <button key={type} type="button" onClick={() => onRequestSubmit?.(type)}>
+            {t(type === "deletion" ? "Deletion" : type === "access" ? "Access" : "Portability")}
+          </button>
+        ))}
+      </div>
+      {requests.length === 0 ? (
+        <p role="status" style={{ color: colorTokens.text.secondary }}>
+          {t("No privacy requests yet")}
+        </p>
+      ) : (
+        <div style={{ overflowX: "auto", marginTop: "12px" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th scope="col">{t("Type")}</th>
+                <th scope="col">{t("Status")}</th>
+                <th scope="col">{t("Date")}</th>
+                <th scope="col">{t("Action")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {requests.map((request) => (
+                <tr key={request.id}>
+                  <td>
+                    {t(
+                      {
+                        access: "Access",
+                        deletion: "Deletion",
+                        portability: "Portability",
+                        rectification: "Rectification",
+                        restriction: "Restriction",
+                        objection: "Objection",
+                      }[request.requestType]
+                    )}
+                  </td>
+                  <td>
+                    {t(
+                      {
+                        pending: "Pending",
+                        in_progress: "In progress",
+                        completed: "Completed",
+                        denied: "Denied",
+                      }[request.status]
+                    )}
+                  </td>
+                  <td>
+                    <time dateTime={request.submittedAt.toISOString()}>
+                      {request.submittedAt.toLocaleDateString()}
+                    </time>
+                  </td>
+                  <td>
+                    <button type="button" onClick={() => onRequestAction?.(request.id, "open")}>
+                      {t("Open request")}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 };
 
@@ -258,14 +344,20 @@ export const PrivacyRequestManager: React.FC<PrivacyRequestManagerProps> = ({
 export const SessionManager: React.FC<SessionManagerProps> = ({ sessions, onRevoke }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Active Sessions")}</h3>
       {sessions.length === 0 ? (
         <p>{t("No active sessions")}</p>
       ) : (
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
           <thead>
-            <tr style={{ borderBottom: "2px solid #ddd" }}>
+            <tr style={{ borderBottom: `2px solid ${colorTokens.border.primary}` }}>
               <th style={{ padding: "8px", textAlign: "left" }}>{t("Started")}</th>
               <th style={{ padding: "8px", textAlign: "left" }}>{t("Browser")}</th>
               <th style={{ padding: "8px", textAlign: "left" }}>{t("Action")}</th>
@@ -273,7 +365,10 @@ export const SessionManager: React.FC<SessionManagerProps> = ({ sessions, onRevo
           </thead>
           <tbody>
             {sessions.map((session) => (
-              <tr key={session.id} style={{ borderBottom: "1px solid #eee" }}>
+              <tr
+                key={session.id}
+                style={{ borderBottom: `1px solid ${colorTokens.border.secondary}` }}
+              >
                 <td style={{ padding: "8px" }}>{session.createdAt.toLocaleString()}</td>
                 <td style={{ padding: "8px" }}>{session.browser}</td>
                 <td style={{ padding: "8px" }}>
@@ -281,8 +376,8 @@ export const SessionManager: React.FC<SessionManagerProps> = ({ sessions, onRevo
                     onClick={() => onRevoke?.(session.id)}
                     style={{
                       padding: "4px 8px",
-                      backgroundColor: "#f99",
-                      color: "#fff",
+                      backgroundColor: colorTokens.interactive.error,
+                      color: colorTokens.text.inverse,
                       border: "none",
                       borderRadius: "4px",
                       cursor: "pointer",

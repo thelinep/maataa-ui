@@ -24,6 +24,8 @@ import * as StatusBadges from "./status/StatusBadge";
 import * as Timeline from "./data/GanttTimeline";
 import * as RenderJobs from "./whiteboard/EditorPanels";
 import * as Media from "./data/MediaCapture";
+import { darkTheme, highContrastTheme, paperTheme } from "./tokens";
+import { ThemeStyle } from "./themes/ThemeStyle";
 
 const meta = { title: "Core/Component coverage" } satisfies Meta;
 export default meta;
@@ -238,6 +240,39 @@ export const RecommendationCards = {
     onAccept: noop,
     onDismiss: noop,
   }),
+};
+export const RecommendationCardsThemeProof = {
+  render: () => (
+    <div style={{ display: "grid", gap: 20, padding: 20 }}>
+      <ThemeStyle theme={paperTheme} selector=".recommendation-theme-light" />
+      <ThemeStyle theme={darkTheme} selector=".recommendation-theme-dark" />
+      <ThemeStyle theme={highContrastTheme} selector=".recommendation-theme-high-contrast" />
+      {[
+        ["light", "Light"],
+        ["dark", "Dark"],
+        ["high-contrast", "High contrast"],
+      ].map(([theme, title]) => (
+        <section
+          key={theme}
+          className={`recommendation-theme-${theme}`}
+          data-testid={`recommendation-theme-${theme}`}
+          style={{ padding: 16, backgroundColor: "var(--maataa-color-background-primary)", color: "var(--maataa-color-text-primary)" }}
+        >
+          <h2>{title}</h2>
+          <AI.RecommendationCards
+            recommendations={[{
+              id: "r1",
+              title: "Review scene timing",
+              description: "Two scenes have overlapping setup windows.",
+              score: 0.82,
+            }]}
+            onAccept={noop}
+            onDismiss={noop}
+          />
+        </section>
+      ))}
+    </div>
+  ),
 };
 export const RenderProgressRow = {
   render: render(RenderJobs.RenderProgressRow, {

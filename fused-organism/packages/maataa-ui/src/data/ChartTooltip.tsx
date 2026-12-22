@@ -4,9 +4,10 @@
  * Not part of the public API.
  */
 
-import React from "react";
+import React, { useCallback, useLayoutEffect, useState } from "react";
 import { Portal } from "../primitives/Portal";
 import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
+import { calculateFloatingPosition } from "../surfaces/floatingPosition";
 
 export interface ChartTooltipState {
   x: number;
@@ -16,16 +17,51 @@ export interface ChartTooltipState {
 }
 
 export const ChartTooltip: React.FC<{ state: ChartTooltipState | null }> = ({ state }) => {
+  const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
+  const popupRef = useCallback((element: HTMLDivElement | null) => {
+    setNode(element);
+    if (!element) setPosition(null);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!state || !node) return;
+    const anchor = {
+      left: state.x,
+      right: state.x,
+      top: state.y,
+      bottom: state.y,
+      width: 0,
+      height: 0,
+    };
+    const measure = () => {
+      const next = calculateFloatingPosition(anchor, node.getBoundingClientRect(), "top", "center");
+      node.style.position = "fixed";
+      node.style.left = `${next.x}px`;
+      node.style.top = `${next.y}px`;
+      node.style.visibility = "visible";
+      setPosition(next);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [node, state]);
+
   if (!state) return null;
   return (
     <Portal>
       <div
+        ref={popupRef}
         role="tooltip"
         style={{
           position: "fixed",
-          left: `${state.x}px`,
-          top: `${state.y}px`,
-          transform: "translate(-50%, -100%)",
+          left: position ? `${position.x}px` : "16px",
+          top: position ? `${position.y}px` : "16px",
+          visibility: position ? "visible" : "hidden",
           zIndex: 1000,
           pointerEvents: "none",
           padding: spacingTokens.sm,

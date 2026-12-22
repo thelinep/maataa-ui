@@ -265,8 +265,9 @@ export function BufferingIndicator({
               gap: 8,
               padding: "12px 16px",
               borderRadius: 12,
-              background: "rgba(20, 14, 8, 0.72)",
-              color: "#FFFFFF",
+              background:
+                "color-mix(in srgb, var(--maataa-color-background-inverse, #3D2817) 72%, transparent)",
+              color: colorTokens.text.inverse,
             }}
           >
             <Spinner size="lg" label={t("Buffering")} />
@@ -314,7 +315,8 @@ export function LoadingOverlay({ loading, label, fullPage, onCancel }: LoadingOv
         zIndex: fullPage ? 1100 : 10,
         display: "grid",
         placeItems: "center",
-        background: "rgba(255, 250, 240, 0.86)",
+        background:
+          "color-mix(in srgb, var(--maataa-color-background-primary, #FFFAF0) 86%, transparent)",
         backdropFilter: "blur(2px)",
       }}
     >

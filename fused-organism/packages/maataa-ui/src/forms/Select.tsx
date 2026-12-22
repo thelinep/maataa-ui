@@ -46,16 +46,18 @@ export function selectListboxPlacement(
   control: Pick<DOMRect, "top" | "bottom">,
   viewportHeight: number,
   chips?: Pick<DOMRect, "top" | "bottom">,
-  maxHeight = 300,
+  maxHeight = 300
 ): Pick<React.CSSProperties, "top" | "bottom" | "maxHeight"> {
   const gap = 4;
-  const showAboveControl = Boolean(chips) && control.top - gap >= 120;
+  const margin = 16;
+  const showAboveControl = Boolean(chips) && control.top - margin - gap >= 120;
   const anchor = showAboveControl ? control : (chips ?? control);
-  const spaceBelow = viewportHeight - anchor.bottom;
-  const above = showAboveControl || (spaceBelow < 220 && anchor.top > spaceBelow);
+  const spaceBelow = viewportHeight - margin - anchor.bottom;
+  const spaceAbove = anchor.top - margin;
+  const above = showAboveControl || (spaceBelow < 220 && spaceAbove > spaceBelow);
   return {
     ...(above ? { bottom: viewportHeight - anchor.top + gap } : { top: anchor.bottom + gap }),
-    maxHeight: Math.max(120, Math.min(maxHeight, (above ? anchor.top : spaceBelow) - gap * 2)),
+    maxHeight: Math.max(120, Math.min(maxHeight, (above ? spaceAbove : spaceBelow) - gap * 2)),
   };
 }
 
@@ -170,6 +172,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
   const [position, setPosition] = useState<React.CSSProperties>({});
+  const [listNode, setListNode] = useState<HTMLUListElement | null>(null);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const controlRef = useRef<HTMLDivElement | HTMLInputElement | null>(null);
@@ -189,6 +192,10 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
     if (typeof ref === "function") ref(node);
     else if (ref) ref.current = node;
   };
+  const setListRef = useCallback((node: HTMLUListElement | null) => {
+    listRef.current = node;
+    setListNode(node);
+  }, []);
 
   // --- navigation helpers over the currently visible options -------------
   const isEnabled = (i: number) => i >= 0 && i < filtered.length && !filtered[i].disabled;
@@ -394,25 +401,43 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       const anchor = anchorRef.current;
       if (!anchor) return;
       const rect = anchor.getBoundingClientRect();
-      const chips = multiSelect && selectedDisplay === "chips" && selected.length > 0
-        ? chipsRef.current?.getBoundingClientRect()
-        : undefined;
+      const chips =
+        multiSelect && selectedDisplay === "chips" && selected.length > 0
+          ? chipsRef.current?.getBoundingClientRect()
+          : undefined;
       const placement = selectListboxPlacement(rect, window.innerHeight, chips, isGrid ? 420 : 300);
       // The listbox is portalled to <body>, so it would not inherit the app's
       // font; copy it from the control.
       const font = window.getComputedStyle(anchor);
       const width = Math.min(
-        window.innerWidth - 16,
+        window.innerWidth - 32,
         Math.max(rect.width, isGrid ? Math.floor(gridColumns) * 120 + 16 : 0)
       );
-      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-      setPosition({
+      const left = Math.max(16, Math.min(rect.left, window.innerWidth - width - 16));
+      const nextPosition: React.CSSProperties = {
         fontFamily: font.fontFamily,
         fontSize: font.fontSize,
         left,
         width,
         ...placement,
-      });
+      };
+      const list = listNode ?? listRef.current;
+      if (list) {
+        list.style.position = "fixed";
+        list.style.left = `${left}px`;
+        list.style.width = `${width}px`;
+        if (typeof placement.top === "number") {
+          list.style.top = `${placement.top}px`;
+          list.style.bottom = "auto";
+        } else if (typeof placement.bottom === "number") {
+          list.style.bottom = `${placement.bottom}px`;
+          list.style.top = "auto";
+        }
+        if (typeof placement.maxHeight === "number")
+          list.style.maxHeight = `${placement.maxHeight}px`;
+        list.style.visibility = "visible";
+      }
+      setPosition(nextPosition);
     };
     place();
     window.addEventListener("scroll", place, true);
@@ -421,7 +446,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
     };
-  }, [isOpen, isGrid, gridColumns, multiSelect, selectedDisplay, selected.length]);
+  }, [isOpen, isGrid, gridColumns, multiSelect, selectedDisplay, selected.length, listNode]);
 
   // Keep the active option valid as the search narrows the list.
   useEffect(() => {
@@ -750,7 +775,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
       {isOpen && (
         <Portal>
           <ul
-            ref={listRef}
+            ref={setListRef}
             id={listboxId}
             role="listbox"
             aria-labelledby={labelledBy}
@@ -773,6 +798,7 @@ export const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Sel
                   }
                 : {}),
               boxSizing: "border-box",
+              visibility: position.left === undefined ? "hidden" : "visible",
               backgroundColor: colorTokens.background.primary,
               border: `1px solid ${colorTokens.border.primary}`,
               borderRadius: radiusTokens.md,

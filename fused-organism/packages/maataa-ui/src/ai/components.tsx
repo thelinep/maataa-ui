@@ -45,7 +45,13 @@ export const MLInsightsPanel: React.FC<MLInsightsPanelProps> = ({
   const t = useT();
   const title = titleProp ?? t("ML Insights");
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{title}</h3>
       {insights.length === 0 ? (
         <p>{t("No insights available")}</p>
@@ -73,7 +79,13 @@ export const PredictionChart: React.FC<PredictionChartProps> = ({
 }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Predictions")}</h3>
       <p style={{ fontSize: "12px", color: colorTokens.text.tertiary }}>
         {confidence
@@ -90,7 +102,7 @@ export const PredictionChart: React.FC<PredictionChartProps> = ({
       <div
         style={{
           height: "200px",
-          backgroundColor: "#f9f9f9",
+          backgroundColor: colorTokens.background.secondary,
           borderRadius: "4px",
           display: "flex",
           alignItems: "center",
@@ -110,10 +122,16 @@ export const PredictionChart: React.FC<PredictionChartProps> = ({
 export const AnomalyAlerts: React.FC<AnomalyAlertsProps> = ({ anomalies = [], onDismiss }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Anomaly Alerts")}</h3>
       {anomalies.length === 0 ? (
-        <p style={{ color: "#0a0" }}>{t("No anomalies detected")}</p>
+        <p style={{ color: colorTokens.semantic.success.text }}>{t("No anomalies detected")}</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0 }}>
           {anomalies.map((anomaly) => (
@@ -122,8 +140,11 @@ export const AnomalyAlerts: React.FC<AnomalyAlertsProps> = ({ anomalies = [], on
               style={{
                 padding: "8px",
                 marginBottom: "8px",
-                backgroundColor: anomaly.severity === "high" ? "#fee" : "#ffe",
-                borderLeft: `4px solid ${anomaly.severity === "high" ? "#f00" : "#f90"}`,
+                backgroundColor:
+                  anomaly.severity === "high"
+                    ? colorTokens.semantic.error.bg
+                    : colorTokens.semantic.warning.bg,
+                borderLeft: `4px solid ${anomaly.severity === "high" ? colorTokens.semantic.error.text : colorTokens.semantic.warning.text}`,
                 borderRadius: "4px",
                 display: "flex",
                 justifyContent: "space-between",
@@ -161,7 +182,13 @@ export const RecommendationCards: React.FC<RecommendationCardsProps> = ({
 }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Recommendations")}</h3>
       {recommendations.length === 0 ? (
         <p>{t("No recommendations available")}</p>
@@ -178,9 +205,9 @@ export const RecommendationCards: React.FC<RecommendationCardsProps> = ({
               key={rec.id}
               style={{
                 padding: "12px",
-                backgroundColor: "#f9f9f9",
+                backgroundColor: colorTokens.background.secondary,
                 borderRadius: "4px",
-                border: "1px solid #eee",
+                border: `1px solid ${colorTokens.border.secondary}`,
               }}
             >
               <div style={{ fontWeight: "bold", marginBottom: "4px" }}>{rec.title}</div>
@@ -200,8 +227,8 @@ export const RecommendationCards: React.FC<RecommendationCardsProps> = ({
                   style={{
                     flex: 1,
                     padding: "4px",
-                    backgroundColor: "#3498db",
-                    color: "#fff",
+                    backgroundColor: colorTokens.interactive.primary,
+                    color: colorTokens.text.inverse,
                     border: "none",
                     borderRadius: "4px",
                     cursor: "pointer",
@@ -214,7 +241,7 @@ export const RecommendationCards: React.FC<RecommendationCardsProps> = ({
                   style={{
                     flex: 1,
                     padding: "4px",
-                    backgroundColor: "#ddd",
+                    backgroundColor: colorTokens.background.tertiary,
                     color: colorTokens.text.primary,
                     border: "none",
                     borderRadius: "4px",
@@ -242,13 +269,19 @@ export const EmbeddingVisualization: React.FC<EmbeddingVisualizationProps> = ({
 }) => {
   const t = useT();
   return (
-    <div style={{ padding: "16px", border: "1px solid #ddd", borderRadius: "8px" }}>
+    <div
+      style={{
+        padding: "16px",
+        border: `1px solid ${colorTokens.border.primary}`,
+        borderRadius: "8px",
+      }}
+    >
       <h3>{t("Embedding Visualization")}</h3>
       <div
         style={{
           width: "100%",
           height: "400px",
-          backgroundColor: "#f9f9f9",
+          backgroundColor: colorTokens.background.secondary,
           borderRadius: "4px",
           display: "flex",
           alignItems: "center",
@@ -267,7 +300,7 @@ export const EmbeddingVisualization: React.FC<EmbeddingVisualizationProps> = ({
                 cx={embedding.x * 300 + 150}
                 cy={embedding.y * 300 + 150}
                 r="5"
-                fill="#3498db"
+                fill={colorTokens.interactive.primary}
                 opacity="0.7"
                 onClick={() => onNodeClick?.(embedding.id)}
                 style={{ cursor: "pointer" }}

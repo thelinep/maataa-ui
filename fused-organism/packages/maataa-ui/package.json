@@ -1,6 +1,6 @@
 {
   "name": "@maataa/ui",
-  "version": "1.0.0-alpha.26",
+  "version": "1.0.0-alpha.27",
   "maataaPolicy": {
     "versioning": "independent",
     "apiManifest": "separate-typescript-package",
@@ -92,6 +92,7 @@
       "types": "./dist/frames/index.d.ts",
       "default": "./dist/frames/index.js"
     },
+    "./frames.css": "./dist/frames.css",
     "./effects": {
       "types": "./dist/effects/index.d.ts",
       "default": "./dist/effects/index.js"
@@ -191,7 +192,7 @@
     "dev": "tsc --project tsconfig.json --watch",
     "typecheck": "tsc --noEmit",
     "typecheck:strict": "tsc --noEmit --strict",
-    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint src --ext .ts,.tsx --ignore-pattern '**/*.stories.tsx' --ignore-pattern '**/*.test.tsx' --config .eslintrc.json",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint src --ext .ts,.tsx --ignore-pattern '**/*.stories.tsx' --ignore-pattern '**/*.test.tsx' --config .eslintrc.json && node ../../scripts/check-shipped-ui-placeholders.mjs && node ../../scripts/check-component-colors.mjs",
     "lint:fix": "eslint src/ --fix --ext .ts,.tsx",
     "format": "prettier --write src/ .storybook",
     "format:check": "prettier --check src/ .storybook",

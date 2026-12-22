@@ -3,10 +3,11 @@
  * Context menu or action dropdown component
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Portal } from "../primitives/Portal";
 import { Stack } from "../primitives/Stack";
 import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
+import { useAnchoredFloatingPosition } from "./floatingPosition";
 
 export interface DropdownItem {
   id: string;
@@ -62,9 +63,17 @@ type DropdownTriggerProps = {
 export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
   ({ trigger, items, onSelect, position = "bottom", disabled = false }, ref) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [dropdownPosition, setDropdownPosition] = useState({ x: 0, y: 0 });
     const triggerRef = useRef<HTMLElement | null>(null);
-    const dropdownRef = useRef<HTMLDivElement>(null);
+    const dropdownRef = useRef<HTMLDivElement | null>(null);
+    const floating = useAnchoredFloatingPosition(isOpen && !disabled, triggerRef, position);
+    const positionPopup = floating.popupRef;
+    const setDropdownRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        dropdownRef.current = node;
+        positionPopup(node);
+      },
+      [positionPopup]
+    );
 
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -91,40 +100,6 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
         setIsOpen(false);
       }
     };
-
-    useEffect(() => {
-      if (!isOpen || !triggerRef.current) return;
-
-      const triggerRect = triggerRef.current.getBoundingClientRect();
-      const dropdownRect = dropdownRef.current?.getBoundingClientRect();
-
-      if (!dropdownRect) return;
-
-      let x = 0;
-      let y = 0;
-      const gap = 8;
-
-      switch (position) {
-        case "bottom":
-          x = triggerRect.left;
-          y = triggerRect.bottom + gap;
-          break;
-        case "top":
-          x = triggerRect.left;
-          y = triggerRect.top - dropdownRect.height - gap;
-          break;
-        case "left":
-          x = triggerRect.left - dropdownRect.width - gap;
-          y = triggerRect.top;
-          break;
-        case "right":
-          x = triggerRect.right + gap;
-          y = triggerRect.top;
-          break;
-      }
-
-      setDropdownPosition({ x, y });
-    }, [isOpen, position]);
 
     useEffect(() => {
       if (!isOpen) return;
@@ -182,12 +157,10 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
         {isOpen && !disabled && (
           <Portal>
             <div
-              ref={dropdownRef}
+              ref={setDropdownRef}
               role="menu"
               style={{
-                position: "fixed",
-                left: `${dropdownPosition.x}px`,
-                top: `${dropdownPosition.y}px`,
+                ...floating.style,
                 zIndex: 1000,
                 backgroundColor: colorTokens.background.primary,
                 border: `1px solid ${colorTokens.border.primary}`,

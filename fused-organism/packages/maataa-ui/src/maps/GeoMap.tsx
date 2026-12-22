@@ -4,8 +4,9 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React, { useState } from "react";
+import React, { useCallback, useLayoutEffect, useState } from "react";
 import { Portal } from "../primitives/Portal";
+import { calculateFloatingPosition } from "../surfaces/floatingPosition";
 import { chartTokens, colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
 import { type GeoBounds, WORLD_BOUNDS, graticuleLines, projectLatLng } from "./mapUtils";
 
@@ -84,6 +85,38 @@ export const GeoMap = React.forwardRef<SVGSVGElement, GeoMapProps>(
   ) => {
     const t = useT();
     const [hovered, setHovered] = useState<{ pin: GeoMapPin; x: number; y: number } | null>(null);
+    const [tooltipNode, setTooltipNode] = useState<HTMLDivElement | null>(null);
+    const tooltipRef = useCallback((node: HTMLDivElement | null) => setTooltipNode(node), []);
+
+    useLayoutEffect(() => {
+      if (!hovered || !tooltipNode) return;
+      const measure = () => {
+        const anchor = {
+          left: hovered.x,
+          right: hovered.x,
+          top: hovered.y,
+          bottom: hovered.y,
+          width: 0,
+          height: 0,
+        };
+        const next = calculateFloatingPosition(
+          anchor,
+          tooltipNode.getBoundingClientRect(),
+          "top",
+          "center"
+        );
+        tooltipNode.style.left = `${next.x}px`;
+        tooltipNode.style.top = `${next.y}px`;
+        tooltipNode.style.visibility = "visible";
+      };
+      measure();
+      window.addEventListener("resize", measure);
+      window.addEventListener("scroll", measure, true);
+      return () => {
+        window.removeEventListener("resize", measure);
+        window.removeEventListener("scroll", measure, true);
+      };
+    }, [hovered, tooltipNode]);
     const { lats, lngs } = graticuleLines(bounds);
 
     const handleSelect = (pin: GeoMapPin) => {
@@ -198,12 +231,13 @@ export const GeoMap = React.forwardRef<SVGSVGElement, GeoMapProps>(
         {hovered && (
           <Portal>
             <div
+              ref={tooltipRef}
               role="tooltip"
               style={{
                 position: "fixed",
-                left: `${hovered.x}px`,
-                top: `${hovered.y - 12}px`,
-                transform: "translate(-50%, -100%)",
+                left: "16px",
+                top: "16px",
+                visibility: "hidden",
                 zIndex: 1000,
                 pointerEvents: "none",
                 padding: spacingTokens.sm,

@@ -150,6 +150,10 @@ for (const packageDirectory of packages) {
     const themeDist = path.join(dist, "themes");
     fs.copyFileSync(path.join(themeSource, "inter.css"), path.join(themeDist, "inter.css"));
     fs.cpSync(path.join(themeSource, "files"), path.join(themeDist, "files"), { recursive: true });
+    fs.copyFileSync(
+      path.join(packageRoot, "src", "frames", "frames.css"),
+      path.join(dist, "frames.css"),
+    );
     // These categories contain hooks, browser APIs, or event-driven controls.
     // Keep static categories, registry data, tokens, and ThemeStyle server-safe.
     const clientCategories = new Set([

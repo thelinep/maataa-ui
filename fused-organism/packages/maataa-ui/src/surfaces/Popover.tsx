@@ -3,10 +3,11 @@
  * Floating panel with more content than a tooltip
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Portal } from "../primitives/Portal";
 import { Stack } from "../primitives/Stack";
 import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
+import { useAnchoredFloatingPosition } from "./floatingPosition";
 
 /** Assigns a node to a forwarded ref (callback or object form). */
 function assignRef<T>(ref: React.ForwardedRef<T>, node: T | null): void {
@@ -79,61 +80,46 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
     const [uncontrolledIsOpen, setUncontrolledIsOpen] = useState(false);
     const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : uncontrolledIsOpen;
     const triggerRef = useRef<HTMLDivElement | null>(null);
-    const popoverRef = useRef<HTMLDivElement>(null);
-    const [popoverPosition, setPopoverPosition] = useState({ x: 0, y: 0 });
+    const popoverRef = useRef<HTMLDivElement | null>(null);
+    const floating = useAnchoredFloatingPosition(
+      isOpen && !disabled,
+      triggerRef,
+      position,
+      "center"
+    );
+    const positionPopup = floating.popupRef;
+    const setPopoverRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        popoverRef.current = node;
+        positionPopup(node);
+      },
+      [positionPopup]
+    );
     const trigger = children as React.ReactElement<PopoverTriggerProps>;
 
-    const handleOpenChange = (newIsOpen: boolean) => {
-      if (!disabled) {
-        setUncontrolledIsOpen(newIsOpen);
-        onOpenChange?.(newIsOpen);
-      }
-    };
+    const handleOpenChange = useCallback(
+      (newIsOpen: boolean) => {
+        if (!disabled) {
+          setUncontrolledIsOpen(newIsOpen);
+          onOpenChange?.(newIsOpen);
+        }
+      },
+      [disabled, onOpenChange]
+    );
 
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        triggerRef.current &&
-        popoverRef.current &&
-        !triggerRef.current.contains(event.target as Node) &&
-        !popoverRef.current.contains(event.target as Node)
-      ) {
-        handleOpenChange(false);
-      }
-    };
-
-    useEffect(() => {
-      if (!isOpen || !triggerRef.current) return;
-
-      const triggerRect = triggerRef.current.getBoundingClientRect();
-      const popoverRect = popoverRef.current?.getBoundingClientRect();
-
-      if (!popoverRect) return;
-
-      let x = 0;
-      let y = 0;
-      const gap = 8;
-
-      switch (position) {
-        case "top":
-          x = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2;
-          y = triggerRect.top - popoverRect.height - gap;
-          break;
-        case "bottom":
-          x = triggerRect.left + triggerRect.width / 2 - popoverRect.width / 2;
-          y = triggerRect.bottom + gap;
-          break;
-        case "left":
-          x = triggerRect.left - popoverRect.width - gap;
-          y = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2;
-          break;
-        case "right":
-          x = triggerRect.right + gap;
-          y = triggerRect.top + triggerRect.height / 2 - popoverRect.height / 2;
-          break;
-      }
-
-      setPopoverPosition({ x, y });
-    }, [isOpen, position]);
+    const handleClickOutside = useCallback(
+      (event: MouseEvent) => {
+        if (
+          triggerRef.current &&
+          popoverRef.current &&
+          !triggerRef.current.contains(event.target as Node) &&
+          !popoverRef.current.contains(event.target as Node)
+        ) {
+          handleOpenChange(false);
+        }
+      },
+      [handleOpenChange]
+    );
 
     useEffect(() => {
       if (!isOpen) return;
@@ -166,12 +152,10 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
         {isOpen && !disabled && (
           <Portal>
             <div
-              ref={popoverRef}
+              ref={setPopoverRef}
               role="dialog"
               style={{
-                position: "fixed",
-                left: `${popoverPosition.x}px`,
-                top: `${popoverPosition.y}px`,
+                ...floating.style,
                 zIndex: 1000,
                 backgroundColor: colorTokens.background.primary,
                 border: `1px solid ${colorTokens.border.primary}`,

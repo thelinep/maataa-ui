@@ -7,6 +7,7 @@ import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { calculateFloatingPosition } from "./floatingPosition";
 
 export interface TourStep {
   /** CSS selector of the element to point at (optional: centred if missing) */
@@ -32,6 +33,7 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
   const id = useId();
   const [i, setI] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const [tourPosition, setTourPosition] = useState<{ x: number; y: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const step = steps[i];
   const target = step?.target ? (document.querySelector(step.target) as HTMLElement | null) : null;
@@ -47,6 +49,51 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, i]);
 
+  useLayoutEffect(() => {
+    if (!open) {
+      setTourPosition(null);
+      return;
+    }
+    const measure = () => {
+      const panel = box.current;
+      if (!panel) return;
+      const panelRect = panel.getBoundingClientRect();
+      const liveTarget = step?.target
+        ? (document.querySelector(step.target) as HTMLElement | null)?.getBoundingClientRect()
+        : undefined;
+      const targetRect = liveTarget ?? rect;
+      let next: { x: number; y: number };
+      if (targetRect) {
+        next = calculateFloatingPosition(
+          targetRect,
+          panelRect,
+          "bottom",
+          "start",
+          undefined,
+          12,
+          12
+        );
+      } else {
+        next = {
+          x: Math.max(12, (window.innerWidth - panelRect.width) / 2),
+          y: Math.max(12, (window.innerHeight - panelRect.height) / 2),
+        };
+      }
+      panel.style.position = "fixed";
+      panel.style.left = `${next.x}px`;
+      panel.style.top = `${next.y}px`;
+      panel.style.visibility = "visible";
+      setTourPosition(next);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [open, rect, step?.target]);
+
   useEffect(() => {
     if (open) box.current?.focus();
   }, [open, i]);
@@ -57,13 +104,12 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
 
   if (!open || !step) return null;
   const last = i === steps.length - 1;
-  const pos: React.CSSProperties = rect
-    ? {
-        position: "fixed",
-        top: Math.min(window.innerHeight - 220, rect.bottom + 12),
-        left: Math.max(12, Math.min(window.innerWidth - 352, rect.left)),
-      }
-    : { position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)" };
+  const pos: React.CSSProperties = {
+    position: "fixed",
+    top: tourPosition ? `${tourPosition.y}px` : "12px",
+    left: tourPosition ? `${tourPosition.x}px` : "12px",
+    visibility: tourPosition ? "visible" : "hidden",
+  };
   const b = (primary?: boolean): React.CSSProperties => ({
     minHeight: 40,
     padding: "0 14px",

@@ -4,11 +4,12 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Portal } from "../primitives/Portal";
 import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
 import { CalendarGrid } from "./CalendarGrid";
 import { formatDisplayDate } from "./dateUtils";
+import { useAnchoredFloatingPosition } from "../surfaces/floatingPosition";
 
 export interface DateRange {
   start: Date | null;
@@ -74,8 +75,16 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
     const [visibleMonth, setVisibleMonth] = useState(value.start ?? new Date());
     const [pendingStart, setPendingStart] = useState<Date | null>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
-    const popupRef = useRef<HTMLDivElement>(null);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const popupRef = useRef<HTMLDivElement | null>(null);
+    const floating = useAnchoredFloatingPosition(isOpen, triggerRef, "bottom");
+    const positionPopup = floating.popupRef;
+    const setPopupRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        popupRef.current = node;
+        positionPopup(node);
+      },
+      [positionPopup]
+    );
 
     // Resets the visible month and any in-progress selection only when the
     // popup transitions from closed to open — deliberately NOT re-running
@@ -86,8 +95,6 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
       if (!isOpen) return;
       setVisibleMonth(value.start ?? new Date());
       setPendingStart(null);
-      const rect = triggerRef.current?.getBoundingClientRect();
-      if (rect) setPosition({ x: rect.left, y: rect.bottom + 8 });
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen]);
 
@@ -212,11 +219,10 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
         {isOpen && (
           <Portal>
             <div
-              ref={popupRef}
+              ref={setPopupRef}
+              data-floating-popup=""
               style={{
-                position: "fixed",
-                left: `${position.x}px`,
-                top: `${position.y}px`,
+                ...floating.style,
                 zIndex: 1000,
                 padding: spacingTokens.md,
                 backgroundColor: colorTokens.background.primary,

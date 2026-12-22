@@ -4,12 +4,13 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Portal } from "../primitives/Portal";
 import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
 import { CalendarGrid } from "./CalendarGrid";
 import { formatDisplayDate } from "./dateUtils";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
+import { useAnchoredFloatingPosition } from "../surfaces/floatingPosition";
 
 export interface DatePickerProps {
   /** Currently selected date, or `null` for no selection (controlled). */
@@ -81,14 +82,20 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     const [isOpen, setIsOpen] = useState(false);
     const [visibleMonth, setVisibleMonth] = useState(value ?? new Date());
     const triggerRef = useRef<HTMLButtonElement>(null);
-    const popupRef = useRef<HTMLDivElement>(null);
-    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const popupRef = useRef<HTMLDivElement | null>(null);
+    const floating = useAnchoredFloatingPosition(isOpen, triggerRef, "bottom");
+    const positionPopup = floating.popupRef;
+    const setPopupRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        popupRef.current = node;
+        positionPopup(node);
+      },
+      [positionPopup]
+    );
 
     useEffect(() => {
       if (!isOpen) return;
       setVisibleMonth(value ?? new Date());
-      const rect = triggerRef.current?.getBoundingClientRect();
-      if (rect) setPosition({ x: rect.left, y: rect.bottom + 8 });
     }, [isOpen, value]);
 
     useEffect(() => {
@@ -214,11 +221,10 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
         {isOpen && (
           <Portal>
             <div
-              ref={popupRef}
+              ref={setPopupRef}
+              data-floating-popup=""
               style={{
-                position: "fixed",
-                left: `${position.x}px`,
-                top: `${position.y}px`,
+                ...floating.style,
                 zIndex: 1000,
                 padding: spacingTokens.md,
                 backgroundColor: colorTokens.background.primary,

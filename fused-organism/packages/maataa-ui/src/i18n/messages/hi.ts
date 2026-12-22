@@ -1631,7 +1631,6 @@ export const hi: Readonly<Record<string, string>> = {
     "चालू करने के लिए: साइट सेटिंग्स खोलें (पता बार के बाईं ओर का आइकन), {kind} को 'अनुमति दें' पर करें, फिर पेज दोबारा लोड करें।",
   Today: "आज",
   "Today’s scenes": "आज के सीन",
-  "TODO: Implement privacy request workflow": "TODO: निजता अनुरोध प्रक्रिया बनानी है",
   Tools: "औज़ार",
   "Top shot": "टॉप शॉट",
   Topic: "विषय",

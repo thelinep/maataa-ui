@@ -77,6 +77,36 @@ describe("GeoMap", () => {
     });
   });
 
+  it("keeps the portaled map tooltip beside a non-origin cursor and inside the viewport", async () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 768 });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function () {
+      return {
+        x: 0,
+        y: 0,
+        top: 0,
+        left: 0,
+        right: 120,
+        bottom: 40,
+        width: 120,
+        height: 40,
+        toJSON: () => ({}),
+      } as DOMRect;
+    });
+    render(<GeoMap pins={pins} />);
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "London" }), {
+      clientX: 308,
+      clientY: 208,
+    });
+    const tooltip = await screen.findByRole("tooltip");
+    await waitFor(() => expect(tooltip.style.left).not.toBe("16px"));
+    expect(Number.parseFloat(tooltip.style.left)).toBeGreaterThanOrEqual(16);
+    expect(Number.parseFloat(tooltip.style.top)).toBeGreaterThanOrEqual(16);
+    expect(Number.parseFloat(tooltip.style.left)).toBeLessThanOrEqual(888);
+    expect(Number.parseFloat(tooltip.style.top)).toBeLessThanOrEqual(712);
+    vi.restoreAllMocks();
+  });
+
   it("hides the tooltip on mouse leave", async () => {
     render(<GeoMap pins={pins} />);
     const pin = screen.getByRole("button", { name: "London" });

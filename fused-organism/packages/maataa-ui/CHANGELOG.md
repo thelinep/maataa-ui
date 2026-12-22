@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.27
+
+### Patch Changes
+
+- Fix portal popup positioning, ship the shared frame stylesheet, theme trust and AI surfaces, and replace the privacy-request placeholder with a callback-driven list.
+
 ## 1.0.0-alpha.26
 
 ### Patch Changes
