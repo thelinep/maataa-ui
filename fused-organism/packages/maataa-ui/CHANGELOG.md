@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## 1.0.0-alpha.28
+
+### Patch Changes
+
+- Replace remaining component color literals with semantic theme tokens and correct the shared frame font token.
+
 ## 1.0.0-alpha.27
 
 ### Patch Changes
