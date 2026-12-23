@@ -1,5 +1,11 @@
 # @maataa/tokens
 
+## 0.4.2-alpha.12
+
+### Patch Changes
+
+- Ship accessible overlays, semantic dark text, and new shared components.
+
 ## 0.4.2-alpha.11
 
 ### Patch Changes

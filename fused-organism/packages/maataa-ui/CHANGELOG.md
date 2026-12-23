@@ -6,6 +6,17 @@
 
 - Load Hindi strings as a locale-specific chunk, keep theme fonts and kernel integration on explicit subpaths, mark CSS side effects, and remove ten empty TODO-only exports: code, deploy, devices, effects, hud, mobile, notebook, observability, runtime, topology.
 
+## 1.0.0-alpha.29
+
+### Patch Changes
+
+- Ship accessible overlays, semantic dark text, and new shared components.
+- Updated dependencies
+  - @maataa/primitives@0.4.2-alpha.12
+  - @maataa/tokens@0.4.2-alpha.12
+  - @maataa/governance@0.4.2-alpha.12
+  - @maataa/react@0.4.2-alpha.12
+
 ## 1.0.0-alpha.28
 
 ### Patch Changes

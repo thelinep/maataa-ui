@@ -1,5 +1,13 @@
 # @maataa/renderer
 
+## 0.4.2-alpha.12
+
+### Patch Changes
+
+- @maataa/contracts@0.4.2-alpha.12
+  - @maataa/core@0.4.2-alpha.12
+  - @maataa/registry@0.4.2-alpha.12
+
 ## 0.4.2-alpha.11
 
 ### Patch Changes

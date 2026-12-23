@@ -16,6 +16,14 @@
   secondary styles. New style-engine exports: `CONTROL_ATTRIBUTE`,
   `CONTROL_HEIGHTS`, `controlCss`.
 
+## 0.4.2-alpha.12
+
+### Patch Changes
+
+- Ship accessible overlays, semantic dark text, and new shared components.
+- Updated dependencies
+  - @maataa/tokens@0.4.2-alpha.12
+
 ## 0.4.2-alpha.11
 
 ### Patch Changes
