@@ -52,6 +52,7 @@
     "test:admin": "node --test apps/admin-template/*.test.mjs apps/tlps-application/*.test.mjs",
     "dev:tlps-api": "node scripts/run-local-tlps-api.mjs",
     "test:spatial:browser": "npm run build:ui && node scripts/smoke-tlps-spatial.mjs",
+    "pretest:ui": "npm run build --workspace=@maataa/tokens",
     "test:ui": "npm exec --workspace=@maataa/ui -- vitest run && npm run test --workspace=@maataa/film && npm run test --workspace=@maataa/labs",
     "test:ui:smoke": "node --loader ./scripts/extensionless-loader.mjs scripts/smoke-ui-product.mjs",
     "check:ui-types": "node_modules/typescript/bin/tsc --project packages/maataa-ui/tsconfig.json --noEmit",

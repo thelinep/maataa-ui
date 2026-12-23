@@ -187,8 +187,8 @@ export const darkColorTokens: ColorPalette = {
   semantic: {
     success: { bg: "rgba(93, 211, 90, 0.16)", text: "#5DD35A" },
     warning: { bg: "rgba(232, 162, 60, 0.16)", text: "#E8A23C" },
-    error: { bg: "rgba(240, 56, 48, 0.16)", text: "#F03830" },
-    info: { bg: "rgba(60, 143, 208, 0.16)", text: "#3C8FD0" },
+    error: { bg: "rgba(240, 56, 48, 0.16)", text: "#FF6B63" },
+    info: { bg: "rgba(60, 143, 208, 0.16)", text: "#6FB3EA" },
   },
 
   shadow: {

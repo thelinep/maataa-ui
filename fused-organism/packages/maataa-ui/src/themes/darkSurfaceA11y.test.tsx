@@ -10,11 +10,15 @@ import { ThemeStyle } from "./ThemeStyle";
 import { darkTheme } from "../tokens";
 
 describe("dark theme semantic surfaces", () => {
-  it("keeps warning badges, toast actions, undo and lists accessible", async () => {
+  it("keeps semantic badges, toast actions, undo and list components accessible", async () => {
     render(<>
       <ThemeStyle theme={darkTheme} />
-      <Badge variant="warning">Review</Badge>
-      <Toast id="warning" message="Check the item" type="warning" duration={0} onClose={() => undefined} action={{ label: "Review", onClick: () => undefined }} />
+      <Badge tone="danger">Error badge</Badge>
+      <Badge tone="info">Info badge</Badge>
+      <Badge tone="warning">Warning badge</Badge>
+      <Toast id="error" message="Check the error" type="error" duration={0} onClose={() => undefined} />
+      <Toast id="info" message="Check the info" type="info" duration={0} onClose={() => undefined} />
+      <Toast id="warning" message="Check the warning" type="warning" duration={0} onClose={() => undefined} action={{ label: "Review", onClick: () => undefined }} />
       <UndoSnackbar message="Item removed" onUndo={() => undefined} onDismiss={() => undefined} />
       <TagInput label="Departments" value={["Camera"]} onChange={() => undefined} />
     </>);
