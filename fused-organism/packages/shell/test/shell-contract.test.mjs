@@ -57,6 +57,19 @@ test("server preference selects the shell mode without inline styles or style ta
   assert.doesNotMatch(html, /<style\b/);
 });
 
+test("contained shell opts into parent height and resets rail list defaults", async () => {
+  const tree = React.createElement(
+    shell.ShellProvider,
+    { user: { id: "demo", name: "Asha" }, preferences },
+    React.createElement(shell.ShellFrame, { navModel: model, pageTitle: "Today", contained: true }, "Work"),
+  );
+  const html = renderToStaticMarkup(tree);
+  assert.match(html, /data-contained="true"/);
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.maataa-shell\[data-contained="true"\]\s*\{[^}]*min-height:\s*100%;/);
+  assert.match(css, /\.maataa-shell__rail ul,\s*\.maataa-shell__rail li\s*\{[^}]*list-style:\s*none;/);
+});
+
 test("production top mode renders six grouped disclosure menus and named controls", () => {
   const groups = ["Plan", "Create", "Produce", "Post", "Release", "Business"].map((label) => ({
     id: label.toLowerCase(),

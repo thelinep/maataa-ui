@@ -17,6 +17,15 @@
   flex-direction: column;
   min-width: 0;
 }
+.maataa-shell[data-contained="true"] {
+  min-height: 100%;
+}
+.maataa-shell__rail ul,
+.maataa-shell__rail li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .maataa-shell * {
   box-sizing: border-box;
 }

@@ -29,5 +29,15 @@ describe("GanttTimeline", () => {
     expect(screen.getByRole("rowheader", { name: /Milestone: Picture lock/ })).toBeInTheDocument();
     expect(screen.getByText("60%")).toBeInTheDocument();
     expect(screen.getByText(/Camera team double-booked/)).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Progress" })).toBeVisible();
+  });
+
+  it("clamps progress values to the documented 0–1 range", () => {
+    render(<GanttTimeline tasks={[
+      { id: "over", name: "Over", start: new Date(2026, 0, 1), end: new Date(2026, 0, 2), progress: 1.2 },
+      { id: "under", name: "Under", start: new Date(2026, 0, 3), end: new Date(2026, 0, 4), progress: -0.2 },
+    ]} />);
+    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByText("0%")).toBeInTheDocument();
   });
 });

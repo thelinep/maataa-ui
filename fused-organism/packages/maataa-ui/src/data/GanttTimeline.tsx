@@ -82,7 +82,8 @@ MilestoneMarker.displayName = "MilestoneMarker";
 
 /**
  * GanttTimeline
- * A real table (task, dates, progress) with the bar in a decorative column,
+ * A real table (task, dates, progress) with the bar in a decorative column.
+ * `GanttTask.progress` is a 0–1 value; values outside that range are clamped.
  * so the schedule is readable without seeing the bars. Milestones get their
  * own rows and a marker line.
  */
@@ -148,8 +149,10 @@ export function GanttTimeline({
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) =>
-            r.kind === "task" ? (
+          {rows.map((r) => {
+            if (r.kind === "task") {
+              const progress = r.t.progress === undefined ? undefined : Math.min(1, Math.max(0, r.t.progress));
+              return (
               <tr key={r.t.id}>
                 <th scope="row" style={{ ...td, textAlign: "left", fontWeight: 500 }}>
                   {r.t.name}
@@ -170,7 +173,7 @@ export function GanttTimeline({
                   {date(r.t.start)} – {date(r.t.end)}
                 </td>
                 <td style={td}>
-                  {r.t.progress !== undefined ? `${Math.round(r.t.progress * 100)}%` : "—"}
+                  {progress !== undefined ? `${Math.round(progress * 100)}%` : "—"}
                   {r.t.conflict && (
                     <span
                       style={{
@@ -213,7 +216,7 @@ export function GanttTimeline({
                     >
                       <div
                         style={{
-                          width: `${(r.t.progress ?? 0) * 100}%`,
+                          width: `${(progress ?? 0) * 100}%`,
                           height: "100%",
                           background: colorTokens.interactive.primary,
                         }}
@@ -222,7 +225,9 @@ export function GanttTimeline({
                   </div>
                 </td>
               </tr>
-            ) : (
+              );
+            }
+            return (
               <tr key={r.m.id}>
                 <th scope="row" style={{ ...td, textAlign: "left", fontWeight: 500 }}>
                   {t("Milestone: {name}", { name: r.m.name })}
@@ -243,8 +248,8 @@ export function GanttTimeline({
                   </div>
                 </td>
               </tr>
-            )
-          )}
+            );
+          })}
         </tbody>
       </table>
     </div>

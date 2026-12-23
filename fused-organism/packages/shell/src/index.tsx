@@ -229,6 +229,8 @@ export interface ShellFrameProps {
   topBarContent?: React.ReactNode;
   /** Replace the default command/view/helper/account actions with product controls. */
   hideShellActions?: boolean;
+  /** Fill the parent height instead of claiming the full viewport height. */
+  contained?: boolean;
   pageIntro?: PageIntro;
   helper?: React.ReactNode;
   mobileItems?: NavItem[];
@@ -246,6 +248,7 @@ export function ShellFrame({
   productName = "MAATAA",
   topBarContent,
   hideShellActions = false,
+  contained = false,
   pageIntro,
   helper,
   mobileItems,
@@ -388,7 +391,7 @@ export function ShellFrame({
     </nav>
   );
   return (
-    <div className={`maataa-shell maataa-shell--${mode}`} data-testid="shell-frame">
+    <div className={`maataa-shell maataa-shell--${mode}`} data-contained={contained || undefined} data-testid="shell-frame">
       <ShellSkipLink />
       <ShellTopBar brand={productName}>
         <button
