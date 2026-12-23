@@ -8,6 +8,7 @@ import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
 import { useDialogFocus } from "./focusManagement";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 
@@ -15,13 +16,17 @@ export interface DrawerProps {
   /**
    * Whether the drawer is open
    */
-  isOpen: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
 
   /**
    * Called when the backdrop is clicked, the close button is pressed,
    * or the Escape key is pressed
    */
-  onClose: () => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
 
   /**
    * Edge the drawer slides in from
@@ -70,7 +75,9 @@ const placementStyles: Record<DrawerPlacement, (size: string) => React.CSSProper
  * ```
  */
 export const Drawer: React.FC<DrawerProps> = ({
+  open,
   isOpen,
+  onOpenChange,
   onClose,
   placement = "right",
   title,
@@ -78,19 +85,22 @@ export const Drawer: React.FC<DrawerProps> = ({
   size = "320px",
   children,
 }) => {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const close = React.useCallback(() => requestOverlayClose(onOpenChange, onClose), [onOpenChange, onClose]);
+  warnDeprecatedOverlayProps("Drawer", isOpen !== undefined || onClose !== undefined);
   const t = useT();
   const dialogRef = useRef<HTMLDivElement | null>(null);
-  useDialogFocus(isOpen, dialogRef, onClose);
+  useDialogFocus(visible, dialogRef, close);
   useEffect(() => {
-    if (!isOpen) return;
+    if (!visible) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen]);
+  }, [visible]);
 
-  if (!isOpen) return null;
+  if (!visible) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(
@@ -105,7 +115,7 @@ export const Drawer: React.FC<DrawerProps> = ({
         zIndex: zIndexTokens.modal,
         animation: "maataa-drawer-fade-in 0.2s ease",
       }}
-      onClick={onClose}
+      onClick={close}
     >
       <div
         ref={dialogRef}
@@ -148,7 +158,7 @@ export const Drawer: React.FC<DrawerProps> = ({
             )}
             {closeButton && (
               <button
-                onClick={onClose}
+                onClick={close}
                 aria-label={t("Close")}
                 style={{
                   background: "none",

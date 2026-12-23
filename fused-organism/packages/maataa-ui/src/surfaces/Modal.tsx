@@ -7,10 +7,17 @@ import { useT } from "../i18n/LocaleProvider";
 import React from "react";
 import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
 import { Portal } from "../primitives/Portal";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 
 export interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+  /** Controlled visibility. */
+  open?: boolean;
+  /** Called when the overlay requests a visibility change. */
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   title?: string;
   /**
    * Accessible name for a modal without a visible `title`. Ignored when
@@ -45,7 +52,9 @@ const FOCUSABLE =
   'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
 export const Modal: React.FC<ModalProps> = ({
+  open,
   isOpen,
+  onOpenChange,
   onClose,
   title,
   ariaLabel,
@@ -54,28 +63,33 @@ export const Modal: React.FC<ModalProps> = ({
   size = "md",
   children,
 }) => {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const close = React.useCallback(() => requestOverlayClose(onOpenChange, onClose), [onOpenChange, onClose]);
+  warnDeprecatedOverlayProps("Modal", isOpen !== undefined || onClose !== undefined);
   const t = useT();
   const titleId = React.useId();
   const dialogRef = React.useRef<HTMLDivElement | null>(null);
-  const onCloseRef = React.useRef(onClose);
-  onCloseRef.current = onClose;
+  const [dialogNode, setDialogNode] = React.useState<HTMLDivElement | null>(null);
+  const onCloseRef = React.useRef(close);
+  onCloseRef.current = close;
 
   // Lock page scroll while open, restoring whatever was there before.
   React.useEffect(() => {
-    if (!isOpen) return;
+    if (!visible) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [isOpen]);
+  }, [visible]);
 
   // Focus management: move focus into the dialog on open, keep Tab inside
   // it, close on Escape, and return focus to the opener on close.
   React.useEffect(() => {
-    if (!isOpen) return;
+    if (!visible) return;
     const opener = document.activeElement as HTMLElement | null;
-    const dialog = dialogRef.current;
+    const dialog = dialogNode;
+    if (!dialog) return;
     const focusables = () =>
       dialog
         ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
@@ -115,9 +129,9 @@ export const Modal: React.FC<ModalProps> = ({
       document.removeEventListener("keydown", onKeyDown);
       if (opener && typeof opener.focus === "function" && document.contains(opener)) opener.focus();
     };
-  }, [isOpen]);
+  }, [visible, dialogNode]);
 
-  if (!isOpen) return null;
+  if (!visible) return null;
 
   return (
     <Portal>
@@ -136,10 +150,10 @@ export const Modal: React.FC<ModalProps> = ({
         zIndex: zIndexTokens.modal,
         animation: "fadeIn 0.2s ease",
       }}
-      onClick={onClose}
+      onClick={close}
     >
       <div
-        ref={dialogRef}
+        ref={(node) => { dialogRef.current = node; setDialogNode(node); }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
@@ -185,7 +199,7 @@ export const Modal: React.FC<ModalProps> = ({
             {closeButton && (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={close}
                 aria-label={t("Close")}
                 style={{
                   background: "none",

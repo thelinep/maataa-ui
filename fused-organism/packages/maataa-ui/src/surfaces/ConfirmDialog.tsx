@@ -8,11 +8,16 @@ import React, { useEffect, useId, useState } from "react";
 import { Modal } from "./Modal";
 import { Button } from "../primitives/Button";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 
 export interface ConfirmDialogProps {
-  isOpen: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
   /** Called on Cancel, Escape or the close button */
-  onCancel: () => void;
+  /** @deprecated Use `onOpenChange`. */
+  onCancel?: () => void;
   /** Called on the confirming button */
   onConfirm: () => void;
   /** A question, e.g. "Archive this project?" */
@@ -41,7 +46,9 @@ export interface ConfirmDialogProps {
  * ```
  */
 export function ConfirmDialog({
+  open,
   isOpen,
+  onOpenChange,
   onCancel,
   onConfirm,
   title,
@@ -51,19 +58,22 @@ export function ConfirmDialog({
   destructive = false,
   busy = false,
 }: ConfirmDialogProps) {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const cancel = React.useCallback(() => requestOverlayClose(onOpenChange, onCancel), [onOpenChange, onCancel]);
+  warnDeprecatedOverlayProps("ConfirmDialog", isOpen !== undefined || onCancel !== undefined);
   const t = useT();
   const cancelLabel = cancelLabelProp ?? t("Cancel");
   const confirmLabel = confirmLabelProp ?? t("Confirm");
   return (
     <Modal
-      isOpen={isOpen}
-      onClose={onCancel}
+      open={visible}
+      onOpenChange={(next) => { if (!next) cancel(); }}
       title={title}
       size="sm"
       closeButton={false}
       footer={
         <div style={{ display: "flex", justifyContent: "flex-end", gap: spacingTokens.sm }}>
-          <Button variant="secondary" onClick={onCancel}>
+          <Button variant="secondary" onClick={cancel}>
             {cancelLabel}
           </Button>
           <Button
@@ -103,7 +113,9 @@ export interface TypedConfirmDialogProps extends Omit<ConfirmDialogProps, "destr
  * ```
  */
 export function TypedConfirmDialog({
+  open,
   isOpen,
+  onOpenChange,
   onCancel,
   onConfirm,
   title,
@@ -113,25 +125,27 @@ export function TypedConfirmDialog({
   cancelLabel: cancelLabelProp,
   busy = false,
 }: TypedConfirmDialogProps) {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const cancel = React.useCallback(() => requestOverlayClose(onOpenChange, onCancel), [onOpenChange, onCancel]);
   const t = useT();
   const cancelLabel = cancelLabelProp ?? t("Cancel");
   const confirmLabel = confirmLabelProp ?? t("Delete");
   const id = useId();
   const [typed, setTyped] = useState("");
   useEffect(() => {
-    if (!isOpen) setTyped("");
-  }, [isOpen]);
+    if (!visible) setTyped("");
+  }, [visible]);
   const matches = typed.trim() === confirmationText;
   return (
     <Modal
-      isOpen={isOpen}
-      onClose={onCancel}
+      open={visible}
+      onOpenChange={(next) => { if (!next) cancel(); }}
       title={title}
       size="sm"
       closeButton={false}
       footer={
         <div style={{ display: "flex", justifyContent: "flex-end", gap: spacingTokens.sm }}>
-          <Button variant="secondary" onClick={onCancel}>
+          <Button variant="secondary" onClick={cancel}>
             {cancelLabel}
           </Button>
           <Button

@@ -7,6 +7,8 @@ import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import { Modal } from "./Modal";
 import { SearchWithResults, type SearchResult } from "../forms/SearchWithResults";
+import { Kbd } from "../typography/Kbd";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 
 export interface Command {
   id: string;
@@ -21,8 +23,12 @@ export interface Command {
 }
 
 export interface CommandPaletteProps {
-  isOpen: boolean;
-  onClose: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   commands: Command[];
   /** @default 'Go to or do…' */
   title?: string;
@@ -72,17 +78,23 @@ export function useCommandPaletteShortcut(open: () => void) {
  * ```
  */
 export function CommandPalette({
+  open,
   isOpen,
+  onOpenChange,
   onClose,
   commands,
   title: titleProp,
 }: CommandPaletteProps) {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const close = React.useCallback(() => requestOverlayClose(onOpenChange, onClose), [onOpenChange, onClose]);
+  warnDeprecatedOverlayProps("CommandPalette", isOpen !== undefined || onClose !== undefined);
   const t = useT();
   const title = titleProp ?? t("Go to or do…");
+  const shortcutPlatform = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "mac" : "other";
   const [query, setQuery] = useState("");
   useEffect(() => {
-    if (!isOpen) setQuery("");
-  }, [isOpen]);
+    if (!visible) setQuery("");
+  }, [visible]);
   const matches = useMemo(() => filterCommands(commands, query), [commands, query]);
   const results: SearchResult[] = matches.map((c) => ({
     id: c.id,
@@ -92,7 +104,10 @@ export function CommandPalette({
     hint: c.shortcut,
   }));
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={title} size="md" closeButton={false}>
+    <Modal open={visible} onOpenChange={(next) => { if (!next) close(); }} title={title} size="md" closeButton={false}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, marginBottom: 8 }}>
+        <span>{t("Keyboard shortcut")}</span><Kbd keys={[shortcutPlatform === "mac" ? "Command" : "Ctrl", "K"]} platform={shortcutPlatform} />
+      </div>
       <SearchWithResults
         label={t("Search commands")}
         hideLabel
@@ -102,10 +117,10 @@ export function CommandPalette({
         results={results}
         placeholder={t("Type a page or action")}
         emptyText={t("No commands match")}
-        onEscape={onClose}
+        onEscape={close}
         onSelect={(r) => {
           const cmd = commands.find((c) => c.id === r.id);
-          onClose();
+          close();
           cmd?.run();
         }}
       />

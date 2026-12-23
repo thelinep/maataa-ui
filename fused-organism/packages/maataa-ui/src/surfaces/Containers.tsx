@@ -6,8 +6,9 @@
 
 import { useT, msg } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { Portal } from "../primitives/Portal";
 import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 
 const cardBase: React.CSSProperties = {
@@ -769,8 +770,12 @@ export function PreviewFrame({ title, children, code, viewports = true }: Previe
 /* ───────────────────────── FullScreenModal ───────────────────────── */
 
 export interface FullScreenModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   title: string;
   children: React.ReactNode;
   /** Buttons on the right of the header (e.g. Save) */
@@ -786,22 +791,29 @@ export interface FullScreenModalProps {
  * and the page behind is inert and does not scroll.
  */
 export function FullScreenModal({
+  open,
   isOpen,
+  onOpenChange,
   onClose,
   title,
   children,
   actions,
   closeLabel: closeLabelProp,
 }: FullScreenModalProps) {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const close = React.useCallback(() => requestOverlayClose(onOpenChange, onClose), [onOpenChange, onClose]);
+  warnDeprecatedOverlayProps("FullScreenModal", isOpen !== undefined || onClose !== undefined);
   const t = useT();
   const closeLabel = closeLabelProp ?? t("Close");
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
+  const [dialogNode, setDialogNode] = useState<HTMLDivElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!visible) return undefined;
     opener.current = document.activeElement as HTMLElement | null;
+    if (!dialogNode) return undefined;
     heading.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -814,18 +826,19 @@ export function FullScreenModal({
       siblings.forEach((el) => el.removeAttribute("inert"));
       opener.current?.focus?.();
     };
-  }, [isOpen]);
-  if (!isOpen) return null;
-  return createPortal(
+  }, [visible, dialogNode]);
+  if (!visible) return null;
+  return (
+    <Portal>
     <div
-      ref={ref}
+      ref={(node) => { ref.current = node; setDialogNode(node); }}
       role="dialog"
       aria-modal="true"
       aria-labelledby={id}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.stopPropagation();
-          onClose();
+          close();
           return;
         }
         if (e.key !== "Tab" || !ref.current) return;
@@ -869,7 +882,7 @@ export function FullScreenModal({
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={close}
           style={{
             minHeight: 44,
             padding: "0 12px",
@@ -895,7 +908,7 @@ export function FullScreenModal({
         {actions}
       </header>
       <div style={{ flex: 1, overflow: "auto", padding: spacingTokens.lg }}>{children}</div>
-    </div>,
-    document.body
+    </div>
+    </Portal>
   );
 }

@@ -8,6 +8,7 @@ import { Portal } from "../primitives/Portal";
 import { Stack } from "../primitives/Stack";
 import { colorTokens, spacingTokens, radiusTokens, zIndexTokens } from "../tokens";
 import { useAnchoredFloatingPosition } from "./floatingPosition";
+import { requestOverlayClose, warnDeprecatedOverlayProps } from "./overlayState";
 
 /** Assigns a node to a forwarded ref (callback or object form). */
 function assignRef<T>(ref: React.ForwardedRef<T>, node: T | null): void {
@@ -40,12 +41,20 @@ export interface PopoverProps {
   /**
    * Whether popover is controlled
    */
+  open?: boolean;
+  /** @deprecated Use `open`. */
   isOpen?: boolean;
 
   /**
    * Callback when popover open state changes
    */
   onOpenChange?: (isOpen: boolean) => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
+  /** @deprecated Use `onOpenChange`. */
+  onDismiss?: () => void;
+  /** @deprecated Use `onOpenChange`. */
+  onCancel?: () => void;
 
   /**
    * Whether popover is disabled
@@ -71,13 +80,20 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
       children,
       position = "bottom",
       title,
-      isOpen: controlledIsOpen,
+      open: controlledOpen,
+      isOpen: legacyIsOpen,
       onOpenChange,
+      onClose,
+      onDismiss,
+      onCancel,
       disabled = false,
     },
     ref
   ) => {
+    const deprecatedUsed = legacyIsOpen !== undefined || onClose !== undefined || onDismiss !== undefined || onCancel !== undefined;
+    warnDeprecatedOverlayProps("Popover", deprecatedUsed);
     const [uncontrolledIsOpen, setUncontrolledIsOpen] = useState(false);
+    const controlledIsOpen = controlledOpen ?? legacyIsOpen;
     const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : uncontrolledIsOpen;
     const triggerRef = useRef<HTMLDivElement | null>(null);
     const popoverRef = useRef<HTMLDivElement | null>(null);
@@ -101,10 +117,11 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
       (newIsOpen: boolean) => {
         if (!disabled) {
           setUncontrolledIsOpen(newIsOpen);
-          onOpenChange?.(newIsOpen);
+          if (onOpenChange) onOpenChange(newIsOpen);
+          else if (!newIsOpen) requestOverlayClose(undefined, onClose ?? onDismiss ?? onCancel);
         }
       },
-      [disabled, onOpenChange]
+      [disabled, onOpenChange, onClose, onDismiss, onCancel]
     );
 
     const handleClickOutside = useCallback(

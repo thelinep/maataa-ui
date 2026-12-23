@@ -7,17 +7,22 @@ import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
 import { useDialogFocus } from "./focusManagement";
+import { requestOverlayClose, resolveOverlayOpen, warnDeprecatedOverlayProps } from "./overlayState";
 
 export interface SheetProps {
   /**
    * Whether the sheet is open
    */
-  isOpen: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `open`. */
+  isOpen?: boolean;
 
   /**
    * Called when the backdrop is clicked or the Escape key is pressed
    */
-  onClose: () => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
 
   /**
    * Title shown above the content, with a drag handle above it
@@ -70,14 +75,19 @@ function getDesktopViewportSnapshot() {
  * ```
  */
 export const Sheet: React.FC<SheetProps> = ({
+  open,
   isOpen,
+  onOpenChange,
   onClose,
   title,
   height = "md",
   children,
 }) => {
+  const visible = resolveOverlayOpen(open, isOpen);
+  const close = React.useCallback(() => requestOverlayClose(onOpenChange, onClose), [onOpenChange, onClose]);
+  warnDeprecatedOverlayProps("Sheet", isOpen !== undefined || onClose !== undefined);
   const dialogRef = useRef<HTMLDivElement | null>(null);
-  useDialogFocus(isOpen, dialogRef, onClose);
+  useDialogFocus(visible, dialogRef, close);
   const desktopViewport = useSyncExternalStore(
     subscribeToDesktopViewport,
     getDesktopViewportSnapshot,
@@ -85,21 +95,21 @@ export const Sheet: React.FC<SheetProps> = ({
   );
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!visible) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen]);
+  }, [visible]);
 
-  if (!isOpen) return null;
+  if (!visible) return null;
   if (typeof document === "undefined") return null;
 
   return createPortal(
     <div
       className="maataa-sheet-backdrop"
-      onClick={onClose}
+      onClick={close}
       style={{
         position: "fixed",
         inset: 0,
