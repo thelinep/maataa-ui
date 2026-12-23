@@ -3,7 +3,7 @@
  * React Portal wrapper for rendering content outside DOM hierarchy
  */
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { createPortal } from "react-dom";
 
 export interface PortalProps {
@@ -34,14 +34,6 @@ export interface PortalProps {
  * Useful for modals, dropdowns, tooltips, etc.
  */
 export const Portal = ({ children, target, className, style }: PortalProps) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) return null;
-
   const targetElement = target || (typeof document !== "undefined" ? document.body : null);
 
   if (!targetElement) return null;

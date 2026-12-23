@@ -49,13 +49,13 @@ describe("CrewIdCard", () => {
     expect(within(back).getByText("+91 98100 22222")).toBeInTheDocument();
   });
 
-  it("translates built-in department names", () => {
+  it("translates built-in department names", async () => {
     render(
       <LocaleProvider locale="hi-IN">
         <CrewIdCard person={moti} production="Bhairav" organisation="VFS" side="front" />
       </LocaleProvider>,
     );
-    expect(screen.getByText("पशु देखभाल")).toBeInTheDocument();
+    expect(await screen.findByText("पशु देखभाल")).toBeInTheDocument();
   });
 });
 

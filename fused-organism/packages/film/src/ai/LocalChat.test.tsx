@@ -239,13 +239,13 @@ describe("LocalChat", () => {
     expect(seen[0].at(-1)?.content).toBe("/unknown thing");
   });
 
-  it("speaks Hindi", () => {
+  it("speaks Hindi", async () => {
     render(
       <LocaleProvider locale="hi-IN">
         <LocalChat send={fakeTransport([])} />
       </LocaleProvider>,
     );
-    expect(screen.getByRole("textbox", { name: "आपका संदेश" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "भेजें" })).toBeInTheDocument();
+    expect(await screen.findByRole("textbox", { name: "आपका संदेश" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "भेजें" })).toBeInTheDocument();
   });
 });
