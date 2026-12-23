@@ -1,6 +1,7 @@
 import React, { useId, useState, useSyncExternalStore } from "react";
 import { Button } from "../primitives/Button";
 import { colorTokens, spacingTokens } from "../tokens";
+export { Splitter, SplitterPanel, type SplitterProps, type SplitterPanelProps, type SplitterOrientation } from "./Splitter";
 
 const NARROW_QUERY = "(max-width: 1099px)";
 

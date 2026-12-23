@@ -2,14 +2,9 @@
  * @maataa/ui/typography
  * Category: typography
  *
- * TODO: Add components and utilities for this category
+ * Accessible text components with explicit semantic levels.
  */
 
-// Re-export types
-export type {};
-
-// Re-export components
-// export { } from './components';
-
-// Re-export utilities
-// export { } from './utils';
+export { Heading, type HeadingProps, type HeadingLevel } from "./Heading";
+export { Text, type TextProps, type TextTone } from "./Text";
+export { Kbd, type KbdProps, type KbdPlatform } from "./Kbd";

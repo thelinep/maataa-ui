@@ -5,6 +5,8 @@
  * a component is missing here.
  */
 export const hi: Readonly<Record<string, string>> = {
+  "Dismiss alert": "अलर्ट हटाएँ",
+  "Keyboard shortcut": "कीबोर्ड शॉर्टकट",
   " (large titles only)": " (सिर्फ़ बड़े शीर्षकों के लिए)",
   " (you)": " (आप)",
   " and ": " और ",

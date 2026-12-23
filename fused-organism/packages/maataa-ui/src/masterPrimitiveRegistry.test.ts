@@ -9,20 +9,20 @@ import {
 } from "./masterPrimitiveRegistry";
 
 describe("master primitive registry", () => {
-  it("contains the complete 57-category, 901-entry source inventory", () => {
+  it("contains the complete 57-category, 903-entry source inventory", () => {
     expect(masterPrimitiveRegistry).toHaveLength(57);
-    expect(masterPrimitiveRegistryItemCount).toBe(901);
+    expect(masterPrimitiveRegistryItemCount).toBe(903);
     expect(
       masterPrimitiveRegistry.reduce((count, category) => count + category.items.length, 0)
-    ).toBe(901);
+    ).toBe(903);
   });
 
   it("keeps UI primitives distinct from required product foundations", () => {
     const coverage = getPrimitiveRegistryCoverage();
     expect(coverage).toEqual({
-      total: 901,
-      implemented: 61,
-      planned: 813,
+      total: 903,
+      implemented: 67,
+      planned: 809,
       requiredFoundations: 27,
     });
     expect(

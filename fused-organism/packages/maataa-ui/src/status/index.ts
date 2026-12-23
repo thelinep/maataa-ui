@@ -17,6 +17,7 @@ export { Spinner } from "./Spinner";
 export { StepIndicator } from "./StepIndicator";
 export { ScanStatusBadge, scanStatusLabel } from "./ScanStatusBadge";
 export { Timer, formatDuration, spokenDuration } from "./Timer";
+export { Alert, type AlertProps, type AlertTone } from "./Alert";
 
 // Catalogue A: shared states
 export { Skeleton, type SkeletonProps } from "./Skeleton";

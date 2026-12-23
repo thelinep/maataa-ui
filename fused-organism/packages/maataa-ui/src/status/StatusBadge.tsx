@@ -9,7 +9,7 @@ import { Badge, type BadgeProps } from "../primitives/Badge";
 export type Readiness = "ready" | "partial" | "blocked" | "unknown";
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent" | "progress" | "error" | "alert";
 
-export interface StatusBadgeProps extends Omit<BadgeProps, "variant" | "children"> {
+export interface StatusBadgeProps extends Omit<BadgeProps, "variant" | "tone" | "children"> {
   /**
    * The readiness state to display
    */

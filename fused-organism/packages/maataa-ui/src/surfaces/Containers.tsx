@@ -806,7 +806,7 @@ export function FullScreenModal({
   const t = useT();
   const closeLabel = closeLabelProp ?? t("Close");
   const id = useId();
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const [dialogNode, setDialogNode] = useState<HTMLDivElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
