@@ -602,7 +602,7 @@ export function BiometricUnlock({
         style={{
           ...big(true),
           background: colorTokens.semantic.warning.bg,
-          color: colorTokens.text.primary,
+          color: colorTokens.semantic.warning.text,
           opacity: fails >= max ? 0.5 : 1,
         }}
       >

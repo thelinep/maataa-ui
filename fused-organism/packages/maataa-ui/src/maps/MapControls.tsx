@@ -11,7 +11,7 @@ import { VisuallyHidden } from "../primitives/VisuallyHidden";
 import { compassWord } from "./skyMath";
 
 const panel: React.CSSProperties = {
-  background: "rgba(255, 250, 240, 0.95)",
+  background: colorTokens.background.primary,
   border: `1px solid ${colorTokens.border.primary}`,
   borderRadius: 10,
   boxShadow: colorTokens.shadow.md,

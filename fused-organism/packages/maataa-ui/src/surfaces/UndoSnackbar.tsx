@@ -104,7 +104,7 @@ export function UndoSnackbar({
               borderRadius: 8,
               border: 0,
               background: colorTokens.semantic.warning.bg,
-              color: colorTokens.text.primary,
+              color: colorTokens.semantic.warning.text,
               fontWeight: 700,
               font: "inherit",
               cursor: "pointer",
