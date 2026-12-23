@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Badge } from "./Badge";
+import { colorTokens } from "../tokens";
 
 describe("Badge", () => {
   it("renders children text", () => {
@@ -21,6 +22,19 @@ describe("Badge", () => {
       expect(screen.getByText(variant)).toBeInTheDocument();
     }
   );
+
+  it.each(["neutral", "info", "success", "warning", "danger", "accent"] as const)(
+    "supports the canonical %s tone",
+    (tone) => {
+      render(<Badge tone={tone} data-testid="tone-badge">{tone}</Badge>);
+      expect(screen.getByTestId("tone-badge")).toBeInTheDocument();
+    }
+  );
+
+  it.each(["error", "alert"] as const)("maps deprecated %s variants to danger", (variant) => {
+    render(<Badge variant={variant} data-testid="legacy-badge">Legacy</Badge>);
+    expect(screen.getByTestId("legacy-badge")).toHaveStyle({ backgroundColor: colorTokens.semantic.error.bg });
+  });
 
   it.each(["sm", "md", "lg"] as const)("renders the %s size without throwing", (size) => {
     render(<Badge size={size}>{size}</Badge>);

@@ -6,18 +6,22 @@
 import React from "react";
 import { colorTokens, radiusTokens, spacingTokens, transitionTokens } from "@maataa/tokens";
 
-export type BadgeVariant = "default" | "success" | "warning" | "error" | "info";
+export type SemanticTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent";
+/** @deprecated Prefer the semantic `tone` prop. */
+export type BadgeVariant = "default" | "success" | "warning" | "error" | "alert" | "info" | "neutral" | "danger" | "accent";
 export type BadgeSize = "sm" | "md" | "lg";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  tone?: SemanticTone;
+  /** @deprecated Prefer `tone`; `error` and `alert` map to `danger`. */
   variant?: BadgeVariant;
   size?: BadgeSize;
   children: React.ReactNode;
   onDismiss?: () => void;
 }
 
-const variantStyles: Record<BadgeVariant, { bg: string; color: string; border: string }> = {
-  default: {
+const variantStyles: Record<SemanticTone, { bg: string; color: string; border: string }> = {
+  neutral: {
     bg: colorTokens.interactive.secondary,
     color: colorTokens.text.primary,
     border: `1px solid ${colorTokens.border.primary}`,
@@ -32,7 +36,7 @@ const variantStyles: Record<BadgeVariant, { bg: string; color: string; border: s
     color: colorTokens.semantic.warning.text,
     border: `1px solid ${colorTokens.semantic.warning.bg}`,
   },
-  error: {
+  danger: {
     bg: colorTokens.semantic.error.bg,
     color: colorTokens.semantic.error.text,
     border: `1px solid ${colorTokens.semantic.error.bg}`,
@@ -41,6 +45,11 @@ const variantStyles: Record<BadgeVariant, { bg: string; color: string; border: s
     bg: colorTokens.semantic.info.bg,
     color: colorTokens.semantic.info.text,
     border: `1px solid ${colorTokens.semantic.info.bg}`,
+  },
+  accent: {
+    bg: colorTokens.interactive.secondary,
+    color: colorTokens.interactive.primary,
+    border: `1px solid ${colorTokens.border.primary}`,
   },
 };
 
@@ -74,8 +83,10 @@ const sizeStyles: Record<BadgeSize, React.CSSProperties> = {
  * ```
  */
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ variant = "default", size = "md", onDismiss, children, style, ...props }, ref) => {
-    const styles = variantStyles[variant];
+  ({ tone, variant, size = "md", onDismiss, children, style, ...props }, ref) => {
+    const legacyTone = variant === "default" || variant === undefined ? "neutral" : variant;
+    const resolvedTone: SemanticTone = tone ?? (legacyTone === "error" || legacyTone === "alert" ? "danger" : legacyTone);
+    const styles = variantStyles[resolvedTone];
     const sizeStyle = sizeStyles[size];
 
     return (

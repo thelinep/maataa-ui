@@ -18,6 +18,12 @@ describe("record primitives", () => {
     }
   );
 
+  it.each(["error", "alert"] as const)("maps deprecated %s pill tone to danger", (tone) => {
+    render(<Pill tone={tone}>Legacy</Pill>);
+    expect(screen.getByText("Legacy")).toHaveClass("frame-pill-danger");
+    expect(screen.getByText("Legacy")).toHaveAttribute("data-maataa-pill", "danger");
+  });
+
   it("renders facts with semantic definition-list labels and values", () => {
     render(<FactList items={[{ id: "scene", label: "Scene", value: "12" }]} />);
     expect(screen.getByText("Scene").tagName).toBe("DT");

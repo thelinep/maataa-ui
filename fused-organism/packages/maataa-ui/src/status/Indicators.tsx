@@ -31,7 +31,8 @@ export interface CountBadgeProps {
   max?: number;
   /** Show a 0 badge @default false */
   showZero?: boolean;
-  tone?: "neutral" | "alert";
+  /** Semantic tone. `alert` is a deprecated alias for `danger`. */
+  tone?: "neutral" | "info" | "success" | "warning" | "danger" | "accent" | "alert";
 }
 
 /**
@@ -39,9 +40,9 @@ export interface CountBadgeProps {
  * Visible "12" (or "99+"), announced as "12 unread messages" — the exact
  * number even when capped visually.
  */
-export function CountBadge({ count, noun, max = 99, showZero, tone = "alert" }: CountBadgeProps) {
+export function CountBadge({ count, noun, max = 99, showZero, tone = "danger" }: CountBadgeProps) {
   if (count <= 0 && !showZero) return null;
-  const alert = tone === "alert";
+  const alert = tone === "alert" || tone === "danger";
   return (
     <span style={{ display: "inline-flex" }}>
       <span

@@ -7,7 +7,7 @@ import React from "react";
 import { Badge, type BadgeProps } from "../primitives/Badge";
 
 export type Readiness = "ready" | "partial" | "blocked" | "unknown";
-export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger" | "progress";
+export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent" | "progress" | "error" | "alert";
 
 export interface StatusBadgeProps extends Omit<BadgeProps, "variant" | "children"> {
   /**
@@ -31,7 +31,10 @@ const toneVariant: Record<BadgeTone, NonNullable<BadgeProps["variant"]>> = {
   success: "success",
   warning: "warning",
   danger: "error",
+  accent: "accent",
   progress: "info",
+  error: "error",
+  alert: "error",
 };
 
 /**

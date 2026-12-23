@@ -1,7 +1,7 @@
 import React from "react";
 import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
 
-export type PillTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent";
+export type PillTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent" | "error" | "alert";
 
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
   tone?: PillTone;
@@ -11,10 +11,11 @@ export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 /** Small semantic label. Color and borders are supplied by the active MAATAA theme. */
 export function Pill({ tone = "neutral", dot = false, children, className, ...props }: PillProps) {
+  const resolvedTone = tone === "error" || tone === "alert" ? "danger" : tone;
   return (
     <span
-      className={["frame-pill", `frame-pill-${tone}`, className].filter(Boolean).join(" ")}
-      data-maataa-pill={tone}
+      className={["frame-pill", `frame-pill-${resolvedTone}`, className].filter(Boolean).join(" ")}
+      data-maataa-pill={resolvedTone}
       data-dot={dot || undefined}
       {...props}
     >
