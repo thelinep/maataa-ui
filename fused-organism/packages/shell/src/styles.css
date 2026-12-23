@@ -1078,6 +1078,16 @@
     flex-basis: 405px;
   }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .maataa-shell--top .maataa-shell__topstrip > .maataa-shell__pagebar-slot {
+    flex: 0 0 320px;
+    flex-basis: 320px;
+    width: 320px;
+  }
+  .maataa-shell--top .maataa-shell__topstrip > .maataa-shell__pagebar-slot > .maataa-shell__pagebar {
+    flex-basis: 320px;
+  }
+}
 /* Embedded product top bars retain their own controls while yielding width on tablets. */
 @media (min-width: 1200px) {
   .maataa-shell .app-topbar--embedded .atb-search-mobile-trigger {

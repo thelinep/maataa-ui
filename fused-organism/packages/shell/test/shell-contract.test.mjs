@@ -193,6 +193,12 @@ test("production strip never clips its open group menus", async () => {
   assert.match(css, /\.maataa-shell__production-menu-panel \{[^}]*position: absolute/);
 });
 
+test("tablet top mode gives page actions the 320px compact overflow slot", async () => {
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /@media \(min-width: 768px\) and \(max-width: 1023px\) \{[\s\S]*?\.maataa-shell--top \.maataa-shell__topstrip > \.maataa-shell__pagebar-slot \{[^}]*width: 320px;/);
+  assert.match(css, /@container \(max-width: 330px\)/);
+});
+
 test("mobile bottom navigation can shrink below its min-content width", async () => {
   const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
   const mobile =
