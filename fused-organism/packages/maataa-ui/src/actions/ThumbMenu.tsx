@@ -7,7 +7,8 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { useT } from "../i18n/LocaleProvider";
-import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 import type { MenuAction } from "./MenuButton";
 
 export type ThumbHand = "right" | "left";
@@ -398,12 +399,12 @@ export function ThumbMenu({
         [side]: fixed ? 24 : undefined,
         width: BUTTON,
         height: BUTTON,
-        zIndex: 60,
+        zIndex: zIndexTokens.sticky,
         ...style,
       }}
     >
       <style>{`@media (prefers-reduced-motion: no-preference){.maataa-thumb-menu li{animation:maataa-thumb-in 120ms ease-out both}}@keyframes maataa-thumb-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}`}</style>
-      {menu}
+      {fixed ? <Portal>{menu}</Portal> : menu}
       <button
         ref={button}
         type="button"

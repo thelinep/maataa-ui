@@ -7,7 +7,7 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useRef } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { BrandLogo } from "./BrandLogo";
 
 function resolveCanvasColor(canvas: HTMLCanvasElement, token: string): string {
@@ -74,7 +74,7 @@ function SplashFrame({
         position: contained ? "relative" : "fixed",
         inset: contained ? undefined : 0,
         height: contained ? 320 : undefined,
-        zIndex: 2000,
+        zIndex: zIndexTokens.modal,
         display: "grid",
         placeItems: "center",
         background,

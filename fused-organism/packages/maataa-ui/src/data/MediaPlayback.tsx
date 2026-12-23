@@ -573,7 +573,7 @@ export function AudioPlayer({ src, title, subtitle, transcript }: AudioPlayerPro
           >
             {tx("Transcript")}
           </summary>
-          <div style={{ padding: "8px 0", maxHeight: 240, overflow: "auto" }} tabIndex={0}>
+          <div role="region" aria-label={tx("Transcript")} style={{ padding: "8px 0", maxHeight: 240, overflow: "auto", position: "relative" }} tabIndex={0}>
             {transcript}
           </div>
         </details>

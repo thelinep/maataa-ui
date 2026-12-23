@@ -5,6 +5,7 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useState } from "react";
+import { useResponsiveChartWidth } from "./useResponsiveChartWidth";
 import { chartTokens, colorTokens, typographyTokens } from "../tokens";
 import type { ChartSeries } from "./LineChart";
 import { ChartTooltip, type ChartTooltipState } from "./ChartTooltip";
@@ -61,7 +62,7 @@ export const BarChart = React.forwardRef<SVGSVGElement, BarChartProps>(
       categories,
       title,
       unit,
-      width = 480,
+      width: widthProp,
       height = 240,
       valueFormatter = String,
       maxBarThickness = 24,
@@ -71,6 +72,7 @@ export const BarChart = React.forwardRef<SVGSVGElement, BarChartProps>(
     ref
   ) => {
     const t = useT();
+    const [containerRef, width] = useResponsiveChartWidth(widthProp);
     const [tooltip, setTooltip] = useState<ChartTooltipState | null>(null);
 
     const plotWidth = width - PADDING.left - PADDING.right;
@@ -113,12 +115,13 @@ export const BarChart = React.forwardRef<SVGSVGElement, BarChartProps>(
     };
 
     return (
-      <div className={className} style={{ display: "grid", gap: 8, ...style }}>
+      <div ref={containerRef} role="region" aria-label={title ?? t("Bar chart")} tabIndex={0} className={className} style={{ display: "grid", gap: 8, minWidth: 0, width: "100%", ...style }}>
         {title && <h3 style={{ margin: 0, color: colorTokens.text.primary }}>{title}</h3>}
         <svg
           ref={ref}
           width={width}
           height={height}
+          style={{ display: "block", maxWidth: "100%" }}
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={`${title ? `${title}. ` : ""}${t(

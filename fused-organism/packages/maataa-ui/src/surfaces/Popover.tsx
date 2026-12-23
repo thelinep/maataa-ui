@@ -6,7 +6,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Portal } from "../primitives/Portal";
 import { Stack } from "../primitives/Stack";
-import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
+import { colorTokens, spacingTokens, radiusTokens, zIndexTokens } from "../tokens";
 import { useAnchoredFloatingPosition } from "./floatingPosition";
 
 /** Assigns a node to a forwarded ref (callback or object form). */
@@ -128,6 +128,19 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
       return () => document.removeEventListener("mousedown", handleClickOutside);
     }, [isOpen, handleClickOutside]);
 
+    useEffect(() => {
+      if (!isOpen) return;
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        handleOpenChange(false);
+        const node = triggerRef.current;
+        (node?.matches("button, a[href], [role=button]") ? node : node?.querySelector<HTMLElement>("button, a[href], [role=button]"))?.focus();
+      };
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }, [isOpen, handleOpenChange]);
+
     return (
       <div
         ref={(node) => {
@@ -156,7 +169,7 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
               role="dialog"
               style={{
                 ...floating.style,
-                zIndex: 1000,
+                zIndex: zIndexTokens.dropdown,
                 backgroundColor: colorTokens.background.primary,
                 border: `1px solid ${colorTokens.border.primary}`,
                 borderRadius: radiusTokens.lg,

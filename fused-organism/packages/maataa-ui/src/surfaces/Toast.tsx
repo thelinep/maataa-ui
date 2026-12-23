@@ -5,7 +5,8 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect } from "react";
-import { colorTokens, radiusTokens, spacingTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 
 export type ToastType = "success" | "error" | "warning" | "info";
 
@@ -152,12 +153,13 @@ export interface ToastContainerProps {
 
 export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onClose }) => {
   return (
+    <Portal>
     <div
       style={{
         position: "fixed",
         bottom: "20px",
         right: "20px",
-        zIndex: 2000,
+        zIndex: zIndexTokens.toast,
         maxWidth: "400px",
       }}
     >
@@ -165,6 +167,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onClose 
         <Toast key={toast.id} {...toast} onClose={onClose} />
       ))}
     </div>
+    </Portal>
   );
 };
 

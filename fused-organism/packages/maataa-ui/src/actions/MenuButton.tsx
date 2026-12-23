@@ -6,7 +6,7 @@
 
 import { useT, msg } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 
 export interface MenuAction {
@@ -83,7 +83,7 @@ export function MenuPopup({
       }}
       style={{
         position: "absolute",
-        zIndex: 70,
+        zIndex: zIndexTokens.dropdown,
         minWidth: 200,
         margin: 0,
         padding: 4,
@@ -454,7 +454,7 @@ export function FabMenu({
         position: fixed ? "fixed" : "relative",
         bottom: fixed ? 24 : undefined,
         [side]: fixed ? 24 : undefined,
-        zIndex: 60,
+        zIndex: zIndexTokens.dropdown,
       }}
     >
       {open && (

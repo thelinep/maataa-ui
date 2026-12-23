@@ -7,7 +7,7 @@
 import { useT, msg } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 
 const cardBase: React.CSSProperties = {
@@ -851,7 +851,7 @@ export function FullScreenModal({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 1000,
+        zIndex: zIndexTokens.modal,
         display: "flex",
         flexDirection: "column",
         background: colorTokens.background.primary,

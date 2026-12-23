@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { Popover } from "./Popover";
 
 describe("Popover", () => {
@@ -112,6 +113,21 @@ describe("Popover", () => {
     await waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
+  });
+
+  it("closes on Escape and returns focus to the trigger", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [open, setOpen] = React.useState(false);
+      return <Popover isOpen={open} onOpenChange={setOpen} content="Details"><button>Open details</button></Popover>;
+    }
+    render(<Harness />);
+    const trigger = screen.getByRole("button", { name: "Open details" });
+    await user.click(trigger);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it("disables popover when disabled prop is true", () => {

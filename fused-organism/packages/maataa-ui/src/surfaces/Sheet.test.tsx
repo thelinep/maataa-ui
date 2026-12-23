@@ -1,5 +1,6 @@
+import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Sheet } from "./Sheet";
 import { declaredStyle } from "../test-utils/declaredStyle";
@@ -53,7 +54,7 @@ describe("Sheet", () => {
     const dialogStyle = declaredStyle(dialog);
     expect(dialog).toHaveAttribute("data-maataa-sheet");
     expect(backdropStyle.position).toBe("fixed");
-    expect(backdropStyle.zIndex).toBe("11000");
+    expect(backdropStyle.zIndex).toBe("1300");
     expect(backdropStyle.alignItems).toBe("flex-end");
     expect(dialogStyle.width).toBe("100%");
     expect(document.querySelector("style[data-maataa-sheet-styles]")).toBeNull();
@@ -120,6 +121,27 @@ describe("Sheet", () => {
     );
     await user.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("focuses inside, traps repeated Tab presses, and restores focus after Escape", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [open, setOpen] = React.useState(false);
+      return <><button onClick={() => setOpen(true)}>Open details</button>{open &&
+        <Sheet isOpen onClose={() => setOpen(false)} title="Details"><button>Save</button><button>Cancel</button></Sheet>}
+      </>;
+    }
+    render(<Harness />);
+    const trigger = screen.getByRole("button", { name: "Open details" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Details" });
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    for (let index = 0; index < 12; index += 1) {
+      await user.tab();
+      expect(dialog.contains(document.activeElement)).toBe(true);
+    }
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   it.each(["sm", "md", "lg", "full"] as const)(

@@ -115,7 +115,7 @@ export function GanttTimeline({
     ...milestones.map((m) => ({ kind: "milestone" as const, m, at: m.date.getTime() })),
   ].sort((a, b) => a.at - b.at);
   return (
-    <div role="region" aria-label={caption} tabIndex={0} style={{ overflowX: "auto" }}>
+    <div role="region" aria-label={caption} tabIndex={0} style={{ overflowX: "auto", position: "relative" }}>
       <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 720 }}>
         <caption style={{ textAlign: "left", fontWeight: 700, marginBottom: spacingTokens.sm }}>
           {caption} ·{" "}

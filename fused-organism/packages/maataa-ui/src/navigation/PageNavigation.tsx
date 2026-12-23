@@ -6,8 +6,9 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
+import { Portal } from "../primitives/Portal";
 
 export interface NavLink {
   href: string;
@@ -248,11 +249,15 @@ export function BottomNav({ links, currentHref, label: labelProp }: BottomNavPro
   const t = useT();
   const label = labelProp ?? t("Main");
   return (
+    <Portal>
     <nav
       aria-label={label}
       style={{
-        position: "sticky",
+        position: "fixed",
+        left: 0,
+        right: 0,
         bottom: 0,
+        zIndex: zIndexTokens.sticky,
         background: colorTokens.background.primary,
         borderTop: `1px solid ${colorTokens.border.primary}`,
         paddingBottom: "env(safe-area-inset-bottom)",
@@ -321,6 +326,7 @@ export function BottomNav({ links, currentHref, label: labelProp }: BottomNavPro
         })}
       </ul>
     </nav>
+    </Portal>
   );
 }
 
@@ -528,6 +534,7 @@ export function ScrollToTop({ threshold = 600, focusTargetId }: ScrollToTopProps
   }, [threshold]);
   if (!shown) return null;
   return (
+    <Portal>
     <button
       type="button"
       onClick={() => {
@@ -545,7 +552,7 @@ export function ScrollToTop({ threshold = 600, focusTargetId }: ScrollToTopProps
         position: "fixed",
         right: 20,
         bottom: 20,
-        zIndex: 40,
+        zIndex: zIndexTokens.sticky,
         minHeight: 48,
         padding: "0 16px",
         borderRadius: 999,
@@ -560,6 +567,7 @@ export function ScrollToTop({ threshold = 600, focusTargetId }: ScrollToTopProps
       <span aria-hidden="true">↑ </span>
       {t("Back to top")}
     </button>
+    </Portal>
   );
 }
 

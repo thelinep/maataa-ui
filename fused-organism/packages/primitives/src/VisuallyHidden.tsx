@@ -22,6 +22,8 @@ export interface VisuallyHiddenProps extends React.HTMLAttributes<HTMLSpanElemen
  * VisuallyHidden
  * Hides content visually while keeping it accessible to screen readers
  * Follows ARIA best practices for accessibility
+ * Scroll containers that hold hidden content should be `position: relative`,
+ * keeping the absolute 1px span inside the local scroll box.
  */
 export const VisuallyHidden = React.forwardRef<HTMLSpanElement, VisuallyHiddenProps>(
   ({ focusable = false, children, style, ...props }, ref) => {

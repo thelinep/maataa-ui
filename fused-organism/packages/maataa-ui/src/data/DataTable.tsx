@@ -123,7 +123,7 @@ function DataTableInner<T extends DataTableRow = Record<string, unknown>>(
   }
 
   return (
-    <div className={className} style={{ overflowX: "auto", ...style }}>
+    <div className={className} role="region" aria-label={typeof caption === "string" ? caption : "Scrollable table"} tabIndex={0} style={{ overflowX: "auto", position: "relative", ...style }}>
       <table
         ref={ref}
         style={{

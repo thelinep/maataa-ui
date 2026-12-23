@@ -1,8 +1,32 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { vi } from "vitest";
 import { Pagination } from "./Pagination";
 
 describe("Pagination", () => {
+  it("uses the compact previous/current/next layout below 360px", async () => {
+    const originalObserver = globalThis.ResizeObserver;
+    class NarrowObserver {
+      callback: ResizeObserverCallback;
+      constructor(callback: ResizeObserverCallback) { this.callback = callback; }
+      observe(target: Element) {
+        vi.spyOn(target, "getBoundingClientRect").mockReturnValue({ width: 340, height: 44, top: 0, right: 340, bottom: 44, left: 0, x: 0, y: 0, toJSON: () => ({}) });
+        this.callback([{ target, contentRect: { width: 340 } } as ResizeObserverEntry], this as unknown as ResizeObserver);
+      }
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("ResizeObserver", NarrowObserver);
+    try {
+      render(<Pagination currentPage={3} totalPages={12} onChange={() => {}} />);
+      await waitFor(() => expect(screen.getByText("3 / 12")).toBeInTheDocument());
+      expect(screen.getByRole("button", { name: "Previous page" })).toHaveTextContent("‹");
+      expect(screen.getByRole("button", { name: "Next page" })).toHaveTextContent("›");
+    } finally {
+      if (originalObserver) vi.stubGlobal("ResizeObserver", originalObserver);
+      else vi.unstubAllGlobals();
+    }
+  });
   it("renders pagination component", () => {
     const { container } = render(
       <Pagination currentPage={1} totalPages={10} onChange={() => {}} />

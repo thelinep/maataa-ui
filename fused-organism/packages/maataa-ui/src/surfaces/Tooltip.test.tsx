@@ -71,6 +71,16 @@ describe("Tooltip", () => {
     });
   });
 
+  it("dismisses a focused tooltip with Escape", async () => {
+    const user = userEvent.setup();
+    render(<Tooltip content="Focused help"><button>Help trigger</button></Tooltip>);
+    const trigger = screen.getByRole("button", { name: "Help trigger" });
+    trigger.focus();
+    await waitFor(() => expect(screen.getByRole("tooltip")).toBeInTheDocument());
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
+  });
+
   it("hides tooltip on blur", async () => {
     render(
       <Tooltip content="Focused tooltip">

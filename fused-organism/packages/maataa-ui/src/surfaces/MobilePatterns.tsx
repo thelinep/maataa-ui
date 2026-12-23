@@ -7,7 +7,7 @@
 import { useT, msg } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 
 const big = (primary?: boolean, danger?: boolean): React.CSSProperties => ({
@@ -69,7 +69,7 @@ export function ActionSheet({ open, onClose, title, message, actions }: ActionSh
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 1400,
+        zIndex: zIndexTokens.overlay,
         background: `color-mix(in srgb, ${colorTokens.background.inverse} 50%, transparent)`,
         display: "flex",
         alignItems: "flex-end",

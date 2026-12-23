@@ -6,7 +6,7 @@
 
 import React, { useCallback, useLayoutEffect, useState } from "react";
 import { Portal } from "../primitives/Portal";
-import { colorTokens, radiusTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { calculateFloatingPosition } from "../surfaces/floatingPosition";
 
 export interface ChartTooltipState {
@@ -62,7 +62,7 @@ export const ChartTooltip: React.FC<{ state: ChartTooltipState | null }> = ({ st
           left: position ? `${position.x}px` : "16px",
           top: position ? `${position.y}px` : "16px",
           visibility: position ? "visible" : "hidden",
-          zIndex: 1000,
+          zIndex: zIndexTokens.tooltip,
           pointerEvents: "none",
           padding: spacingTokens.sm,
           backgroundColor: colorTokens.background.inverse,

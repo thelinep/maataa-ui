@@ -6,8 +6,9 @@
 
 import { msg, useT, type Translator } from "../i18n/LocaleProvider";
 import React, { useEffect, useRef, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
+import { Portal } from "../primitives/Portal";
 import { clock } from "./MediaPlayback";
 import { VUMeter } from "./AudioViz";
 
@@ -408,7 +409,7 @@ export function ScreenshotButton({ capture, onCaptured, label: labelProp }: Scre
           style={{ height: 40, borderRadius: 4, border: `1px solid ${colorTokens.border.primary}` }}
         />
       )}
-      {flash && (
+      {flash && <Portal>
         <span
           aria-hidden="true"
           style={{
@@ -417,10 +418,10 @@ export function ScreenshotButton({ capture, onCaptured, label: labelProp }: Scre
             background: colorTokens.text.inverse,
             opacity: 0.6,
             pointerEvents: "none",
-            zIndex: 2000,
+            zIndex: zIndexTokens.overlay,
           }}
         />
-      )}
+      </Portal>}
       <VisuallyHidden role="status">{msg}</VisuallyHidden>
     </div>
   );

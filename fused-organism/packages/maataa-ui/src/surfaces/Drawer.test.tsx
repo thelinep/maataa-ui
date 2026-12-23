@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import React from "react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Drawer } from "./Drawer";
 
@@ -97,6 +98,27 @@ describe("Drawer", () => {
     );
     await user.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("focuses inside, traps repeated Tab presses, and restores focus after Escape", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [open, setOpen] = React.useState(false);
+      return <><button onClick={() => setOpen(true)}>Open filters</button>{open &&
+        <Drawer isOpen onClose={() => setOpen(false)} title="Filters"><button>Apply</button><button>Clear</button></Drawer>}
+      </>;
+    }
+    render(<Harness />);
+    const trigger = screen.getByRole("button", { name: "Open filters" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Filters" });
+    await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+    for (let index = 0; index < 12; index += 1) {
+      await user.tab();
+      expect(dialog.contains(document.activeElement)).toBe(true);
+    }
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   it.each(["left", "right", "top", "bottom"] as const)(

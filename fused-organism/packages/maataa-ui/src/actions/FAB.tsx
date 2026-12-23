@@ -4,7 +4,8 @@
  */
 
 import React from "react";
-import { colorTokens, radiusTokens, spacingTokens, transitionTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, transitionTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 
 export type FABPosition = "static" | "bottom-right" | "bottom-left" | "top-right" | "top-left";
 
@@ -65,6 +66,7 @@ export const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
     const { diameter, fontSize } = sizeStyles[size];
 
     return (
+      <Portal>
       <button
         ref={ref}
         type="button"
@@ -88,7 +90,7 @@ export const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
           cursor: disabled ? "not-allowed" : "pointer",
           opacity: disabled ? 0.6 : 1,
           transition: `all ${transitionTokens.base}`,
-          zIndex: 100,
+          zIndex: zIndexTokens.sticky,
           ...positionStyles[position],
           ...style,
         }}
@@ -97,6 +99,7 @@ export const FAB = React.forwardRef<HTMLButtonElement, FABProps>(
         <span aria-hidden={Boolean(label)}>{icon}</span>
         {label && <span style={{ fontSize: "14px" }}>{label}</span>}
       </button>
+      </Portal>
     );
   }
 );

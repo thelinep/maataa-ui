@@ -6,7 +6,8 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 
 export interface UndoSnackbarProps {
   /** What happened, e.g. "Scene 12 deleted" (null hides the bar) */
@@ -61,6 +62,7 @@ export function UndoSnackbar({
   }, [message, shortcut, onUndo]);
 
   return (
+    <Portal>
     <div
       role="status"
       aria-live="polite"
@@ -69,7 +71,7 @@ export function UndoSnackbar({
         left: "50%",
         bottom: 24,
         transform: "translateX(-50%)",
-        zIndex: 80,
+        zIndex: zIndexTokens.toast,
       }}
     >
       {message && (
@@ -141,5 +143,6 @@ export function UndoSnackbar({
         </div>
       )}
     </div>
+    </Portal>
   );
 }

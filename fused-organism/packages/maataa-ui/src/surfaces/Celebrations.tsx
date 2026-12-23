@@ -5,8 +5,9 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
 import { CHART_COLORS } from "../data/chartKit";
+import { Portal } from "../primitives/Portal";
 
 /* ───────────────────────── ProgressToast ───────────────────────── */
 
@@ -70,12 +71,13 @@ export function ProgressToast({
         ? colorTokens.interactive.success
         : colorTokens.interactive.primary;
   return (
+    <Portal>
     <div
       style={{
         position: "fixed",
         right: 20,
         bottom: 20,
-        zIndex: 85,
+        zIndex: zIndexTokens.toast,
         width: 340,
         maxWidth: "calc(100vw - 40px)",
       }}
@@ -170,6 +172,7 @@ export function ProgressToast({
         </section>
       )}
     </div>
+    </Portal>
   );
 }
 
@@ -227,6 +230,7 @@ export function ConfettiBurst({
     [fireKey, count]
   );
   return (
+    <Portal>
     <>
       <span
         role="status"
@@ -248,7 +252,7 @@ export function ConfettiBurst({
             inset: 0,
             pointerEvents: "none",
             overflow: "hidden",
-            zIndex: 1200,
+            zIndex: zIndexTokens.overlay,
           }}
         >
           <style>{`@keyframes maataa-confetti { from { transform: translate(0, -20px) rotate(0); opacity: 1; } to { transform: translate(var(--dx), 105vh) rotate(var(--rot)); opacity: 0.9; } }`}</style>
@@ -274,5 +278,6 @@ export function ConfettiBurst({
         </div>
       )}
     </>
+    </Portal>
   );
 }

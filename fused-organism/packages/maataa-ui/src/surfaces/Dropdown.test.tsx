@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { Dropdown } from "./Dropdown";
 
 describe("Dropdown", () => {
@@ -107,6 +108,32 @@ describe("Dropdown", () => {
         disabled.closest("button") || disabled.closest('[role="menuitem"]')
       ).toBeInTheDocument();
     });
+  });
+
+  it("implements menu focus movement, Home and End, Escape restore, and Tab dismissal", async () => {
+    const user = userEvent.setup();
+    render(<Dropdown trigger={<button>Actions</button>} items={[{ id: "a", label: "First" }, { id: "b", label: "Second" }, { id: "c", label: "Last" }]} />);
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    await user.click(trigger);
+    const items = screen.getAllByRole("menuitem");
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    await user.keyboard("{ArrowDown}"); expect(items[1]).toHaveFocus();
+    await user.keyboard("{ArrowDown}"); expect(items[2]).toHaveFocus();
+    await user.keyboard("{Home}"); expect(items[0]).toHaveFocus();
+    await user.keyboard("{End}"); expect(items[2]).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    await user.click(trigger);
+    await user.tab();
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("opens and focuses the last enabled item with ArrowUp from the trigger", () => {
+    render(<Dropdown trigger={<button>Actions</button>} items={[{ id: "a", label: "First" }, { id: "b", label: "Last" }]} />);
+    const trigger = screen.getByRole("button", { name: "Actions" });
+    fireEvent.keyDown(trigger, { key: "ArrowUp" });
+    return waitFor(() => expect(screen.getByRole("menuitem", { name: "Last" })).toHaveFocus());
   });
 
   it("applies position variants", () => {

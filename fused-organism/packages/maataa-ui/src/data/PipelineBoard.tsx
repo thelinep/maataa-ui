@@ -68,12 +68,16 @@ export function PipelineBoard({
     <section aria-label={label}>
       <VisuallyHidden role="status">{msg}</VisuallyHidden>
       <div
+        role="region"
+        aria-label={label}
+        tabIndex={0}
         style={{
           display: "grid",
           gridAutoFlow: "column",
           gridAutoColumns: "minmax(220px, 1fr)",
           gap: spacingTokens.sm,
           overflowX: "auto",
+          position: "relative",
           paddingBottom: spacingTokens.xs,
         }}
       >

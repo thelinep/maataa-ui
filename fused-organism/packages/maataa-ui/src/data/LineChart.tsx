@@ -5,6 +5,7 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useState } from "react";
+import { useResponsiveChartWidth } from "./useResponsiveChartWidth";
 import { chartTokens, colorTokens, typographyTokens } from "../tokens";
 import { ChartTooltip, type ChartTooltipState } from "./ChartTooltip";
 import { Legend } from "./Legend";
@@ -52,10 +53,11 @@ const PADDING = { top: 16, right: 16, bottom: 28, left: 44 };
  */
 export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
   (
-    { series, categories, width = 480, height = 240, valueFormatter = String, className, style },
+    { series, categories, width: widthProp, height = 240, valueFormatter = String, className, style },
     ref
   ) => {
     const t = useT();
+    const [containerRef, width] = useResponsiveChartWidth(widthProp);
     const [tooltip, setTooltip] = useState<ChartTooltipState | null>(null);
 
     const plotWidth = width - PADDING.left - PADDING.right;
@@ -93,11 +95,12 @@ export const LineChart = React.forwardRef<SVGSVGElement, LineChartProps>(
     };
 
     return (
-      <div className={className} style={style}>
+      <div ref={containerRef} role="region" aria-label={t("Line chart")} tabIndex={0} className={className} style={{ minWidth: 0, width: "100%", ...style }}>
         <svg
           ref={ref}
           width={width}
           height={height}
+          style={{ display: "block", maxWidth: "100%" }}
           viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label={t("Line chart with {count} series over {count2} categories", {

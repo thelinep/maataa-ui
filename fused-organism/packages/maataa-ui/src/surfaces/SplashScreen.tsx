@@ -6,7 +6,8 @@
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useRef } from "react";
 import { BrandLogo } from "./BrandLogo";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 
 export interface SplashScreenProps {
   /** Called when it ends or is skipped */
@@ -77,6 +78,7 @@ export function SplashScreen({
     animation: still ? undefined : `maataa-splash-bars ${duration * 0.4}ms ease-in forwards`,
   };
   return (
+    <Portal>
     <div
       role="dialog"
       aria-modal="true"
@@ -84,7 +86,7 @@ export function SplashScreen({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 2000,
+        zIndex: zIndexTokens.modal,
         display: "grid",
         placeItems: "center",
         background: "#14100B",
@@ -132,6 +134,7 @@ export function SplashScreen({
         {t("Skip intro")}
       </button>
     </div>
+    </Portal>
   );
 }
 

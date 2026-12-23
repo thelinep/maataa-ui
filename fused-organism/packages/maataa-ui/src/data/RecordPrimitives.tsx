@@ -10,9 +10,14 @@ export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 /** Small semantic label. Color and borders are supplied by the active MAATAA theme. */
-export function Pill({ tone = "neutral", dot = false, children, ...props }: PillProps) {
+export function Pill({ tone = "neutral", dot = false, children, className, ...props }: PillProps) {
   return (
-    <span data-maataa-pill={tone} data-dot={dot || undefined} {...props}>
+    <span
+      className={["frame-pill", `frame-pill-${tone}`, className].filter(Boolean).join(" ")}
+      data-maataa-pill={tone}
+      data-dot={dot || undefined}
+      {...props}
+    >
       {dot && <span aria-hidden="true">●</span>}
       {children}
     </span>

@@ -3,9 +3,10 @@
  * Bottom sheet overlay — the mobile-friendly counterpart to Modal/Drawer
  */
 
-import React, { useEffect, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { colorTokens, radiusTokens, spacingTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
+import { useDialogFocus } from "./focusManagement";
 
 export interface SheetProps {
   /**
@@ -75,6 +76,8 @@ export const Sheet: React.FC<SheetProps> = ({
   height = "md",
   children,
 }) => {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(isOpen, dialogRef, onClose);
   const desktopViewport = useSyncExternalStore(
     subscribeToDesktopViewport,
     getDesktopViewportSnapshot,
@@ -83,18 +86,12 @@ export const Sheet: React.FC<SheetProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-
     return () => {
-      document.body.style.overflow = "unset";
-      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
   if (typeof document === "undefined") return null;
@@ -106,7 +103,7 @@ export const Sheet: React.FC<SheetProps> = ({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 11000,
+        zIndex: zIndexTokens.modal,
         display: "flex",
         alignItems: desktopViewport ? "stretch" : "flex-end",
         justifyContent: desktopViewport ? "flex-end" : "center",
@@ -114,9 +111,11 @@ export const Sheet: React.FC<SheetProps> = ({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
         data-maataa-sheet=""
         onClick={(e) => e.stopPropagation()}
         style={{

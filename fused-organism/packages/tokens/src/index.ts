@@ -262,6 +262,17 @@ export type RadiusScale = { [Key in keyof typeof radiusPalette]: string };
 /** Radius scale, as CSS variables that fall back to `radiusPalette`. */
 export const radiusTokens: RadiusScale = varTree("radius", radiusPalette);
 
+/** Shared stacking layers for UI surfaces; keep portal overlays above host stacking contexts. */
+export const zIndexTokens = {
+  base: 0,
+  dropdown: 1000,
+  sticky: 1100,
+  overlay: 1200,
+  modal: 1300,
+  toast: 1400,
+  tooltip: 1500,
+} as const;
+
 export const fontFamilyPalette = {
   base: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   mono: '"SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace',

@@ -4,7 +4,7 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Stack } from "../primitives/Stack";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
 import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
@@ -68,6 +68,24 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
     ref
   ) => {
     const t = useT();
+    const navRef = useRef<HTMLElement | null>(null);
+    const [compact, setCompact] = useState(false);
+    useEffect(() => {
+      const node = navRef.current;
+      if (!node) return;
+      const update = () => {
+        const width = node.getBoundingClientRect().width;
+        if (width > 0) setCompact(width < 360);
+      };
+      update();
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(update);
+        observer.observe(node);
+        return () => observer.disconnect();
+      }
+      window.addEventListener("resize", update);
+      return () => window.removeEventListener("resize", update);
+    }, []);
     const ariaLabel = ariaLabelProp ?? t("Pagination");
     // Calculate visible page range
     const getPageNumbers = () => {
@@ -105,7 +123,15 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
     const pageNumbers = getPageNumbers();
 
     return (
-      <nav ref={ref} aria-label={ariaLabel} {...props}>
+      <div role="region" aria-label={ariaLabel} tabIndex={0} style={{ position: "relative" }}>
+      <nav ref={(node) => { navRef.current = node; if (typeof ref === "function") ref(node as HTMLDivElement); else if (ref) ref.current = node as HTMLDivElement; }} aria-label={ariaLabel} {...props}>
+        {compact ? (
+          <Stack direction="horizontal" spacing="sm" align="center" justify="center">
+            {showNavButtons && <button type="button" aria-label={t("Previous page")} disabled={currentPage <= 1 || disabled} onClick={() => handlePageChange(currentPage - 1)} style={{ minWidth: 44, minHeight: 44 }}>‹</button>}
+            <span aria-live="polite">{currentPage} / {totalPages}</span>
+            {showNavButtons && <button type="button" aria-label={t("Next page")} disabled={currentPage >= totalPages || disabled} onClick={() => handlePageChange(currentPage + 1)} style={{ minWidth: 44, minHeight: 44 }}>›</button>}
+          </Stack>
+        ) : (
         <Stack direction="horizontal" spacing="sm" align="center" justify="center">
           {/* Previous button */}
           {showNavButtons && (
@@ -202,7 +228,9 @@ export const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
             {t("Page {currentPage} of {totalPages}", { currentPage, totalPages })}
           </VisuallyHidden>
         </Stack>
+        )}
       </nav>
+      </div>
     );
   }
 );

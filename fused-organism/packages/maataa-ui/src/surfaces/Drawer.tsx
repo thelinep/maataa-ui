@@ -4,9 +4,10 @@
  */
 
 import { useT } from "../i18n/LocaleProvider";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { colorTokens, radiusTokens, spacingTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
+import { useDialogFocus } from "./focusManagement";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 
@@ -78,20 +79,16 @@ export const Drawer: React.FC<DrawerProps> = ({
   children,
 }) => {
   const t = useT();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocus(isOpen, dialogRef, onClose);
   useEffect(() => {
     if (!isOpen) return;
-
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-
     return () => {
-      document.body.style.overflow = "unset";
-      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
   if (typeof document === "undefined") return null;
@@ -105,15 +102,17 @@ export const Drawer: React.FC<DrawerProps> = ({
         right: 0,
         bottom: 0,
         backgroundColor: "rgba(61, 40, 23, 0.4)",
-        zIndex: 1000,
+        zIndex: zIndexTokens.modal,
         animation: "maataa-drawer-fade-in 0.2s ease",
       }}
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         style={{
           position: "fixed",

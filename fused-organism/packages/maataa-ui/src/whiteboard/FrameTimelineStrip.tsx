@@ -149,6 +149,9 @@ export function FrameTimelineStrip({
         )}
       </div>
       <ol
+        role="region"
+        aria-label={label}
+        tabIndex={0}
         style={{
           listStyle: "none",
           margin: 0,

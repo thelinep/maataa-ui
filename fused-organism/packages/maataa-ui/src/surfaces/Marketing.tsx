@@ -22,7 +22,7 @@ const btn = (primary: boolean, onDark = false): React.CSSProperties => ({
     : `2px solid ${onDark ? colorTokens.text.inverse : colorTokens.interactive.primary}`,
   background: primary
     ? onDark
-      ? colorTokens.interactive.warning
+      ? colorTokens.semantic.warning.bg
       : colorTokens.interactive.primary
     : "transparent",
   color: primary
@@ -625,7 +625,7 @@ export function StatsStrip({
                 margin: 0,
                 fontSize: typographyTokens.fontSize["3xl"],
                 fontWeight: 800,
-                color: colorTokens.interactive.warning,
+                color: colorTokens.text.inverse,
               }}
             >
               {s.value}
@@ -760,7 +760,7 @@ export function PricingTable({ plans, rows, caption = "Compare plans" }: Pricing
   };
   let lastGroup: string | undefined;
   return (
-    <div role="region" aria-label={caption} tabIndex={0} style={{ overflowX: "auto" }}>
+    <div role="region" aria-label={caption} tabIndex={0} style={{ overflowX: "auto", position: "relative" }}>
       <table
         style={{ borderCollapse: "collapse", width: "100%", minWidth: 200 + plans.length * 150 }}
       >

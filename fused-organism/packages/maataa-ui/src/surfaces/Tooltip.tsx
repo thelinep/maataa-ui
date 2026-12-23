@@ -6,7 +6,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Portal } from "../primitives/Portal";
 import { VisuallyHidden } from "../primitives/VisuallyHidden";
-import { colorTokens, spacingTokens, radiusTokens } from "../tokens";
+import { colorTokens, spacingTokens, radiusTokens, zIndexTokens } from "../tokens";
 import { useAnchoredFloatingPosition } from "./floatingPosition";
 
 /** Assigns a node to a forwarded ref (callback or object form). */
@@ -73,6 +73,15 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
     // Clear any pending show-timer on unmount.
     useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
+    useEffect(() => {
+      if (!isVisible) return;
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") hideTooltip();
+      };
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }, [isVisible]);
+
     const showTooltip = () => {
       if (disabled) return;
       timeoutRef.current = setTimeout(() => {
@@ -108,7 +117,7 @@ export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
               role="tooltip"
               style={{
                 ...floating.style,
-                zIndex: 1000,
+                zIndex: zIndexTokens.tooltip,
                 padding: `${spacingTokens.sm} ${spacingTokens.md}`,
                 backgroundColor: colorTokens.text.primary,
                 color: colorTokens.text.inverse,

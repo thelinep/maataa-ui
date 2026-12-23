@@ -126,12 +126,14 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       <div
         role="grid"
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(7, 1fr)",
+          display: "flex",
+          flexDirection: "column",
           gap: "2px",
         }}
       >
-        {cells.map(({ date, inMonth }) => {
+        {Array.from({ length: Math.ceil(cells.length / 7) }, (_, week) => (
+        <div key={week} role="row" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "2px" }}>
+        {cells.slice(week * 7, week * 7 + 7).map(({ date, inMonth }) => {
           const disabled = !isWithinRange(date, min, max);
           const isSelected =
             isSameDay(date, selected) || isSameDay(date, rangeStart) || isSameDay(date, rangeEnd);
@@ -179,6 +181,8 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             </button>
           );
         })}
+        </div>
+        ))}
       </div>
     </div>
   );

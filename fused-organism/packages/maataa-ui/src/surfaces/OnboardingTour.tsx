@@ -5,8 +5,8 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { colorTokens, spacingTokens, typographyTokens } from "../tokens";
+import { colorTokens, spacingTokens, typographyTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 import { calculateFloatingPosition } from "./floatingPosition";
 
 export interface TourStep {
@@ -121,7 +121,8 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
     fontWeight: primary ? 700 : 500,
     cursor: "pointer",
   });
-  return createPortal(
+  return (
+    <Portal>
     <>
       {rect && (
         <span
@@ -136,7 +137,7 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
             outline: `4px solid #F5D547`,
             boxShadow: "0 0 0 4px rgba(20,14,8,0.6)",
             pointerEvents: "none",
-            zIndex: 1300,
+            zIndex: zIndexTokens.overlay,
           }}
         />
       )}
@@ -149,7 +150,7 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
         onKeyDown={(e) => e.key === "Escape" && onClose(false)}
         style={{
           ...pos,
-          zIndex: 1301,
+          zIndex: zIndexTokens.modal,
           width: 340,
           maxWidth: "calc(100vw - 24px)",
           padding: spacingTokens.md,
@@ -204,7 +205,7 @@ export function OnboardingTour({ steps, open, onClose }: OnboardingTourProps) {
           </span>
         </div>
       </div>
-    </>,
-    document.body
+    </>
+    </Portal>
   );
 }

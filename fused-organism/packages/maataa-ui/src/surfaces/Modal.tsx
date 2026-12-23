@@ -5,7 +5,8 @@
 
 import { useT } from "../i18n/LocaleProvider";
 import React from "react";
-import { colorTokens, radiusTokens, spacingTokens } from "../tokens";
+import { colorTokens, radiusTokens, spacingTokens, zIndexTokens } from "../tokens";
+import { Portal } from "../primitives/Portal";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -119,6 +120,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
+    <Portal>
     <div
       data-maataa-modal-overlay=""
       style={{
@@ -131,7 +133,7 @@ export const Modal: React.FC<ModalProps> = ({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        zIndex: 1000,
+        zIndex: zIndexTokens.modal,
         animation: "fadeIn 0.2s ease",
       }}
       onClick={onClose}
@@ -238,6 +240,7 @@ export const Modal: React.FC<ModalProps> = ({
         `}
       </style>
     </div>
+    </Portal>
   );
 };
 

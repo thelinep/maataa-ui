@@ -332,6 +332,7 @@ export function JsonExplorer({ data, label: labelProp, initialDepth = 1 }: JsonE
       <ul
         role="tree"
         aria-label={label}
+        tabIndex={0}
         style={{
           margin: 0,
           padding: 8,

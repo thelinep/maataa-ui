@@ -6,8 +6,17 @@ import { FactList, Pill } from "./RecordPrimitives";
 describe("record primitives", () => {
   it("renders a toned pill as visible text", () => {
     render(<Pill tone="success">Approved</Pill>);
+    expect(screen.getByText("Approved")).toHaveAttribute("class", "frame-pill frame-pill-success");
     expect(screen.getByText("Approved")).toHaveAttribute("data-maataa-pill", "success");
   });
+
+  it.each(["neutral", "info", "success", "warning", "danger", "accent"] as const)(
+    "applies the package frame class for the %s tone and preserves caller classes",
+    (tone) => {
+      render(<Pill tone={tone} className="caller-class">Label</Pill>);
+      expect(screen.getByText("Label")).toHaveClass("frame-pill", `frame-pill-${tone}`, "caller-class");
+    }
+  );
 
   it("renders facts with semantic definition-list labels and values", () => {
     render(<FactList items={[{ id: "scene", label: "Scene", value: "12" }]} />);

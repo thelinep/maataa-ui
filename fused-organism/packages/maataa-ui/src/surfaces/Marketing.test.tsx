@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import axe from "axe-core";
+import { ThemeStyle } from "../themes/ThemeStyle";
+import { paperTheme } from "../tokens";
 import {
   Hero,
   FeatureGrid,
@@ -15,6 +18,11 @@ import {
 } from "./Marketing";
 
 describe("Marketing", () => {
+  it("keeps full-hero warning CTA and stats readable with axe", async () => {
+    const { container } = render(<><ThemeStyle theme={paperTheme} /><Hero title="Make films" variant="full" primary={{ label: "Start free" }} /><StatsStrip stats={[{ value: "24", label: "Projects" }]} /></>);
+    const results = await axe.run(container);
+    expect(results.violations.map(({ id }) => id)).toEqual([]);
+  });
   it("hero has one h1 and CTA pair", () => {
     render(
       <Hero
