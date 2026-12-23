@@ -4,8 +4,8 @@
  * direction for every MAATAA component below it.
  */
 
-import React, { createContext, useContext, useMemo } from "react";
-import { builtInMessages, type Messages } from "./messages";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import type { Messages } from "./messages";
 
 /** Languages written right to left. */
 const RTL_LANGUAGES = new Set(["ar", "fa", "he", "ps", "sd", "ug", "ur", "yi"]);
@@ -106,14 +106,26 @@ export function LocaleProvider({
   wrap = true,
   children,
 }: LocaleProviderProps) {
+  const language = languageOf(locale);
+  const [catalog, setCatalog] = useState<Messages>({});
+  useEffect(() => {
+    let active = true;
+    if (language === "hi") {
+      void import("./messages/hi").then(({ hi }) => {
+        if (active) setCatalog(hi);
+      });
+    } else {
+      setCatalog({});
+    }
+    return () => { active = false; };
+  }, [language]);
   const value = useMemo<LocaleContextValue>(() => {
-    const builtIn = builtInMessages[languageOf(locale)] ?? {};
     return {
       locale: withNumerals(locale, numerals),
       dir: dir ?? directionOf(locale),
-      messages: messages ? { ...builtIn, ...messages } : builtIn,
+      messages: messages ? { ...catalog, ...messages } : catalog,
     };
-  }, [locale, messages, dir, numerals]);
+  }, [locale, messages, dir, numerals, catalog]);
 
   return (
     <LocaleContext.Provider value={value}>

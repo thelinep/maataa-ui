@@ -11,6 +11,7 @@
     "README.md",
     "NOTICE"
   ],
+  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

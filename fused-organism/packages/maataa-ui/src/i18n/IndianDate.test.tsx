@@ -33,14 +33,14 @@ describe("IndianDate", () => {
     expect(screen.getByText(/^Adhik Jyeshtha Shukla Dashami/)).toBeInTheDocument();
   });
 
-  it("speaks Hindi with Devanagari or Brahmi digits", () => {
+  it("speaks Hindi with Devanagari or Brahmi digits", async () => {
     const { rerender } = render(
       <LocaleProvider locale="hi-IN" numerals="deva">
         <IndianDate date={day} />
       </LocaleProvider>
     );
     expect(
-      screen.getByText("मार्गशीर्ष कृष्ण प्रतिपदा · विक्रम संवत् २०८३ · हेमंत ऋतु")
+      await screen.findByText("मार्गशीर्ष कृष्ण प्रतिपदा · विक्रम संवत् २०८३ · हेमंत ऋतु")
     ).toBeInTheDocument();
     rerender(
       <LocaleProvider locale="hi-IN" numerals="brah">
@@ -48,7 +48,7 @@ describe("IndianDate", () => {
       </LocaleProvider>
     );
     expect(
-      screen.getByText("मार्गशीर्ष कृष्ण प्रतिपदा · विक्रम संवत् 𑁨𑁦𑁮𑁩 · हेमंत ऋतु")
+      await screen.findByText("मार्गशीर्ष कृष्ण प्रतिपदा · विक्रम संवत् 𑁨𑁦𑁮𑁩 · हेमंत ऋतु")
     ).toBeInTheDocument();
   });
 });

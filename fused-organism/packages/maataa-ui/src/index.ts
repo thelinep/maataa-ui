@@ -52,15 +52,27 @@ export * from "./notebook";
 export * from "./whiteboard";
 export * from "./deploy";
 export * from "./mobile";
-export * from "./themes";
+export { ThemeProvider, useTheme, type ThemeName, type ThemeContextValue, type ThemeProviderProps } from "./themes/ThemeProvider";
+export { ThemeToggle, type ThemeToggleProps } from "./themes/ThemeToggle";
+export { ThemePicker, useThemePreference, type ThemePickerProps, type ThemePreference } from "./themes/ThemePicker";
+export { ThemePreferenceHead, type ThemePreferenceHeadProps } from "./themes/ThemePreferenceHead";
+export {
+  THEME_ATTRIBUTE,
+  THEME_CHOICE_ATTRIBUTE,
+  DEFAULT_THEME_STORAGE_KEY,
+  resolveThemeChoice,
+  themeInitScript,
+  themePreferenceCss,
+  type ThemeChoice,
+  type ThemePreferenceOptions,
+} from "./themes/themePreference";
+export {
+  paperTheme, darkTheme, tlpsV2Theme, highContrastTheme, hemantTheme, limeTheme,
+  builtInThemes, themeToCss, themeToCssVariables, themesToCss,
+  type MaataaTheme, type ThemesToCssOptions,
+} from "./tokens";
 export * from "./i18n";
 export * from "./masterPrimitiveRegistry";
-export { createMaataaProduct } from "./kernelIntegration";
-export type {
-  GovernedButtonProps,
-  ProductApproval,
-  ProductPolicyDecision,
-} from "./kernelIntegration";
 
 // Version
 export const VERSION = "1.0.0-alpha.7";

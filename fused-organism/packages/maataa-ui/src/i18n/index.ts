@@ -38,4 +38,4 @@ export {
   type VikramDateOptions,
   type MonthSystem,
 } from "./indianCalendar";
-export { builtInMessages, hi as hiMessages, type Messages } from "./messages";
+export type { Messages } from "./messages";

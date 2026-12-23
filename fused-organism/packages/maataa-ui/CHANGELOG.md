@@ -1,5 +1,11 @@
 # @maataa/ui
 
+## Unreleased
+
+### Patch Changes
+
+- Load Hindi strings as a locale-specific chunk, keep theme fonts and kernel integration on explicit subpaths, mark CSS side effects, and remove ten empty TODO-only exports: code, deploy, devices, effects, hud, mobile, notebook, observability, runtime, topology.
+
 ## 1.0.0-alpha.28
 
 ### Patch Changes

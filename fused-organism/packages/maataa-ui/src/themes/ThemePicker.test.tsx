@@ -264,13 +264,13 @@ describe("ThemePicker", () => {
     expect(select).toHaveValue("paper");
   });
 
-  it("is labelled in the active language", () => {
+  it("is labelled in the active language", async () => {
     render(
       <LocaleProvider locale="hi-IN">
         <ThemePicker />
       </LocaleProvider>
     );
-    const select = screen.getByRole("combobox", { name: "थीम" }) as HTMLSelectElement;
+    const select = await screen.findByRole("combobox", { name: "थीम" }) as HTMLSelectElement;
     expect(Array.from(select.options).map((o) => o.text)).toEqual([
       "सिस्टम",
       "हल्की",

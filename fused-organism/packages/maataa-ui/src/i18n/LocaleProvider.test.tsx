@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { Pagination } from "../navigation/Pagination";
 import { relativeDue } from "../data/DeadlineList";
 import { ConfirmDialog } from "../surfaces/ConfirmDialog";
-import { hi } from "./messages";
+import { hi } from "./messages/hi";
 import {
   LocaleProvider,
   directionOf,
@@ -43,14 +43,14 @@ describe("LocaleProvider", () => {
     expect(screen.getByTestId("plural-3")).toHaveTextContent("3 results");
   });
 
-  it("shows built-in text in Hindi and fills placeholders", () => {
+  it("loads Hindi text lazily and fills placeholders", async () => {
     render(
       <LocaleProvider locale="hi-IN">
         <Probe source="Go to page {page}" values={{ page: 4 }} />
       </LocaleProvider>
     );
     expect(screen.getByTestId("locale")).toHaveTextContent("hi-IN");
-    expect(screen.getByTestId("text")).toHaveTextContent("पेज 4 पर जाएँ");
+    await waitFor(() => expect(screen.getByTestId("text")).toHaveTextContent("पेज 4 पर जाएँ"));
     expect(screen.getByTestId("plural-3")).toHaveTextContent("3 परिणाम");
   });
 
@@ -90,7 +90,7 @@ describe("LocaleProvider", () => {
     expect(translate({}, "Missing {value}", { value: undefined })).toBe("Missing ");
   });
 
-  it("translates real components: labels, defaults and plurals", () => {
+  it("translates real components: labels, defaults and plurals", async () => {
     render(
       <LocaleProvider locale="hi-IN">
         <Pagination currentPage={2} totalPages={5} onPageChange={() => undefined} />
@@ -103,13 +103,13 @@ describe("LocaleProvider", () => {
         />
       </LocaleProvider>
     );
-    expect(screen.getByRole("navigation", { name: "पेज नेविगेशन" })).toBeInTheDocument();
+    await screen.findByRole("navigation", { name: "पेज नेविगेशन" });
     expect(screen.getByRole("button", { name: "पेज 3 पर जाएँ" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "रद्द करें" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "पुष्टि करें" })).toBeInTheDocument();
   });
 
-  it("formats relative due dates in the active language", () => {
+  it("formats relative due dates in the active language", async () => {
     const now = new Date(2026, 10, 24);
     expect(relativeDue(new Date(2026, 10, 27), now).text).toBe("Due in 3 days");
     expect(relativeDue(new Date(2026, 10, 23), now).text).toBe("Overdue by 1 day");
@@ -122,19 +122,19 @@ describe("LocaleProvider", () => {
         <Due />
       </LocaleProvider>
     );
-    expect(screen.getByText("3 दिन में")).toBeInTheDocument();
+    expect(await screen.findByText("3 दिन में")).toBeInTheDocument();
   });
 });
 
 describe("numerals", () => {
-  it("adds the numbering system to the locale every component formats with", () => {
+  it("adds the numbering system to the locale every component formats with", async () => {
     render(
       <LocaleProvider locale="hi-IN" numerals="brah">
         <Probe />
       </LocaleProvider>
     );
     expect(screen.getByTestId("locale")).toHaveTextContent("hi-IN-u-nu-brah");
-    expect(screen.getByTestId("plural-3")).toHaveTextContent("𑁩 परिणाम");
+    await waitFor(() => expect(screen.getByTestId("plural-3")).toHaveTextContent("𑁩 परिणाम"));
   });
 
   it("keeps the plain locale on the lang attribute", () => {
